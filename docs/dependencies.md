@@ -1,0 +1,34 @@
+# Dependency audit
+
+All source archives are locked by version or commit and SHA-256 in
+[dependencies.lock](../scripts/dependencies.lock). See the
+[SPDX inventory](sbom.spdx.json) and [redistribution notices](../licenses/).
+
+| Component | Pin | Reviewed license and use |
+| --- | --- | --- |
+| libre | 4.13.0 | BSD-3-Clause. Linux reactor, HTTPS/WSS, UDP, STUN and DTLS adapter. SIP, RTMP, BFCP, PCP and libre media are disabled. [Source](https://github.com/baresip/re/tree/v4.13.0) |
+| OpenSSL | 3.5.10 | Apache-2.0 and the notices in the upstream license. TLS and DTLS, certificate fingerprints, HMAC and SRTP key export. Production builds disable dynamic engines/modules. [License](https://openssl-library.org/source/license/index.html) |
+| libSRTP | 2.8.1 | BSD-3-Clause. The OpenSSL backend provides SRTP/SRTCP. The selected WebRTC profile is AES128-CM with an 80-bit HMAC-SHA1 tag. [Source](https://github.com/cisco/libsrtp/tree/v2.8.1) |
+| coturn | 4.8.0 | BSD-3-Clause, MIT for khash and ACME code, and the bundled libtelnet public-domain dedication. The worker uses libevent and OpenSSL. SQL, Redis, MongoDB, Prometheus, systemd and SCTP integrations are excluded at compile time. [Source](https://github.com/coturn/coturn/tree/4.8.0) |
+| libevent | 2.1.13-stable | BSD-3-Clause with upstream component notices, including BSD-2-Clause, MIT and ISC. The relay links event core, extra, threads, and OpenSSL. [Source](https://github.com/libevent/libevent/tree/release-2.1.13-stable) |
+| cJSON | 1.7.19 | MIT, compiled with a bounded nesting depth. [Source](https://github.com/DaveGamble/cJSON/tree/v1.7.19) |
+| SQLite | 3.54.0 | Public-domain dedication. Compiled from the amalgamation with extension loading removed. [License](https://sqlite.org/copyright.html) |
+| musl | 1.2.5 in Alpine 3.23 | MIT and notices in the upstream COPYRIGHT. C runtime for the shipped OCI-built executable. [Source](https://musl.libc.org/releases/) |
+
+The native development build uses the host C runtime and OpenSSL. The
+release build uses musl and statically linked application dependencies.
+The OCI construction also packages the Alpine CA bundle for outbound
+certificate verification. Playwright, Python, CMake, npm and other
+tooling stay on the build or load-generation machine. OpenSSL build-time
+Perl utilities and coturn database drivers do not enter the runtime.
+
+The initial transport spike selected libre for asynchronous I/O and
+protocol primitives and libSRTP for secure media. Libre's ICE agent is
+full ICE. The application combines libre's STUN parser and authenticated
+responses with a small server-side ICE Lite adapter. BUNDLE lets the
+browser use one UDP allocation and one DTLS association for all slots.
+Coturn's upstream entry point is linked into the executable and invoked
+after exec to isolate signal handlers and TURN reactor state. A handful of
+coturn symbols are namespaced at compile time to avoid collisions with
+libre. This integrates the audited upstream TURN implementation without
+an external relay executable.

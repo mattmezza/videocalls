@@ -1,0 +1,70 @@
+name: Release Linux binaries
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: ubuntu-24.04
+            arch: amd64
+          - image: ubuntu-24.04-arm
+            arch: arm64
+    runs-on: ${{ matrix.image }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.release.tag_name }}
+      - name: Build static release
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: sh scripts/oci-static.sh "${TAG#v}" "${{ matrix.arch }}"
+      - name: Run integration suite against the release artifact
+        run: python3 tests/integration.py "dist/videocalls-linux-${{ matrix.arch }}"
+      - if: matrix.arch == 'amd64'
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - if: matrix.arch == 'amd64'
+        name: Gate packaging on Chromium media and TURN
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          node tests/browser.mjs dist/videocalls-linux-amd64
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: videocalls-${{ matrix.arch }}
+          path: dist/videocalls-linux-${{ matrix.arch }}
+          if-no-files-found: error
+
+  attach:
+    runs-on: ubuntu-24.04
+    needs: build
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.release.tag_name }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: videocalls-*
+          merge-multiple: true
+          path: dist
+      - name: Attach checked binaries, inventory and notices
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          tar -czf dist/videocalls-licenses.tar.gz LICENSE licenses docs/sbom.spdx.json
+          cd dist
+          sha256sum videocalls-linux-amd64 videocalls-linux-arm64 videocalls-licenses.tar.gz > checksums.txt
+          gh release upload "$TAG" videocalls-linux-amd64 videocalls-linux-arm64 videocalls-licenses.tar.gz checksums.txt

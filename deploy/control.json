@@ -1,0 +1,32 @@
+{
+  "listen": "0.0.0.0:8443",
+  "origin": "https://chat.example.com",
+  "tlsPem": "/etc/videocalls/control-combined.pem",
+  "database": "/var/lib/videocalls/videocalls.db",
+  "apiKey": "replace-with-random-api-key",
+  "turnSecret": "replace-with-random-turn-key",
+  "profiles": {
+    "standard": { "maxParticipantsPerRoom": 24, "ingressBudgetMbps": 65, "egressBudgetMbps": 140, "packetBudgetPps": 40000 },
+    "large": { "maxParticipantsPerRoom": 100, "ingressBudgetMbps": 200, "egressBudgetMbps": 700, "packetBudgetPps": 180000 }
+  },
+  "nodes": [
+    {
+      "id": "eu-small-1", "region": "eu", "profile": "standard",
+      "signalingUrl": "wss://small.example.com:8443/v1/signal",
+      "joinSecret": "replace-with-random-small-join-key",
+      "heartbeatSecret": "replace-with-random-small-heartbeat-key",
+      "stunUrl": "stun:turn.example.com:3478",
+      "turnUdpUrl": "turn:turn.example.com:3478?transport=udp",
+      "turnTlsUrl": "turns:turn.example.com:5349?transport=tcp"
+    },
+    {
+      "id": "eu-large-1", "region": "eu", "profile": "large",
+      "signalingUrl": "wss://large.example.com:8443/v1/signal",
+      "joinSecret": "replace-with-random-large-join-key",
+      "heartbeatSecret": "replace-with-random-large-heartbeat-key",
+      "stunUrl": "stun:turn.example.com:3478",
+      "turnUdpUrl": "turn:turn.example.com:3478?transport=udp",
+      "turnTlsUrl": "turns:turn.example.com:5349?transport=tcp"
+    }
+  ]
+}

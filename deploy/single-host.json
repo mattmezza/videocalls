@@ -1,0 +1,34 @@
+{
+  "listen": "0.0.0.0:8443",
+  "origin": "https://chat.example.com",
+  "tlsPem": "/etc/videocalls/calls-combined.pem",
+  "database": "/var/lib/videocalls/videocalls.db",
+  "apiKey": "replace-with-random-api-key",
+  "nodeId": "eu-small-1",
+  "mediaBind": "0.0.0.0",
+  "mediaPublicIp": "203.0.113.20",
+  "mediaMinPort": 40000,
+  "mediaMaxPort": 40511,
+  "turnConfig": "/etc/videocalls/turn.conf",
+  "turnSecret": "replace-with-random-turn-key",
+  "profiles": {
+    "standard": {
+      "maxParticipantsPerRoom": 24,
+      "ingressBudgetMbps": 65,
+      "egressBudgetMbps": 140,
+      "packetBudgetPps": 40000
+    }
+  },
+  "nodes": [
+    {
+      "id": "eu-small-1",
+      "region": "eu",
+      "profile": "standard",
+      "signalingUrl": "wss://calls.example.com:8443/v1/signal",
+      "joinSecret": "replace-with-random-join-key",
+      "stunUrl": "stun:turn.example.com:3478",
+      "turnUdpUrl": "turn:turn.example.com:3478?transport=udp",
+      "turnTlsUrl": "turns:turn.example.com:5349?transport=tcp"
+    }
+  ]
+}

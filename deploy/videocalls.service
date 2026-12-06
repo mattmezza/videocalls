@@ -1,0 +1,28 @@
+[Unit]
+Description=Videocalls control, SFU and TURN
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=videocalls
+Group=videocalls
+StateDirectory=videocalls
+WorkingDirectory=/var/lib/videocalls
+UMask=0077
+ExecStartPre=/usr/local/bin/videocalls check-config --config /etc/videocalls/config.json
+ExecStart=/usr/local/bin/videocalls serve --config /etc/videocalls/config.json
+ExecReload=/bin/kill -HUP $MAINPID
+KillMode=mixed
+TimeoutStopSec=16s
+Restart=on-failure
+RestartSec=2s
+LimitNOFILE=16384
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+
+[Install]
+WantedBy=multi-user.target

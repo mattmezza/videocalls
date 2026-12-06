@@ -1,0 +1,7 @@
+.git
+prompt.md
+build
+dist
+node_modules
+state
+.local

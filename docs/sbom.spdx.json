@@ -1,0 +1,213 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "videocalls Linux executable",
+  "documentNamespace": "https://github.com/mattmezza/videocalls/spdx/linux-preview-2026-12-06",
+  "creationInfo": {
+    "created": "2026-12-06T00:00:00Z",
+    "creators": [
+      "Organization: videocalls"
+    ]
+  },
+  "packages": [
+    {
+      "name": "Videocalls",
+      "SPDXID": "SPDXRef-Videocalls",
+      "versionInfo": "preview",
+      "downloadLocation": "NOASSERTION",
+      "homepage": "https://github.com/mattmezza/videocalls",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "name": "libre",
+      "SPDXID": "SPDXRef-libre",
+      "versionInfo": "4.13.0",
+      "downloadLocation": "https://codeload.github.com/baresip/re/tar.gz/b827bcaf55a18be141ca7bcee1e22872a3a29656",
+      "homepage": "https://github.com/baresip/re",
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSD-3-Clause",
+      "licenseDeclared": "BSD-3-Clause",
+      "copyrightText": "NOASSERTION",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "deaf0a726c425e18a18be2050eb27bc5b3f3c0f35d98348ddab08c015e52e480"
+        }
+      ]
+    },
+    {
+      "name": "OpenSSL",
+      "SPDXID": "SPDXRef-OpenSSL",
+      "versionInfo": "3.5.10",
+      "downloadLocation": "https://codeload.github.com/openssl/openssl/tar.gz/938b2b47eb2a7c2d12fd0f23aa14b560249883ca",
+      "homepage": "https://github.com/openssl/openssl",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "NOASSERTION",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d02b6e969838d102887af8f3956e2710472dae2a070b4d943f5c76d1885a5672"
+        }
+      ]
+    },
+    {
+      "name": "libSRTP",
+      "SPDXID": "SPDXRef-libSRTP",
+      "versionInfo": "2.8.1",
+      "downloadLocation": "https://codeload.github.com/cisco/libsrtp/tar.gz/6ff02afa8d2dc3f2e8896af391d137c1c66ff6fa",
+      "homepage": "https://github.com/cisco/libsrtp",
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSD-3-Clause",
+      "licenseDeclared": "BSD-3-Clause",
+      "copyrightText": "NOASSERTION",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1ef3e6315e0ea3cd05f4980c8b5f7a9df369e3d586f5e0616e6cc4c778401d4c"
+        }
+      ]
+    },
+    {
+      "name": "coturn",
+      "SPDXID": "SPDXRef-coturn",
+      "versionInfo": "4.8.0",
+      "downloadLocation": "https://codeload.github.com/coturn/coturn/tar.gz/0177bcd37302ce7e3faaf3aeccf42a8a066e6751",
+      "homepage": "https://github.com/coturn/coturn",
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSD-3-Clause AND MIT AND LicenseRef-Libtelnet-Public-Domain",
+      "licenseDeclared": "BSD-3-Clause AND MIT AND LicenseRef-Libtelnet-Public-Domain",
+      "copyrightText": "NOASSERTION",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "6446bb756cbe423e77a92e5630cebe6a29d21240b9f80e8d4e5bf6ef8acf22a9"
+        }
+      ]
+    },
+    {
+      "name": "libevent",
+      "SPDXID": "SPDXRef-libevent",
+      "versionInfo": "2.1.13-stable",
+      "downloadLocation": "https://codeload.github.com/libevent/libevent/tar.gz/79ddfb460847999b807cba76d04e73891f29c6ee",
+      "homepage": "https://github.com/libevent/libevent",
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSD-3-Clause AND BSD-2-Clause AND MIT AND ISC",
+      "licenseDeclared": "BSD-3-Clause AND BSD-2-Clause AND MIT AND ISC",
+      "copyrightText": "NOASSERTION",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b2f050a2e5b0631ca851de514c19739896b1ef0f7f0b79a1bc5a81f63db1335b"
+        }
+      ]
+    },
+    {
+      "name": "cJSON",
+      "SPDXID": "SPDXRef-cJSON",
+      "versionInfo": "1.7.19",
+      "downloadLocation": "https://codeload.github.com/DaveGamble/cJSON/tar.gz/v1.7.19",
+      "homepage": "https://github.com/DaveGamble/cJSON",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7fa616e3046edfa7a28a32d5f9eacfd23f92900fe1f8ccd988c1662f30454562"
+        }
+      ]
+    },
+    {
+      "name": "SQLite",
+      "SPDXID": "SPDXRef-SQLite",
+      "versionInfo": "3.54.0",
+      "downloadLocation": "https://sqlite.org/2026/sqlite-amalgamation-3540000.zip",
+      "homepage": "https://sqlite.org/",
+      "filesAnalyzed": false,
+      "licenseConcluded": "LicenseRef-SQLite-Public-Domain",
+      "licenseDeclared": "LicenseRef-SQLite-Public-Domain",
+      "copyrightText": "NOASSERTION",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "68e913b0fe8ec6b4e5f391c594a28872884e80d6cd042a1e50c957be46b5aa4d"
+        }
+      ]
+    },
+    {
+      "name": "musl",
+      "SPDXID": "SPDXRef-musl",
+      "versionInfo": "1.2.5",
+      "downloadLocation": "NOASSERTION",
+      "homepage": "https://musl.libc.org/",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT AND BSD-2-Clause",
+      "licenseDeclared": "MIT AND BSD-2-Clause",
+      "copyrightText": "NOASSERTION"
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Videocalls"
+    },
+    {
+      "spdxElementId": "SPDXRef-Videocalls",
+      "relationshipType": "STATIC_LINK",
+      "relatedSpdxElement": "SPDXRef-libre"
+    },
+    {
+      "spdxElementId": "SPDXRef-Videocalls",
+      "relationshipType": "STATIC_LINK",
+      "relatedSpdxElement": "SPDXRef-OpenSSL"
+    },
+    {
+      "spdxElementId": "SPDXRef-Videocalls",
+      "relationshipType": "STATIC_LINK",
+      "relatedSpdxElement": "SPDXRef-libSRTP"
+    },
+    {
+      "spdxElementId": "SPDXRef-Videocalls",
+      "relationshipType": "STATIC_LINK",
+      "relatedSpdxElement": "SPDXRef-coturn"
+    },
+    {
+      "spdxElementId": "SPDXRef-Videocalls",
+      "relationshipType": "STATIC_LINK",
+      "relatedSpdxElement": "SPDXRef-libevent"
+    },
+    {
+      "spdxElementId": "SPDXRef-Videocalls",
+      "relationshipType": "STATIC_LINK",
+      "relatedSpdxElement": "SPDXRef-cJSON"
+    },
+    {
+      "spdxElementId": "SPDXRef-Videocalls",
+      "relationshipType": "STATIC_LINK",
+      "relatedSpdxElement": "SPDXRef-SQLite"
+    },
+    {
+      "spdxElementId": "SPDXRef-Videocalls",
+      "relationshipType": "STATIC_LINK",
+      "relatedSpdxElement": "SPDXRef-musl"
+    }
+  ],
+  "hasExtractedLicensingInfos": [
+    {
+      "licenseId": "LicenseRef-SQLite-Public-Domain",
+      "extractedText": "SQLite is dedicated to the public domain by its authors. See\nhttps://sqlite.org/copyright.html and the header of the pinned amalgamation.\n"
+    },
+    {
+      "licenseId": "LicenseRef-Libtelnet-Public-Domain",
+      "extractedText": "/*\n * SPDX-License-Identifier: Unknown\n *\n * libtelnet - TELNET protocol handling library\n *\n * Sean Middleditch\n * sean@sourcemud.org\n *\n * The author or authors of this code dedicate any and all copyright interest\n * in this code to the public domain. We make this dedication for the benefit\n * of the public at large and to the detriment of our heirs and successors. We\n * intend this dedication to be an overt act of relinquishment in perpetuity of\n * all present and future rights to this code under copyright law.\n"
+    }
+  ]
+}

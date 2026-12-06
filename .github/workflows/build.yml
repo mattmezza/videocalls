@@ -1,0 +1,41 @@
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: ubuntu-24.04
+            arch: amd64
+          - image: ubuntu-24.04-arm
+            arch: arm64
+    runs-on: ${{ matrix.image }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Build OCI image and check static binary on the runner
+        run: sh scripts/oci-static.sh 0.1.0-dev "${{ matrix.arch }}"
+      - name: Run HTTPS, API and placement integration suite
+        run: python3 tests/integration.py "dist/videocalls-linux-${{ matrix.arch }}"
+      - if: matrix.arch == 'amd64'
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - if: matrix.arch == 'amd64'
+        name: Check browser media and relay interoperability
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          node --test tests/sdk.test.mjs
+          sh tests/install.sh
+          node tests/browser.mjs dist/videocalls-linux-amd64

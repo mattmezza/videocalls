@@ -1,0 +1,22 @@
+{
+  "listen": "0.0.0.0:8443",
+  "origin": "https://chat.example.com",
+  "tlsPem": "/etc/videocalls/small-combined.pem",
+  "nodeId": "eu-small-1",
+  "controlUrl": "https://control.example.com:8443",
+  "mediaBind": "0.0.0.0",
+  "mediaPublicIp": "203.0.113.21",
+  "mediaMinPort": 40000,
+  "mediaMaxPort": 40511,
+  "profiles": {
+    "standard": { "maxParticipantsPerRoom": 24, "ingressBudgetMbps": 65, "egressBudgetMbps": 140, "packetBudgetPps": 40000 }
+  },
+  "nodes": [
+    {
+      "id": "eu-small-1", "region": "eu", "profile": "standard",
+      "signalingUrl": "wss://small.example.com:8443/v1/signal",
+      "joinSecret": "replace-with-random-small-join-key",
+      "heartbeatSecret": "replace-with-random-small-heartbeat-key"
+    }
+  ]
+}
