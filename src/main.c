@@ -48,6 +48,7 @@ static void signal_ready(int flags, void *arg)
                 updated->cpu_pct = current->cpu_pct;
                 updated->relay_pct = current->relay_pct;
                 updated->draining = current->draining;
+                updated->pressure = current->pressure;
                 updated->participants = current->participants;
             }
             if (!memcmp(&proposed, &app->config, sizeof(proposed))) {
@@ -146,6 +147,13 @@ static void tick(void *arg)
                               (m->ingress_packets - previous.ingress_packets)) * 1000 / elapsed);
             unsigned percent = (unsigned)((used - cpu) * 100 / elapsed);
             node->cpu_pct = (int)(percent > 100 ? 100 : percent);
+            const struct vc_profile *profile = vc_profile(&app->config, node->profile);
+            if ((node->egress_kbps > profile->egress_mbps * 900 ||
+                 node->pps > profile->pps * 9 / 10 || node->cpu_pct > 90) && node->pressure < 3)
+                node->pressure++;
+            else if (node->pressure && node->egress_kbps < profile->egress_mbps * 700 &&
+                     node->pps < profile->pps * 7 / 10 && node->cpu_pct < 65)
+                node->pressure--;
         }
         cpu = used;
         previous = app->metrics;

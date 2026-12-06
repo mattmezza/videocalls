@@ -16,6 +16,7 @@ code. Error responses are JSON objects with an `error` code.
 | `DELETE /v1/rooms/{id}/participants/{participantId}` | Revoke admission and remove a participant. The ban lasts until the room is ended. |
 | `POST /v1/rooms/{id}/recover` | Move a room to a different healthy node with `{operationId, generation}`. The public ID is preserved. |
 | `GET /v1/nodes` | Profile, region, health, drain state, and media usage for each registered node |
+| `POST /v1/nodes` | Register a temporary media node or set its `draining` flag with the operator API key. Use the node fields from `deploy/control.json`. |
 | `POST /v1/nodes/heartbeat` | Node-authenticated health, traffic measurements and snapshots |
 | `POST /v1/nodes/admit` | Node-authenticated authoritative check for a new split-deployment connection |
 | `GET /healthz`, `GET /readyz`, `GET /metrics` | Process health, ability to accept new work, and bounded-cardinality metrics. Metrics require the API or node heartbeat key outside the loopback demo. |
@@ -30,6 +31,17 @@ room generation yields 409. During a node failure the chat app can offer
 the host a recovery action, then have participants reconnect with new
 credentials. Existing SCTP data, browser capture grants, and live media
 paths do not move with the room.
+
+Set `allowProvisioning` to `true` on room creation to accept a waiting room
+when capacity is unavailable. The first response is 202 and the controller
+emits `room.waiting`. The provisioner can start a server in a configured
+profile and region, register it via `POST /v1/nodes`, and wait for its
+authenticated ready heartbeat. A subsequent join-credentials request
+retries placement. Until then it returns 503 `room_waiting` during the
+reservation window. Set `draining` to `true` on the node to stop new room
+placement and wait for the active rooms to finish before shutting it down.
+Repeat node registration after a control restart. Registration conflicts
+return 409 if the same ID is used with different node settings or keys.
 
 ## Join credentials
 
@@ -59,7 +71,8 @@ considered delivered. Other responses are retried with bounded exponential
 backoff. The queue is capped at 10,000 events. Restore a database
 and webhook deduplication state together if you rely on delivery history.
 
-Events cover room creation, activation, reassignment, ending, and participant
+Events cover waiting for capacity, room creation, activation, reassignment,
+ending, and participant
 join/leave on the colocated media node. Split deployments use authenticated
 participant snapshots. Snapshot delivery and freshness depend on the
 heartbeat path.

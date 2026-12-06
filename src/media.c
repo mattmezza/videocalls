@@ -1,4 +1,5 @@
 #include "transport.h"
+#include "rtp.h"
 
 #include <errno.h>
 #include <openssl/rand.h>
@@ -7,8 +8,6 @@
 #include <string.h>
 #include <time.h>
 
-#define CACHE_SIZE 32
-#define PACKET_SIZE 1600
 #define LEASE_MS 15000
 
 struct peer;
@@ -16,22 +15,17 @@ struct source {
     uint32_t ssrc;
     uint64_t last, pli;
 };
-struct cached {
-    uint16_t seq, size;
-    uint64_t at;
-    uint8_t data[PACKET_SIZE];
-};
 struct sub {
     struct le le;
     struct peer *viewer, *publisher;
-    struct cached *cache;
-    uint32_t timestamp, input_ts, source;
-    uint16_t seq, input_seq;
+    struct vc_rtp_cached *cache;
+    struct vc_rtp_clock clock;
+    uint32_t source;
     int slot, layer, requested;
     enum vc_kind kind;
     uint64_t changed, last, last_report;
     uint32_t packets, octets;
-    bool started, current;
+    bool current;
 };
 struct visible {
     char participant[VC_ID];
@@ -41,6 +35,7 @@ struct visible {
 struct peer {
     struct le le;
     struct vc_app *app;
+    const struct vc_node *node;
     struct websock_conn *socket;
     struct http_req *admission;
     struct vc_transport *transport;
@@ -191,7 +186,7 @@ static void subscription(struct sub *s, struct peer *publisher, int layer)
         s->current = false;
         s->source = 0;
         if (s->cache)
-            memset(s->cache, 0, sizeof(*s->cache) * CACHE_SIZE);
+            memset(s->cache, 0, sizeof(*s->cache) * VC_RTP_CACHE);
         if (publisher)
             list_append(&publisher->subscribers[s->kind], &s->le, s);
     }
@@ -278,8 +273,11 @@ static void layout(struct peer *viewer, uint64_t now)
     struct peer *cameras[VC_CAMERA_SLOTS] = {NULL};
     int layers[VC_CAMERA_SLOTS];
     n = 0;
+    unsigned pressure = viewer->node ? viewer->node->pressure : 0;
     unsigned camera_limit = viewer->budget >= 650000 ? VC_CAMERA_SLOTS :
                             viewer->budget >= 300000 ? 4 : viewer->budget >= 140000 ? 1 : 0;
+    if (pressure >= 3) camera_limit = 0;
+    else if (pressure == 2 && camera_limit > 4) camera_limit = 4;
     for (int pass = 0; !viewer->hidden && pass < 2; pass++) {
         for (size_t i = 0; i < viewer->num_visible && n < camera_limit; i++) {
             const struct visible *view = &viewer->visible[i];
@@ -287,8 +285,8 @@ static void layout(struct peer *viewer, uint64_t now)
             struct peer *p = find_peer(viewer, view->participant);
             if (!p || !p->camera || !p->transport) continue;
             const struct vc_slot *slot = vc_transport_slot(p->transport, VC_CAMERA);
-            int layer = view->pin && viewer->budget >= 850000 ? 2 :
-                        screen[0] || viewer->budget < 650000 || view->pixels < 240 ? 0 : 1;
+            int layer = view->pin && pressure < 2 && viewer->budget >= 850000 ? 2 :
+                        screen[0] || pressure || viewer->budget < 650000 || view->pixels < 240 ? 0 : 1;
             if (slot->rid_count <= 1)
                 layer = 0;
             else if (layer >= slot->rid_count)
@@ -490,40 +488,32 @@ static void forward(struct sub *s, const uint8_t *input, const uint8_t *payload,
             (s->current && !fallback && now - s->changed < 650)))
             return;
     }
+    if (s->kind == VC_CAMERA && viewer->node && viewer->node->pressure >= 3)
+        return;
     if (s->kind == VC_CAMERA && !camera_credit(viewer, n + 12, now)) {
         viewer->app->metrics.drop++;
         return;
     }
-    uint16_t seq = u16(input + 2);
-    uint32_t ts = u32(input + 4);
-    if (same_source) {
-        uint16_t delta = (uint16_t)(seq - s->input_seq);
-        if (!delta || delta >= 32768) return;
-        s->timestamp += ts - s->input_ts;
-        s->seq = (uint16_t)(s->seq + delta);
-    } else if (s->started) {
-        s->seq++;
-        s->timestamp += s->kind == VC_AUDIO ? 960 : 3000;
-    } else {
-        s->seq = rand_u16();
-        s->timestamp = rand_u32();
+    if (!s->clock.started) {
+        s->clock.out_sequence = rand_u16();
+        s->clock.out_timestamp = rand_u32();
     }
-    s->started = true;
+    if (!vc_rtp_advance(&s->clock, same_source, u16(input + 2), u32(input + 4),
+                        s->kind == VC_AUDIO ? 960 : 3000))
+        return;
     s->current = true;
     s->last = now;
-    s->input_seq = seq;
-    s->input_ts = ts;
     s->source = source;
     if (!same_source) {
         s->layer = layer;
         s->changed = now;
     }
 
-    uint8_t packet[PACKET_SIZE + 64] = {0x80};
+    uint8_t packet[VC_RTP_PACKET + 64] = {0x80};
     const struct vc_slot *slot = vc_transport_slot(viewer->transport, (unsigned)s->slot);
     packet[1] = (uint8_t)((input[1] & 128) | slot->payload);
-    w16(packet + 2, s->seq);
-    w32(packet + 4, s->timestamp);
+    w16(packet + 2, s->clock.out_sequence);
+    w32(packet + 4, s->clock.out_timestamp);
     w32(packet + 8, slot->ssrc);
     size_t size = 12;
     if (slot->mid_id && slot->mid_id < 15) {
@@ -536,7 +526,7 @@ static void forward(struct sub *s, const uint8_t *input, const uint8_t *payload,
         memcpy(packet + size + 5, slot->mid, mid_len);
         size += 4 + padded;
     }
-    if (n + size > PACKET_SIZE) return;
+    if (n + size > VC_RTP_PACKET) return;
     if (descriptor) {
         packet[size++] = payload[0] & 0x7f;
         payload += descriptor;
@@ -546,12 +536,12 @@ static void forward(struct sub *s, const uint8_t *input, const uint8_t *payload,
     size += n;
     if (s->kind != VC_AUDIO) {
         if (!s->cache)
-            s->cache = calloc(CACHE_SIZE, sizeof(*s->cache));
+            s->cache = calloc(VC_RTP_CACHE, sizeof(*s->cache));
         if (s->cache) {
-            struct cached *slot_cache = &s->cache[s->seq % CACHE_SIZE];
-            slot_cache->seq = s->seq;
+            struct vc_rtp_cached *slot_cache = &s->cache[s->clock.out_sequence % VC_RTP_CACHE];
+            slot_cache->sequence = s->clock.out_sequence;
             slot_cache->size = (uint16_t)size;
-            slot_cache->at = now;
+            slot_cache->time_ms = now;
             memcpy(slot_cache->data, packet, size);
         }
     }
@@ -563,11 +553,10 @@ static void forward(struct sub *s, const uint8_t *input, const uint8_t *payload,
 
 static void retransmit(struct sub *s, uint16_t seq, uint64_t now)
 {
-    if (!s->cache) return;
-    struct cached *cache = &s->cache[seq % CACHE_SIZE];
-    if (cache->seq != seq || !cache->size || now - cache->at > 450 || !camera_credit(s->viewer, cache->size, now))
+    struct vc_rtp_cached *cache = vc_rtp_cached(s->cache, seq, now);
+    if (!cache || (s->kind == VC_CAMERA && !camera_credit(s->viewer, cache->size, now)))
         return;
-    uint8_t packet[PACKET_SIZE + 64];
+    uint8_t packet[VC_RTP_PACKET + 64];
     memcpy(packet, cache->data, cache->size);
     if (!vc_transport_send(s->viewer->transport, packet, cache->size, sizeof(packet), false))
         s->viewer->app->metrics.nacks++;
@@ -636,7 +625,7 @@ static void packet_received(void *arg, uint8_t *packet, size_t n, bool rtcp)
         feedback(pub, packet, n, now);
         return;
     }
-    if (n < 12 || n > PACKET_SIZE) return;
+    if (n < 12 || n > VC_RTP_PACKET) return;
     size_t start = payload_start(packet, n);
     if (!start || start == n) return;
     if (packet[0] & 0x20) {
@@ -799,6 +788,7 @@ static void screen_state(struct peer *p, const char *action)
     if (!strcmp(action, "release")) {
         if (p->screen) {
             p->screen = false;
+            send_json(p, message("screen-ended"));
             announce(p, "participant-updated");
             refresh_room(p);
         }
@@ -879,7 +869,7 @@ static void sender_reports(struct peer *p, uint64_t now)
         w32(packet + 4, ssrc);
         w32(packet + 8, (uint32_t)(ts.tv_sec + 2208988800ULL));
         w32(packet + 12, (uint32_t)((uint64_t)ts.tv_nsec * 4294967296ULL / 1000000000));
-        w32(packet + 16, s->timestamp + (uint32_t)((now - s->last) * (s->kind == VC_AUDIO ? 48 : 90)));
+        w32(packet + 16, s->clock.out_timestamp + (uint32_t)((now - s->last) * (s->kind == VC_AUDIO ? 48 : 90)));
         w32(packet + 20, s->packets);
         w32(packet + 24, s->octets);
         packet[28] = 0x81; packet[29] = 202; packet[31] = 4;
@@ -908,6 +898,7 @@ void vc_media_upgrade(struct vc_app *app, struct http_conn *conn, const struct h
         return;
     }
     p->app = app;
+    p->node = vc_node(&app->config, app->config.node_id);
     p->since = tmr_jiffies();
     p->budget = 2500000;
     p->camera_tokens = p->budget / 40;

@@ -3,9 +3,11 @@ const cameraSlots = 10;
 
 const errors = {
   join_unauthorized: "This join link expired or access was removed.",
+  room_waiting: "The call is waiting for a media server.",
   room_at_capacity: "This call is full.",
   capacity_unavailable: "The server has no capacity for this call.",
   media_node_unavailable: "The call server is unavailable.",
+  control_unavailable: "The call server could not verify your access. Try again shortly.",
   unsupported_offer_or_media_capacity: "This connection could not negotiate Opus and VP8.",
   media_transport_failed: "The encrypted media connection failed.",
   presenter_already_sharing: "Someone else is already presenting.",
@@ -324,6 +326,9 @@ class Room extends EventTarget {
       case "screen-acquired":
         this.screenRequest?.resolve();
         break;
+      case "screen-ended":
+        if (this.screenStream) await this.stopScreenShare();
+        break;
       case "error": {
         const error = new CallError(msg.code);
         if (msg.code.startsWith("screen_") || msg.code === "presenter_already_sharing") this.screenRequest?.reject(error);
@@ -379,7 +384,7 @@ class Room extends EventTarget {
     if (enabled && !(this.permissions & (audio ? 1 : 2))) throw new CallError("publish_not_permitted");
     const sender = (audio ? this.microphone : this.camera)?.sender;
     const previous = this.localStream.getTracks().find(track => track.kind === kind);
-    if (previous && !deviceId && (audio || !enabled)) {
+    if (previous && !deviceId) {
       previous.enabled = enabled;
       if (!audio && !enabled) {
         await sender?.replaceTrack(null);

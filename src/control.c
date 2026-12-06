@@ -161,6 +161,8 @@ static bool fits(struct vc_app *app, struct vc_node *node, const struct room *r)
 
 static struct vc_node *place(struct vc_app *app, const struct room *r, const char *omit)
 {
+    if (app->stopping || (app->config.role == VC_CONTROL && app->draining))
+        return NULL;
     struct vc_node *best = NULL;
     for (size_t i = 0; i < app->config.node_count; i++) {
         struct vc_node *n = &app->config.nodes[i];
@@ -202,7 +204,7 @@ static cJSON *room_json(const struct room *r)
     cJSON_AddNumberToObject(j, "generation", r->generation);
     cJSON_AddNumberToObject(j, "expectedParticipants", r->seats);
     cJSON_AddStringToObject(j, "state", r->ended ? "ended" : r->active ? "active" :
-        r->expires <= time(NULL) ? "reservation_expired" : "reserved");
+        r->expires <= time(NULL) ? "reservation_expired" : !*r->node ? "waiting" : "reserved");
     return j;
 }
 
@@ -256,12 +258,12 @@ static cJSON *create_room(struct vc_app *app, const cJSON *body, int *status)
     r.expires = time(NULL) + 900;
     estimate(&r);
     struct vc_node *node = place(app, &r, NULL);
-    if (!node) {
+    if (!node && !cJSON_IsTrue(cJSON_GetObjectItemCaseSensitive(body, "allowProvisioning"))) {
         exec_sql(app, "ROLLBACK");
         return error(status, 503, "capacity_unavailable");
     }
 
-    strcpy(r.node, node->id);
+    if (node) strcpy(r.node, node->id);
     struct statement s = sql(app->db, "INSERT INTO rooms(id,node,region,hint,generation,seats,ingress,egress,pps,expires)"
                                          " VALUES(?,?,?,?,?,?,?,?,?,?)");
     str(s, 1, r.id); str(s, 2, r.node); str(s, 3, r.region); str(s, 4, r.hint);
@@ -271,12 +273,12 @@ static cJSON *create_room(struct vc_app *app, const cJSON *body, int *status)
         exec_sql(app, "ROLLBACK");
         return error(status, 503, "database_busy");
     }
-    vc_event(app, "room.created", r.id, NULL, r.generation);
+    vc_event(app, node ? "room.created" : "room.waiting", r.id, NULL, r.generation);
     if (!exec_sql(app, "COMMIT")) {
         exec_sql(app, "ROLLBACK");
         return error(status, 503, "database_busy");
     }
-    *status = 201;
+    *status = node ? 201 : 202;
     return room_json(&r);
 }
 
@@ -347,7 +349,7 @@ static cJSON *credentials(struct vc_app *app, struct room *r, const cJSON *body,
     struct vc_node *node = vc_node(&app->config, r->node);
     if (!r->active && (!healthy(app, node) || r->expires <= time(NULL))) {
         if (!relocate(app, r, false, NULL))
-            return error(status, 503, "capacity_unavailable");
+            return error(status, 503, !*r->node && r->expires > time(NULL) ? "room_waiting" : "capacity_unavailable");
         node = vc_node(&app->config, r->node);
     }
     if (!healthy(app, node))
@@ -512,6 +514,30 @@ cJSON *vc_control_request(struct vc_app *app, const char *method, const char *pa
     if (!vc_secret_equal(bearer, app->config.api_key))
         return error(status, 401, "unauthorized");
 
+    if (!strcmp(path, "/v1/nodes") && !strcmp(method, "POST")) {
+        struct vc_node added;
+        if (vc_config_node(&app->config, body, &added) || added.local)
+            return error(status, 400, "invalid_node");
+        struct vc_node *existing = vc_node(&app->config, added.id);
+        if (existing) {
+            if (strcmp(existing->region, added.region) || strcmp(existing->profile, added.profile) ||
+                strcmp(existing->signal, added.signal) || strcmp(existing->stun, added.stun) ||
+                strcmp(existing->turn_udp, added.turn_udp) || strcmp(existing->turn_tls, added.turn_tls) ||
+                !vc_secret_equal(existing->key, added.key) ||
+                !vc_secret_equal(existing->heartbeat_key, added.heartbeat_key))
+                return error(status, 409, "node_id_conflict");
+            existing->configured_drain = added.configured_drain;
+        } else {
+            if (app->config.node_count == VC_MAX_NODES)
+                return error(status, 503, "node_registry_full");
+            app->config.nodes[app->config.node_count++] = added;
+            *status = 201;
+        }
+        cJSON *result = cJSON_CreateObject();
+        cJSON_AddStringToObject(result, "id", added.id);
+        return result;
+    }
+
     if (!strcmp(path, "/v1/nodes") && !strcmp(method, "GET")) {
         cJSON *response = cJSON_CreateObject(), *nodes = cJSON_AddArrayToObject(response, "nodes");
         for (size_t i = 0; i < app->config.node_count; i++) {
@@ -663,29 +689,21 @@ cJSON *vc_demo_credentials(struct vc_app *app, const cJSON *body, int *status)
     return response;
 }
 
-struct delivery {
-    struct vc_app *app;
-    int64_t id;
-    int attempts;
-};
-
 static void webhook_result(int err, const struct http_msg *message, void *arg)
 {
-    struct delivery *delivery = arg;
-    struct vc_app *app = delivery->app;
+    struct vc_app *app = arg;
     app->webhook = NULL;
     if (!err && message && message->scode >= 200 && message->scode < 300) {
         struct statement s = sql(app->db, "DELETE FROM outbox WHERE id=?");
-        num(s, 1, delivery->id);
+        num(s, 1, app->webhook_id);
         run(s);
     } else {
-        struct statement s = sql(app->db, "UPDATE outbox SET attempts=attempts+1,due=? WHERE id=?");
-        unsigned delay = 1u << (delivery->attempts < 9 ? delivery->attempts : 9);
+        struct statement s = sql(app->db, "UPDATE outbox SET attempts=min(attempts+1,9),due=? WHERE id=?");
+        unsigned delay = 1u << (app->webhook_attempts < 9 ? app->webhook_attempts : 9);
         num(s, 1, time(NULL) + delay);
-        num(s, 2, delivery->id);
+        num(s, 2, app->webhook_id);
         run(s);
     }
-    free(delivery);
 }
 
 void vc_control_tick(struct vc_app *app)
@@ -695,22 +713,18 @@ void vc_control_tick(struct vc_app *app)
     struct statement s = sql(app->db, "SELECT id,body,attempts FROM outbox WHERE due<=? ORDER BY id LIMIT 1");
     num(s, 1, time(NULL));
     if (s.p && sqlite3_step(s.p) == SQLITE_ROW) {
-        struct delivery *delivery = calloc(1, sizeof(*delivery));
-        if (delivery) {
-            delivery->app = app;
-            delivery->id = sqlite3_column_int64(s.p, 0);
-            delivery->attempts = sqlite3_column_int(s.p, 2);
-            const char *body = col(s.p, 1);
-            char signed_text[1024], signature[65];
-            snprintf(signed_text, sizeof(signed_text), "%lld.%s", (long long)delivery->id, body);
-            if (!digest(app->config.webhook_secret, signed_text, strlen(signed_text), signature) ||
-                http_request(&app->webhook, app->client, "POST", app->config.webhook_url, webhook_result,
-                             NULL, NULL, delivery, "X-Videocalls-Event: %lld\r\n"
-                             "X-Videocalls-Signature: sha256=%s\r\nContent-Type: application/json\r\n"
-                             "Content-Length: %zu\r\n\r\n%s",
-                             (long long)delivery->id, signature, strlen(body), body))
-                webhook_result(EIO, NULL, delivery);
-        }
+        app->webhook_id = sqlite3_column_int64(s.p, 0);
+        app->webhook_attempts = sqlite3_column_int(s.p, 2);
+        const char *body = col(s.p, 1);
+        char signed_text[1024], signature[65];
+        snprintf(signed_text, sizeof(signed_text), "%lld.%s", (long long)app->webhook_id, body);
+        if (!digest(app->config.webhook_secret, signed_text, strlen(signed_text), signature) ||
+            http_request(&app->webhook, app->client, "POST", app->config.webhook_url, webhook_result,
+                         NULL, NULL, app, "X-Videocalls-Event: %lld\r\n"
+                         "X-Videocalls-Signature: sha256=%s\r\nContent-Type: application/json\r\n"
+                         "Content-Length: %zu\r\n\r\n%s",
+                         (long long)app->webhook_id, signature, strlen(body), body))
+            webhook_result(EIO, NULL, app);
     }
     sqlite3_finalize(s.p);
 }

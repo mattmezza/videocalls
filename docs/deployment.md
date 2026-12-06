@@ -67,7 +67,10 @@ the reconnect state.
 
 The control URL and webhook destination use the configured `caFile`
 (default `/etc/ssl/certs/ca-certificates.crt`) to verify outbound TLS.
-Retain each node's authoritative config across restart.
+Mount that trust bundle at the configured path when using those features
+in the minimal OCI image. The controller's SQLite database persists placement
+across restarts. An external provisioner must re-register its temporary
+nodes after the controller restarts.
 
 ## Lifecycle and metrics
 
@@ -93,6 +96,6 @@ export worker network counters or track Linux resource use directly.
 The image runs as UID/GID 65532. Mount configuration and keys read-only at
 `/etc/videocalls` and a writable volume at `/var/lib/videocalls`. A Linux
 host-network deployment keeps configured media ports and advertisements
-predictable. The image contains the executable, CA certificate bundle and
-license texts. The application requires a Linux proc filesystem to launch
+predictable. The image contains the executable and license texts. The
+application requires a Linux proc filesystem to launch
 the embedded relay worker.

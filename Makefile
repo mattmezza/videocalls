@@ -14,7 +14,9 @@ endif
 all: deps $(openssl_target)
 	$(openssl_env) cmake -S . -B "$(BUILD)/native" -DCMAKE_BUILD_TYPE=Release -DVC_DEPS="$(abspath $(BUILD)/_deps)" -DVC_VERSION="$(VERSION)" $(openssl_options) $(CMAKE_ARGS)
 	cmake --build "$(BUILD)/native" --parallel "$(JOBS)"
-	cp "$(BUILD)/native/videocalls" "$(BUILD)/videocalls"
+	@stage=$$(mktemp "$(BUILD)/.videocalls.XXXXXXXX"); \
+	trap 'rm -f "$$stage"' EXIT; \
+	install -m 755 "$(BUILD)/native/videocalls" "$$stage" && mv -f "$$stage" "$(BUILD)/videocalls"
 
 deps:
 	sh scripts/fetch-deps.sh "$(BUILD)/_deps"

@@ -104,6 +104,9 @@ class Integration(unittest.TestCase):
                           demo=False, database=str(directory / "rooms.db"), tlsPem=str(pem), apiKey=KEY)
             config["nodes"][0]["signalingUrl"] = f"wss://127.0.0.1:{port}/v1/signal"
             path = directory / "all.json"
+            path.write_text(json.dumps(dict(config, tlsPem=str(directory / "cert.pem"))))
+            self.assertNotEqual(subprocess.run([BIN, "check-config", "--config", path],
+                                               capture_output=True).returncode, 0)
             path.write_text(json.dumps(config))
             subprocess.run([BIN, "check-config", "--config", path], check=True, capture_output=True)
 
@@ -162,6 +165,16 @@ class Integration(unittest.TestCase):
             path = directory / "control.json"
             path.write_text(json.dumps(config))
             stack.enter_context(service(path, "control", url(cp)))
+            def call(method, path, body=None, **kwargs):
+                return request(url(cp), method, path, body, **kwargs)
+
+            waiting = call("POST", "/v1/rooms", {"id": "waiting", "expectedParticipants": 100,
+                                                   "region": "eu", "allowProvisioning": True})
+            self.assertEqual(waiting[0], 202)
+            self.assertEqual(waiting[1]["state"], "waiting")
+            self.assertEqual(call("POST", "/v1/rooms/waiting/join-credentials",
+                                  {"participantId": "guest"})[1]["error"], "room_waiting")
+
             nodes = {}
             for node, (_, _, port) in zip(config["nodes"], profiles, strict=True):
                 media = dict(config, listen=f"127.0.0.1:{port}", nodeId=node["id"], nodes=[node], controlUrl=url(cp))
@@ -169,10 +182,19 @@ class Integration(unittest.TestCase):
                 media_path.write_text(json.dumps(media))
                 nodes[node["id"]] = stack.enter_context(service(media_path, "media", url(port)))
 
-            def call(method, path, body=None, **kwargs):
-                return request(url(cp), method, path, body, **kwargs)
 
-            wait(lambda: all(n["healthy"] for n in call("GET", "/v1/nodes")[1]["nodes"]))
+            temporary = {
+                "id": "tmp", "region": "eu", "profile": "large",
+                "signalingUrl": f"ws://127.0.0.1:{free_port()}/v1/signal",
+                "joinSecret": "long-temporary-node-join-key-test",
+                "heartbeatSecret": "long-temporary-heartbeat-key-test",
+                "draining": True,
+            }
+            self.assertEqual(call("POST", "/v1/nodes", temporary, key=None)[0], 401)
+            self.assertEqual(call("POST", "/v1/nodes", temporary)[0], 201)
+            self.assertEqual(call("POST", "/v1/nodes", temporary)[0], 200)
+            wait(lambda: all(n["healthy"] for n in call("GET", "/v1/nodes")[1]["nodes"][:2]))
+            self.assertEqual(call("DELETE", "/v1/rooms/waiting")[0], 200)
             self.assertEqual(call("POST", "/v1/nodes/heartbeat", {"id": "large"})[0], 401)
             with concurrent.futures.ThreadPoolExecutor(max_workers=12) as workers:
                 replies = list(workers.map(lambda _: call("POST", "/v1/rooms",

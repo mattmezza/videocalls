@@ -11,6 +11,7 @@
 
 #define VC_SLOTS (VC_SEND_SLOTS + VC_RECV_SLOTS)
 #define VC_DATAGRAM 2048
+#define VC_INBOUND_SSRCS 32
 #define MID_URI "urn:ietf:params:rtp-hdrext:sdes:mid"
 #define RID_URI "urn:ietf:params:rtp-hdrext:sdes:rtp-stream-id"
 #define LEVEL_URI "urn:ietf:params:rtp-hdrext:ssrc-audio-level"
@@ -31,6 +32,8 @@ struct vc_transport {
     uint64_t started, consent, handshake;
     bool ready, failed;
     unsigned checks, accepted_checks, dtls_packets;
+    uint32_t inbound_ssrc[VC_INBOUND_SSRCS];
+    size_t inbound_count;
     vc_packet_handler *packet;
     vc_state_handler *state;
     void *arg;
@@ -246,11 +249,20 @@ static void received(const struct sa *src, struct mbuf *mb, void *arg)
     if ((p[0] >> 6) != 2)
         return;
     bool rtcp = p[1] >= 192 && p[1] <= 223;
+    /* The wildcard libSRTP policy can allocate one stream per authenticated SSRC. */
+    size_t offset = rtcp ? 4 : 8;
+    uint32_t ssrc = (uint32_t)p[offset] << 24 | (uint32_t)p[offset + 1] << 16 |
+                    (uint32_t)p[offset + 2] << 8 | (uint32_t)p[offset + 3];
+    size_t slot = 0;
+    while (slot < t->inbound_count && t->inbound_ssrc[slot] != ssrc) slot++;
+    if (slot == VC_INBOUND_SSRCS) return;
     int length = (int)size;
     srtp_err_status_t status = rtcp ? srtp_unprotect_rtcp(t->input, p, &length)
                                    : srtp_unprotect(t->input, p, &length);
     if (status != srtp_err_status_ok)
         return;
+    if (slot == t->inbound_count)
+        t->inbound_ssrc[t->inbound_count++] = ssrc;
     t->app->metrics.ingress += size;
     t->app->metrics.ingress_packets++;
     t->packet(t->arg, p, (size_t)length, rtcp);
@@ -349,6 +361,7 @@ struct vc_transport *vc_transport_open(struct vc_app *app, const char *offer,
     if (!t->udp || dtls_listen(&t->dtls, NULL, t->udp, 4, 20, incoming, t) ||
         udp_register_helper(&t->filter, t->udp, 10, NULL, dtls_filter, t))
         goto failed;
+    udp_rxsz_set(t->udp, VC_DATAGRAM + 1);
     dtls_set_mtu(t->dtls, 1200);
     dtls_set_single(t->dtls, true);
     return t;

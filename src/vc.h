@@ -39,6 +39,7 @@ struct vc_node {
     char stun[VC_URL], turn_udp[VC_URL], turn_tls[VC_URL];
     int64_t last_seen;
     int ingress_kbps, egress_kbps, pps, cpu_pct, relay_pct;
+    unsigned pressure;
     bool draining, configured_drain, local;
     cJSON *participants;
 };
@@ -80,6 +81,8 @@ struct vc_app {
     struct vc_metrics metrics;
     char config_path[VC_PATH];
     size_t sockets, online;
+    int64_t webhook_id;
+    int webhook_attempts;
     uint32_t media_next;
     int relay_pid;
     bool stopping, draining, relay_failed;
@@ -95,6 +98,7 @@ bool vc_secret_equal(const char *a, const char *b);
 struct vc_node *vc_node(struct vc_config *config, const char *id);
 const struct vc_profile *vc_profile(const struct vc_config *config, const char *id);
 int vc_config_read(struct vc_config *config, const char *path, enum vc_role role);
+int vc_config_node(struct vc_config *c, const cJSON *entry, struct vc_node *n);
 int vc_relay_start(struct vc_app *app);
 bool vc_relay_config_valid(const struct vc_config *config);
 int vc_coturn_main(int argc, char **argv);

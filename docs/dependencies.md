@@ -17,10 +17,11 @@ All source archives are locked by version or commit and SHA-256 in
 
 The native development build uses the host C runtime and OpenSSL. The
 release build uses musl and statically linked application dependencies.
-The OCI construction also packages the Alpine CA bundle for outbound
-certificate verification. Playwright, Python, CMake, npm and other
+Operators provide the CA bundle for outbound certificate verification in
+OCI deployments that use split roles or webhooks. Playwright, Python,
+CMake, npm and other
 tooling stay on the build or load-generation machine. OpenSSL build-time
-Perl utilities and coturn database drivers do not enter the runtime.
+Perl utilities and coturn database drivers run outside the runtime.
 
 The initial transport spike selected libre for asynchronous I/O and
 protocol primitives and libSRTP for secure media. Libre's ICE agent is

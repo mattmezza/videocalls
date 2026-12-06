@@ -4,10 +4,34 @@
 #include <errno.h>
 #include <math.h>
 #include <openssl/crypto.h>
+#include <openssl/err.h>
+#include <openssl/ssl.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
+
+static int no_pem_password(char *buffer, int size, int writing, void *arg)
+{
+    (void)buffer;
+    (void)size;
+    (void)writing;
+    (void)arg;
+    return 0;
+}
+
+static bool valid_tls_pem(const char *path)
+{
+    SSL_CTX *ctx = SSL_CTX_new(TLS_server_method());
+    if (!ctx) return false;
+    SSL_CTX_set_default_passwd_cb(ctx, no_pem_password);
+    bool valid = SSL_CTX_use_certificate_chain_file(ctx, path) == 1 &&
+                 SSL_CTX_use_PrivateKey_file(ctx, path, SSL_FILETYPE_PEM) == 1 &&
+                 SSL_CTX_check_private_key(ctx) == 1;
+    SSL_CTX_free(ctx);
+    if (!valid) ERR_clear_error();
+    return valid;
+}
 
 bool vc_has_control(const struct vc_app *app)
 {
@@ -145,6 +169,27 @@ static int load_profiles(struct vc_config *c, const cJSON *json)
     return c->profile_count ? 0 : EINVAL;
 }
 
+int vc_config_node(struct vc_config *c, const cJSON *entry, struct vc_node *n)
+{
+    if (!cJSON_IsObject(entry)) return EINVAL;
+    memset(n, 0, sizeof(*n));
+    int err = READ(entry, "id", n->id, true) | READ(entry, "region", n->region, true) |
+        READ(entry, "profile", n->profile, true) | READ(entry, "signalingUrl", n->signal, true) |
+        READ(entry, "joinSecret", n->key, true) | READ(entry, "heartbeatSecret", n->heartbeat_key, false) |
+        READ(entry, "stunUrl", n->stun, false) | READ(entry, "turnUdpUrl", n->turn_udp, false) |
+        READ(entry, "turnTlsUrl", n->turn_tls, false);
+    n->local = !strcmp(n->id, c->node_id) && c->role == VC_ALL;
+    if (err || !vc_id(n->id) || !vc_id(n->region) || !vc_profile(c, n->profile) ||
+        !flag(entry, "draining", &n->configured_drain) || !secret(n->key) ||
+        (!n->local && !secret(n->heartbeat_key)) ||
+        !(url(n->signal, "wss://") || (c->insecure_loopback && url(n->signal, "ws://"))) ||
+        (*n->stun && !url(n->stun, "stun:")) || (*n->turn_udp && !url(n->turn_udp, "turn:")) ||
+        (*n->turn_tls && !url(n->turn_tls, "turns:")) ||
+        ((*n->turn_udp || *n->turn_tls) && !secret(c->turn_secret)))
+        return EINVAL;
+    return 0;
+}
+
 static int load_nodes(struct vc_config *c, const cJSON *json)
 {
     const cJSON *nodes = cJSON_GetObjectItemCaseSensitive(json, "nodes");
@@ -152,21 +197,10 @@ static int load_nodes(struct vc_config *c, const cJSON *json)
         return EINVAL;
     const cJSON *entry;
     cJSON_ArrayForEach(entry, nodes) {
-        if (!cJSON_IsObject(entry) || c->node_count == VC_MAX_NODES)
+        if (c->node_count == VC_MAX_NODES)
             return EINVAL;
         struct vc_node *n = &c->nodes[c->node_count];
-        int err = READ(entry, "id", n->id, true) | READ(entry, "region", n->region, true) |
-            READ(entry, "profile", n->profile, true) | READ(entry, "signalingUrl", n->signal, true) |
-            READ(entry, "joinSecret", n->key, true) | READ(entry, "heartbeatSecret", n->heartbeat_key, false) |
-            READ(entry, "stunUrl", n->stun, false) | READ(entry, "turnUdpUrl", n->turn_udp, false) |
-            READ(entry, "turnTlsUrl", n->turn_tls, false);
-        n->local = !strcmp(n->id, c->node_id) && c->role == VC_ALL;
-        if (err || !vc_id(n->id) || !vc_id(n->region) || !vc_profile(c, n->profile) || vc_node(c, n->id) ||
-            !flag(entry, "draining", &n->configured_drain) || !secret(n->key) ||
-            (!n->local && !secret(n->heartbeat_key)) ||
-            !(url(n->signal, "wss://") || (c->insecure_loopback && url(n->signal, "ws://"))) ||
-            (*n->stun && !url(n->stun, "stun:")) || (*n->turn_udp && !url(n->turn_udp, "turn:")) ||
-            (*n->turn_tls && !url(n->turn_tls, "turns:")))
+        if (vc_config_node(c, entry, n) || vc_node(c, n->id))
             return EINVAL;
         c->node_count++;
     }
@@ -205,7 +239,7 @@ int vc_config_read(struct vc_config *c, const char *path, enum vc_role role)
     if (role != VC_TURN) {
         struct sa addr;
         if (sa_decode(&addr, c->listen, strlen(c->listen)) || !sa_port(&addr) ||
-            (c->insecure_loopback ? !sa_is_loopback(&addr) : access(c->tls_pem, R_OK)) ||
+            (c->insecure_loopback ? !sa_is_loopback(&addr) : !valid_tls_pem(c->tls_pem)) ||
             !(url(c->origin, "https://") || (c->insecure_loopback && url(c->origin, "http://"))) ||
             !*c->database)
             err = EINVAL;
