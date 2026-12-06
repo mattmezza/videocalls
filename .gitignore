@@ -1,0 +1,8 @@
+/build/
+/dist/
+/node_modules/
+/state/
+/.local/
+*.db
+*.db-wal
+*.db-shm

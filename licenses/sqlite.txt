@@ -1,0 +1,2 @@
+SQLite is dedicated to the public domain by its authors. See
+https://sqlite.org/copyright.html and the header of the pinned amalgamation.

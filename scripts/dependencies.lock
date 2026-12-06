@@ -1,0 +1,8 @@
+# name sha256 URL
+re deaf0a726c425e18a18be2050eb27bc5b3f3c0f35d98348ddab08c015e52e480 https://codeload.github.com/baresip/re/tar.gz/b827bcaf55a18be141ca7bcee1e22872a3a29656
+coturn 6446bb756cbe423e77a92e5630cebe6a29d21240b9f80e8d4e5bf6ef8acf22a9 https://codeload.github.com/coturn/coturn/tar.gz/0177bcd37302ce7e3faaf3aeccf42a8a066e6751
+srtp 1ef3e6315e0ea3cd05f4980c8b5f7a9df369e3d586f5e0616e6cc4c778401d4c https://codeload.github.com/cisco/libsrtp/tar.gz/6ff02afa8d2dc3f2e8896af391d137c1c66ff6fa
+json 7fa616e3046edfa7a28a32d5f9eacfd23f92900fe1f8ccd988c1662f30454562 https://codeload.github.com/DaveGamble/cJSON/tar.gz/v1.7.19
+libevent b2f050a2e5b0631ca851de514c19739896b1ef0f7f0b79a1bc5a81f63db1335b https://codeload.github.com/libevent/libevent/tar.gz/79ddfb460847999b807cba76d04e73891f29c6ee
+openssl d02b6e969838d102887af8f3956e2710472dae2a070b4d943f5c76d1885a5672 https://codeload.github.com/openssl/openssl/tar.gz/938b2b47eb2a7c2d12fd0f23aa14b560249883ca
+sqlite 68e913b0fe8ec6b4e5f391c594a28872884e80d6cd042a1e50c957be46b5aa4d https://sqlite.org/2026/sqlite-amalgamation-3540000.zip

@@ -1,0 +1,28 @@
+{
+  "listen": "127.0.0.1:8443",
+  "origin": "http://127.0.0.1:8443",
+  "insecureLoopback": true,
+  "demo": true,
+  "database": "./state/videocalls.db",
+  "apiKey": "development-api-key-loopback-only",
+  "nodeId": "dev",
+  "mediaBind": "127.0.0.1",
+  "mediaPublicIp": "127.0.0.1",
+  "profiles": {
+    "standard": {
+      "maxParticipantsPerRoom": 24,
+      "ingressBudgetMbps": 80,
+      "egressBudgetMbps": 140,
+      "packetBudgetPps": 45000
+    }
+  },
+  "nodes": [
+    {
+      "id": "dev",
+      "region": "local",
+      "profile": "standard",
+      "signalingUrl": "ws://127.0.0.1:8443/v1/signal",
+      "joinSecret": "development-join-key-loopback-only"
+    }
+  ]
+}

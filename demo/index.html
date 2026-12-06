@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Videocalls</title>
+  <link rel="stylesheet" href="/sdk/v1/call.css">
+  <script type="module" src="/demo.mjs"></script>
+</head>
+<body class="vc-demo">
+  <header class="vc-header"><a href="/" aria-label="Videocalls home">videocalls<span>.</span></a></header>
+  <main>
+    <form id="join" class="vc-join">
+      <div class="vc-preview">
+        <video id="preview" autoplay muted playsinline aria-label="Camera preview"></video>
+        <button id="preview-toggle" type="button">Preview devices</button>
+      </div>
+      <div class="vc-details">
+        <h1>Join a call</h1>
+        <label for="room">Call ID</label>
+        <input id="room" required maxlength="64" pattern="[A-Za-z0-9_\-]+" value="team-sync" autocomplete="off">
+        <label for="name">Your name</label>
+        <input id="name" required maxlength="64" pattern="[A-Za-z0-9_\-]+" placeholder="e.g. alex" autocomplete="nickname">
+        <div class="vc-options">
+          <label><input id="microphone" type="checkbox" checked> Microphone</label>
+          <label><input id="camera" type="checkbox" checked> Camera</label>
+        </div>
+        <button class="vc-primary" type="submit">Join call</button>
+        <p id="join-error" role="alert"></p>
+      </div>
+    </form>
+    <div id="call"></div>
+    <button id="diagnostics" type="button" hidden>Download diagnostics</button>
+  </main>
+</body>
+</html>
