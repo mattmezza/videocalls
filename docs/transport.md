@@ -45,8 +45,9 @@ feature. Reconnecting the same identity replaces the previous server peer.
 The SFU authenticates incoming packets, identifies a publication by SSRC
 and negotiated MID/RID, and does per-subscriber RTP sequence, timestamp and
 payload type translation. It preserves VP8 frame starts when changing sources
-or layers. It sends RTCP sender reports, requests PLI keyframes, retransmits
-a bounded cache on Generic NACK, and uses receiver-report loss and a
+or layers. It sends RTCP sender reports to viewers and receiver reports to
+publishers, requests PLI keyframes, retransmits a bounded cache on Generic
+NACK, and uses receiver-report loss and a
 per-receiver token bucket to reduce camera demand. Audio and screen traffic
 bypass the camera token bucket. The server selects at most one camera
 encoding per participant and viewer. The initial three encoder targets
@@ -83,7 +84,8 @@ Use a narrow Origin and relay peer allowlist. The demo binds only to local
 loopback and issues open local credentials for testing.
 
 The design follows the browser media transport and TURN behavior described
-by [RFC 8825](https://www.rfc-editor.org/info/rfc8825/),
+by [RFC 3550](https://www.rfc-editor.org/rfc/rfc3550.html#section-6.4),
+[RFC 8825](https://www.rfc-editor.org/info/rfc8825/),
 [RFC 8834](https://www.rfc-editor.org/rfc/rfc8834), and
 [RFC 8656](https://www.rfc-editor.org/rfc/rfc8656). LiveKit informs
 [selective subscriptions](https://docs.livekit.io/transport/media/subscribe/),

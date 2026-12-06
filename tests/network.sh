@@ -2,8 +2,8 @@
 # Run the service and browser workload in isolated network namespaces.
 set -eu
 case "${1:-meeting}" in
-    meeting|loss|blocked|livekit) scenario=${1:-meeting} ;;
-    *) printf '%s\n' 'Usage: sh tests/network.sh meeting|loss|blocked|livekit [server-image]' >&2; exit 2 ;;
+    meeting|loss|limited|blocked|livekit) scenario=${1:-meeting} ;;
+    *) printf '%s\n' 'Usage: sh tests/network.sh meeting|loss|limited|blocked|livekit [server-image]' >&2; exit 2 ;;
 esac
 server_image=${2:-videocalls-build:amd64}
 client_image=videocalls-browser-test:1.56.1
@@ -110,7 +110,7 @@ if ! docker run --rm --network "$network" --add-host "calls.test:$browser_addres
   --cap-add NET_ADMIN --shm-size=768m --memory="${VC_GENERATOR_MEMORY:-6g}" \
   --mount "type=bind,source=$workspace,target=/workspace" \
   --mount "type=bind,source=$mount,target=/fixture,readonly" \
-  -w /workspace -e "VC_API_KEY=$api" -e "VC_SCENARIO=$scenario" -e "VC_NODE_IP=$ip" \
+  -w /workspace -e "VC_API_KEY=$api" -e "VC_SCENARIO=$scenario" -e "VC_NODE_IP=$ip" -e VC_TEST_NAMESPACE=1 \
   -e VC_BASE_URL=https://calls.test:8443 -e NODE_EXTRA_CA_CERTS=/fixture/cert.pem \
   -e "VC_DURATION=${VC_DURATION:-20}" -e "VC_CLIENTS=$clients" -e "VC_CHURN=${VC_CHURN:-0}" \
   "$client_image" sh -eu -c '
@@ -137,7 +137,7 @@ if ! docker run --rm --network "$network" --add-host "calls.test:$browser_addres
         tc qdisc add dev eth0 root netem delay 55ms 12ms loss 1% reorder 3% 25%
         exec node tests/benchmark.mjs
         ;;
-      meeting) exec node tests/benchmark.mjs ;;
+      meeting|limited) exec node tests/benchmark.mjs ;;
     esac
   '; then
     docker logs "$server" >&2

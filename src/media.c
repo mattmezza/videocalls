@@ -14,6 +14,8 @@ struct peer;
 struct source {
     uint32_t ssrc;
     uint64_t last, pli;
+    uint64_t sr_time, jitter;
+    uint32_t sr_ntp, first_seq, highest_seq, received, last_expected, last_received, transit;
 };
 struct sub {
     struct le le;
@@ -45,7 +47,7 @@ struct peer {
     struct visible visible[VC_CAMERA_SLOTS];
     struct vc_claim claim;
     size_t num_visible;
-    uint64_t since, lease, last_audio, window_start, budget_at;
+    uint64_t since, lease, last_audio, window_start, budget_at, last_rr;
     uint32_t messages, budget, camera_tokens, feedback_good;
     uint8_t level, demand;
     bool joined, dead, hidden, screen, audio, camera, may_send_demand;
@@ -434,7 +436,7 @@ static int find_source(struct peer *p, uint8_t *packet, size_t h, int *layer, ui
         struct source *source = &p->source[i][*layer];
         if (source->ssrc && tmr_jiffies() - source->last < 2000)
             return -1;
-        source->ssrc = ssrc;
+        *source = (struct source){ .ssrc = ssrc };
         return i;
     }
     return -1;
@@ -582,6 +584,18 @@ static void feedback(struct peer *p, const uint8_t *packet, size_t size, uint64_
         size_t n = ((size_t)u16(header + 2) + 1) * 4;
         if ((header[0] >> 6) != 2 || n > size - i) return;
         unsigned format = header[0] & 31;
+        if (header[1] == 200 && n >= 28) {
+            uint32_t ssrc = u32(header + 4);
+            for (size_t kind = 0; kind < VC_SEND_SLOTS; kind++) {
+                for (size_t layer = 0; layer < 3; layer++) {
+                    struct source *source = &p->source[kind][layer];
+                    if (source->ssrc && source->ssrc == ssrc) {
+                        source->sr_ntp = (u32(header + 8) << 16) | (u32(header + 12) >> 16);
+                        source->sr_time = now;
+                    }
+                }
+            }
+        }
         if (n >= 12 && (header[1] == 205 || header[1] == 206)) {
             struct sub *s = feedback_target(p, u32(header + 8));
             if (s && s->kind != VC_AUDIO && header[1] == 206 && format == 1)
@@ -616,6 +630,23 @@ static void feedback(struct peer *p, const uint8_t *packet, size_t size, uint64_
     }
 }
 
+static void record_arrival(struct source *source, uint16_t seq, uint32_t ts, uint32_t rate, uint64_t now)
+{
+    uint32_t transit = (uint32_t)(now * rate) - ts;
+    if (!source->received) {
+        source->first_seq = source->highest_seq = seq;
+    } else {
+        uint16_t delta = (uint16_t)(seq - source->highest_seq);
+        if (delta < 32768) source->highest_seq += delta;
+        int64_t difference = (int32_t)(transit - source->transit);
+        uint64_t absolute = (uint64_t)(difference < 0 ? -difference : difference);
+        source->jitter = source->jitter + absolute - ((source->jitter + 8) >> 4);
+    }
+    source->transit = transit;
+    source->received++;
+    source->last = now;
+}
+
 static void packet_received(void *arg, uint8_t *packet, size_t n, bool rtcp)
 {
     struct peer *pub = arg;
@@ -636,7 +667,8 @@ static void packet_received(void *arg, uint8_t *packet, size_t n, bool rtcp)
     uint32_t ssrc = u32(packet + 8);
     int layer = 0, kind = find_source(pub, packet, start, &layer, ssrc);
     if (kind < 0 || !(pub->claim.permissions & (1 << kind))) return;
-    pub->source[kind][layer].last = now;
+    record_arrival(&pub->source[kind][layer], u16(packet + 2), u32(packet + 4),
+                   kind == VC_AUDIO ? 48 : 90, now);
     if (kind == VC_AUDIO && pub->audio) {
         size_t len = 0;
         const struct vc_slot *slot = vc_transport_slot(pub->transport, VC_AUDIO);
@@ -855,6 +887,57 @@ static void signal_message(const struct websock_hdr *header, struct mbuf *mb, vo
     cJSON_Delete(body);
 }
 
+static void rtcp_cname(uint8_t *packet, uint32_t ssrc)
+{
+    packet[0] = 0x81; packet[1] = 202; packet[3] = 5;
+    w32(packet + 4, ssrc);
+    packet[8] = 1; packet[9] = 10;
+    memcpy(packet + 10, "videocalls", 10);
+    /* The zeroed remainder supplies the end byte and alignment. */
+}
+
+static void receiver_report(struct peer *p, uint64_t now)
+{
+    if (now - p->last_rr < 1000 || !vc_transport_ready(p->transport)) return;
+    uint8_t packet[8 + 24 * VC_SEND_SLOTS * 3 + 24 + 32] = {0x80, 201};
+    uint32_t ssrc = vc_transport_slot(p->transport, VC_SEND_SLOTS)->ssrc;
+    w32(packet + 4, ssrc);
+    size_t offset = 8;
+    unsigned count = 0;
+    for (size_t kind = 0; kind < VC_SEND_SLOTS; kind++) {
+        for (size_t layer = 0; layer < 3; layer++) {
+            struct source *source = &p->source[kind][layer];
+            if (!source->received || source->received == source->last_received) continue;
+            uint32_t expected = source->highest_seq - source->first_seq + 1;
+            uint32_t interval = expected - source->last_expected;
+            uint32_t received = source->received - source->last_received;
+            int64_t lost = (int64_t)expected - source->received;
+            if (lost > 8388607) lost = 8388607;
+            if (lost < -8388608) lost = -8388608;
+            unsigned fraction = interval && interval > received ?
+                (unsigned)(((uint64_t)(interval - received) << 8) / interval) : 0;
+            w32(packet + offset, source->ssrc);
+            w32(packet + offset + 4, (fraction << 24) | ((uint32_t)lost & 0xffffff));
+            w32(packet + offset + 8, source->highest_seq);
+            w32(packet + offset + 12, (uint32_t)(source->jitter >> 4));
+            w32(packet + offset + 16, source->sr_ntp);
+            if (source->sr_time)
+                w32(packet + offset + 20, (uint32_t)((now - source->sr_time) * 65536 / 1000));
+            source->last_expected = expected;
+            source->last_received = source->received;
+            offset += 24;
+            count++;
+        }
+    }
+    if (count) {
+        packet[0] |= (uint8_t)count;
+        w16(packet + 2, (uint16_t)(offset / 4 - 1));
+        rtcp_cname(packet + offset, ssrc);
+        vc_transport_send(p->transport, packet, offset + 24, sizeof(packet), true);
+    }
+    p->last_rr = now;
+}
+
 static void sender_reports(struct peer *p, uint64_t now)
 {
     if (!vc_transport_ready(p->transport)) return;
@@ -872,11 +955,8 @@ static void sender_reports(struct peer *p, uint64_t now)
         w32(packet + 16, s->clock.out_timestamp + (uint32_t)((now - s->last) * (s->kind == VC_AUDIO ? 48 : 90)));
         w32(packet + 20, s->packets);
         w32(packet + 24, s->octets);
-        packet[28] = 0x81; packet[29] = 202; packet[31] = 4;
-        w32(packet + 32, ssrc);
-        packet[36] = 1; packet[37] = 10;
-        memcpy(packet + 38, "videocalls", 10);
-        if (!vc_transport_send(p->transport, packet, 48, sizeof(packet), true))
+        rtcp_cname(packet + 28, ssrc);
+        if (!vc_transport_send(p->transport, packet, 52, sizeof(packet), true))
             s->last_report = now;
     }
 }
@@ -955,6 +1035,7 @@ void vc_media_tick(struct vc_app *app)
             screen_state(p, "release");
         layout(p, now);
         sender_reports(p, now);
+        receiver_report(p, now);
 
         unsigned demand = 0;
         for (struct le *sub = p->subscribers[VC_CAMERA].head; sub; sub = sub->next) {

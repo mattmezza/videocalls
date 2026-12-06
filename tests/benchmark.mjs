@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { stat, readFile } from "node:fs/promises";
 import { arch, cpus, release, version } from "node:os";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -16,9 +17,11 @@ const target = livekit ? "https://calls.test:8443" : process.env.VC_BASE_URL;
 const key = process.env.VC_METRICS_KEY || process.env.VC_API_KEY;
 const room = process.env.VC_ROOM || `bench-${Date.now()}`;
 const churn = process.env.VC_CHURN === "1";
+const limitDownlink = process.env.VC_SCENARIO === "limited";
 const visible = Math.min(count - 1, 10);
 assert(Number.isInteger(count) && count >= 2 && count <= 100);
 assert(Number.isInteger(seconds) && seconds >= 4);
+assert(!limitDownlink || process.env.VC_TEST_NAMESPACE === "1", "Run the limited scenario with tests/network.sh");
 const startup = performance.now();
 const server = target ? { baseUrl: target, close: async () => {}, logs: () => "" } :
   await fixture(binary, { seats: Math.max(24, count), cpu, relay });
@@ -79,6 +82,19 @@ async function cameraSelections() {
     .filter(item => item.kind === "camera").map(item => item.participantId).sort())));
 }
 
+async function mediaSnapshot() {
+  return Promise.all(pages.map(page => page.evaluate(async () => {
+    const inbound = (await window.room.diagnostics()).media.filter(row => row.type === "inbound-rtp");
+    const video = inbound.filter(row => row.kind === "video" && row.framesDecoded > 2);
+    const screens = video.filter(row => row.frameWidth >= 1920 && row.frameHeight >= 1080).length;
+    const audio = inbound.filter(row => row.kind === "audio" && row.packetsReceived > 4);
+    return { cameras: video.length - screens, screens, audio: audio.length,
+      audioPackets: audio.reduce((sum, row) => sum + row.packetsReceived, 0),
+      audioPacketsLost: audio.reduce((sum, row) => sum + (row.packetsLost || 0), 0),
+      cameraSubscriptions: [...window.room.subscriptions.values()].filter(item => item.kind === "camera").length };
+  })));
+}
+
 function percentile(values, q) {
   const ordered = values.slice().sort((a, b) => a - b);
   return ordered[Math.max(0, Math.ceil(ordered.length * q) - 1)];
@@ -106,13 +122,25 @@ try {
   await pages[0].evaluate(() => window.room.startScreenShare());
   await Promise.all(pages.slice(1).map(page => decoded(page, { screen: true, timeout: 25000 })));
   const initialSelections = await cameraSelections();
-  await sleep(seconds * 1000);
-  const withScreen = await Promise.all(pages.slice(1).map(page => page.evaluate(async () => {
-    const media = (await window.room.diagnostics()).media;
-    const video = media.filter(row => row.type === "inbound-rtp" && row.kind === "video" && row.framesDecoded > 2);
-    const screens = video.filter(row => row.frameWidth >= 1920 && row.frameHeight >= 1080).length;
-    return { cameras: video.length - screens, screens };
-  })));
+  let bandwidth;
+  if (limitDownlink) {
+    await sleep(2000);
+    const before = await mediaSnapshot();
+    execFileSync("tc", ["qdisc", "add", "dev", "eth0", "ingress"]);
+    try {
+      execFileSync("tc", ["filter", "add", "dev", "eth0", "parent", "ffff:", "protocol", "ip", "prio", "1",
+        "u32", "match", "ip", "protocol", "17", "0xff", "police", "rate", "4mbit", "burst", "64k", "drop", "flowid", ":1"]);
+      await sleep(seconds * 1000);
+      bandwidth = { before, limited: await mediaSnapshot() };
+    } finally {
+      execFileSync("tc", ["qdisc", "del", "dev", "eth0", "ingress"]);
+    }
+    await sleep(8000);
+    bandwidth.afterEightSeconds = await mediaSnapshot();
+  } else {
+    await sleep(seconds * 1000);
+  }
+  const withScreen = (await mediaSnapshot()).slice(1);
   let participantsRejoined = 0;
   if (churn) {
     const index = count - 1;
@@ -150,7 +178,7 @@ try {
     viewersWithFullLayout, viewersWithChangedLayout, participantsRejoined,
     viewersDecodingFullLayoutWithScreen: withScreen.filter(result => result.cameras >= visible && result.screens === 1).length
   };
-  console.log(JSON.stringify({ summary, samples, reports }, null, 2));
+  console.log(JSON.stringify({ summary, samples, reports, bandwidth }, null, 2));
 } catch (error) {
   console.error(server.logs());
   throw error;
