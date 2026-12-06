@@ -39,3 +39,8 @@ jobs:
           node --test tests/sdk.test.mjs
           sh tests/install.sh
           node tests/browser.mjs dist/videocalls-linux-amd64
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: videocalls-preview-${{ matrix.arch }}
+          path: dist/videocalls-linux-${{ matrix.arch }}
+          if-no-files-found: error

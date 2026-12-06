@@ -43,7 +43,7 @@ export async function fixture(binary, { relay, seats = 24, cpu, mediaIp } = {}) 
       "listening-ip=127.0.0.1", "relay-ip=127.0.0.1", `listening-port=${udp}`, `tls-listening-port=${tls}`,
       "min-port=42000", "max-port=42127", "realm=videocalls.test", "use-auth-secret",
       `static-auth-secret=${config.turnSecret}`, `cert=${cert}`, `pkey=${key}`, "allow-loopback-peers",
-      "no-dtls", "no-cli", "relay-threads=1", "total-quota=128", "user-quota=4", "bps-capacity=16000000", "max-bps=2000000"
+      "no-dtls", "no-cli", "cpus=1", "relay-threads=1", "total-quota=128", "user-quota=4", "bps-capacity=16000000", "max-bps=2000000"
     ].join("\n") + "\n", { mode: 0o600 });
     if (relay === "udp") config.nodes[0].turnUdpUrl = `turn:127.0.0.1:${udp}?transport=udp`;
     if (relay === "tls") config.nodes[0].turnTlsUrl = `turns:127.0.0.1:${tls}?transport=tcp`;
@@ -80,50 +80,40 @@ export async function fixture(binary, { relay, seats = 24, cpu, mediaIp } = {}) 
   throw new Error(`Server did not start\n${logs}`);
 }
 
+export async function routeMediaFixture(page, baseUrl) {
+  const path = new URL("./media-fixture.mjs", import.meta.url);
+  await page.route(new URL("/__videocalls_media_fixture__.mjs", baseUrl).href, route =>
+    route.fulfill({ contentType: "text/javascript", path: path.pathname }));
+}
+
 export async function connect(page, baseUrl, id, settings = {}) {
-  await page.goto(baseUrl);
+  await routeMediaFixture(page, baseUrl);
+  if (settings.external) {
+    const entry = new URL("/__videocalls_test__", baseUrl).href;
+    await page.route(entry, route => route.fulfill({
+      status: 200, contentType: "text/html", body: "<!doctype html><title>Videocalls test</title><main id=call></main>"
+    }));
+    await page.exposeFunction("issueTestCredentials", async callId => {
+      const response = await fetch(new URL(`/v1/rooms/${encodeURIComponent(callId)}/join-credentials`, baseUrl), {
+        method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.VC_API_KEY}` },
+        body: JSON.stringify({ participantId: id, permissions: 7 })
+      });
+      if (!response.ok) throw new Error(`Credential status ${response.status} ${await response.text()}`);
+      return response.json();
+    });
+    await page.goto(entry);
+  } else {
+    await page.goto(baseUrl);
+  }
   return page.evaluate(async ({ id, settings }) => {
     const sdk = await import("/sdk/v1/videocalls.mjs");
-    function visuals(width, height, fps, screen) {
-      const canvas = document.createElement("canvas");
-      canvas.width = width;
-      canvas.height = height;
-      const context = canvas.getContext("2d");
-      let frame = 0;
-      function draw() {
-        context.fillStyle = screen ? "#0f141a" : "#285452";
-        context.fillRect(0, 0, width, height);
-        context.fillStyle = "#f1f5f6";
-        context.font = `${screen ? 22 : 45}px monospace`;
-        for (let i = 0; i < (screen ? 28 : 2); i++)
-          context.fillText(screen ? `  ${i + 1}    WebRTC screen detail  ${id}   0123456789   sample frame ${frame}` : `${id}    ${frame}`,
-            18, 55 + i * (screen ? 28 : 60));
-        context.fillStyle = "#ff9460";
-        context.fillRect((frame++ * 5) % (width - 80), height - 75, 80, 50);
-      }
-      draw();
-      const timer = setInterval(draw, 1000 / fps);
-      const stream = canvas.captureStream(fps);
-      window.cleanup.push(() => clearInterval(timer));
-      return stream;
-    }
-    window.cleanup = [];
-    const trackStream = visuals(settings.width || 960, settings.height || 540, settings.fps || 20, false);
-    const audio = new AudioContext();
-    await audio.resume();
-    const tone = audio.createOscillator(), destination = audio.createMediaStreamDestination(), gain = audio.createGain();
-    tone.frequency.value = 280 + id.length * 23;
-    gain.gain.value = 0.09;
-    tone.connect(gain).connect(destination);
-    tone.start();
-    window.cleanup.push(() => audio.close());
-    trackStream.addTrack(destination.stream.getAudioTracks()[0]);
-    Object.defineProperty(navigator.mediaDevices, "getDisplayMedia", {
-      configurable: true, value: async () => visuals(1920, 1080, 12, true)
-    });
+    const { makeMediaFixture } = await import("/__videocalls_media_fixture__.mjs");
+    const { camera: trackStream, screen } = await makeMediaFixture(id, settings);
+    Object.defineProperty(navigator.mediaDevices, "getDisplayMedia", { configurable: true, value: async () => screen() });
     const errors = window.callErrors = [];
     const calls = sdk.createVideocalls({
       async getJoinCredentials({ callId, signal }) {
+        if (settings.external) return window.issueTestCredentials(callId);
         const response = await fetch("/demo/join", { method: "POST", signal,
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ callId, participantId: id, expectedParticipants: settings.seats || 10 }) });
@@ -133,6 +123,24 @@ export async function connect(page, baseUrl, id, settings = {}) {
     });
     const room = window.room = await calls.join({ callId: settings.room || "test",
       stream: trackStream, iceTransportPolicy: settings.relay ? "relay" : "all" });
+    if (settings.playback) {
+      const playback = new Map();
+      room.addEventListener("track", ({ detail }) => {
+        if (!detail.participantId || !detail.track) {
+          playback.get(detail.mid)?.remove();
+          playback.delete(detail.mid);
+        } else if (!playback.has(detail.mid)) {
+          const media = document.createElement(detail.kind === "audio" ? "audio" : "video");
+          media.srcObject = new MediaStream([detail.track]);
+          media.muted = true;
+          media.playsInline = true;
+          media.width = 160;
+          document.body.append(media);
+          playback.set(detail.mid, media);
+          media.play().catch(() => {});
+        }
+      });
+    }
     if (settings.mount) {
       const form = document.querySelector("#join");
       if (form) form.hidden = true;
@@ -147,7 +155,7 @@ export async function decoded(page, { video = 1, audio = 1, screen = false, time
   await page.waitForFunction(async ({ video, audio, screen }) => {
     const stats = (await window.room.diagnostics()).media.filter(row => row.type === "inbound-rtp");
     const videos = stats.filter(row => row.kind === "video" && row.framesDecoded > 2 &&
-      (!screen || row.frameWidth >= 1280));
+      (!screen || row.frameWidth >= 1920 && row.frameHeight >= 1080));
     const audios = stats.filter(row => row.kind === "audio" && row.packetsReceived > 4);
     return videos.length >= video && audios.length >= audio;
   }, { video, audio, screen }, { timeout });
@@ -160,6 +168,21 @@ export async function closePage(page) {
     window.cleanup?.forEach(fn => fn());
   }).catch(() => {});
   await page.close();
+}
+
+export async function createExternalRoom(baseUrl, room, seats) {
+  const response = await fetch(new URL("/v1/rooms", baseUrl), {
+    method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.VC_API_KEY}` },
+    body: JSON.stringify({ id: room, expectedParticipants: seats })
+  });
+  if (!response.ok) throw new Error(`Room status ${response.status} ${await response.text()}`);
+}
+
+export async function endExternalRoom(baseUrl, room) {
+  const response = await fetch(new URL(`/v1/rooms/${encodeURIComponent(room)}`, baseUrl), {
+    method: "DELETE", headers: { Authorization: `Bearer ${process.env.VC_API_KEY}` }
+  });
+  if (!response.ok) throw new Error(`End room status ${response.status}`);
 }
 
 export async function waitNoPeers(baseUrl) {

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { networkInterfaces } from "node:os";
 import { chromium, firefox, webkit } from "playwright";
-import { closePage, connect, decoded, fixture, waitNoPeers } from "./fixtures.mjs";
+import { closePage, connect, createExternalRoom, decoded, endExternalRoom, fixture, waitNoPeers } from "./fixtures.mjs";
 
 const browserName = process.env.VC_BROWSER || "chromium";
 const engine = { chromium, firefox, webkit }[browserName];
@@ -13,10 +13,14 @@ const browser = await engine.launch(browserName === "chromium" ? { args: chromiu
   browserName === "firefox" ? { firefoxUserPrefs: { "media.autoplay.default": 0, "media.peerconnection.ice.loopback": true } } : {});
 const mediaIp = browserName === "firefox" ? Object.values(networkInterfaces()).flat()
   .find(address => address.family === "IPv4" && !address.internal)?.address : undefined;
+const target = process.env.VC_BASE_URL;
 const variants = process.env.VC_MODE ? [process.env.VC_MODE] : browserName === "chromium" ? ["direct", "udp", "tls"] : ["direct"];
 try {
   for (const mode of variants) {
-    const server = await fixture(process.argv[2] || "build/videocalls", { relay: mode === "direct" ? null : mode, mediaIp: mode === "direct" ? mediaIp : undefined });
+    const server = target ? { baseUrl: target, logs: () => "" } : await fixture(process.argv[2] || "build/videocalls",
+      { relay: mode === "direct" ? null : mode, mediaIp: mode === "direct" ? mediaIp : undefined });
+    const room = target ? `browser-${Date.now()}` : "test";
+    if (target) await createExternalRoom(server.baseUrl, room, 4);
     const a = await browser.newPage(), b = await browser.newPage();
     const pages = [a, b];
     if (process.env.VC_DEBUG) for (const page of pages) {
@@ -36,8 +40,8 @@ try {
     }
     try {
       const reports = await Promise.all([
-        connect(a, server.baseUrl, "alex", { relay: mode !== "direct" }),
-        connect(b, server.baseUrl, "blair", { relay: mode !== "direct" })
+        connect(a, server.baseUrl, "alex", { room, external: Boolean(target), relay: mode !== "direct" && !process.env.VC_ALLOW_DIRECT }),
+        connect(b, server.baseUrl, "blair", { room, external: Boolean(target), relay: mode !== "direct" && !process.env.VC_ALLOW_DIRECT })
       ]);
       assert(reports.every(report => report.state === "connected"));
       await a.evaluate(() => window.room.setVisibleTiles([{ participantId: "blair", height: 270 }]));
@@ -52,6 +56,7 @@ try {
       } else {
         await a.evaluate(() => window.room.startScreenShare());
         await decoded(b, { screen: true });
+        await b.waitForFunction(() => window.room.status === "connected");
         assert.equal(await b.evaluate(async () => {
           try { await window.room.startScreenShare(); return "accepted"; } catch (error) { return error.code; }
         }), "presenter_already_sharing");
@@ -69,7 +74,8 @@ try {
         await decoded(a);
         await a.evaluate(async () => {
           const calls = await import("/sdk/v1/videocalls.mjs");
-          document.querySelector("#join").hidden = true;
+          const form = document.querySelector("#join");
+          if (form) form.hidden = true;
           window.dispose = calls.mount(document.querySelector("#call"), { room: window.room });
         });
         await mkdir("build/screenshots", { recursive: true });
@@ -83,7 +89,8 @@ try {
       throw error;
     } finally {
       await Promise.all(pages.map(closePage));
-      await waitNoPeers(server.baseUrl).finally(server.close);
+      if (target) await endExternalRoom(server.baseUrl, room);
+      else await waitNoPeers(server.baseUrl).finally(server.close);
     }
   }
 } finally {
