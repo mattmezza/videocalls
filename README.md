@@ -12,9 +12,9 @@ browser is watching.
 [Documentation](https://matteo.merola.co/videocalls/docs/) ·
 [Browser demo](https://matteo.merola.co/videocalls/demo/)
 
-**Preview status.** Build from source or download an amd64 or arm64 artifact
-from [GitHub Actions](https://github.com/mattmezza/videocalls/actions/workflows/build.yml).
-Extract the archive and make the downloaded binary executable with `chmod +x`.
+**Preview status.** Build from source or install the
+[v0.1.0 preview](https://github.com/mattmezza/videocalls/releases/tag/v0.1.0)
+on Linux amd64 or arm64.
 Chromium, Firefox and Playwright WebKit on Linux passed direct call tests.
 Chromium also passed TURN/UDP, TURN/TLS and UDP-blocked fallback through
 the embedded relay. The [validation report](docs/validation.md) records
@@ -47,16 +47,15 @@ media address, TURN, and database using the
 <details>
 <summary>Install a published binary</summary>
 
-When a release has attached Linux binaries, this command installs the latest
-version to `~/.local/bin/videocalls`. It also upgrades an existing install by
-replacing the executable after checksum and version validation.
+Install the preview to `~/.local/bin/videocalls`. The installer validates the
+checksum and version before replacing an existing executable.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/mattmezza/videocalls/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/mattmezza/videocalls/v0.1.0/install.sh | sh -s -- v0.1.0
 ```
 
-Use `sh -s -- v0.1.0` to select a version or set `VIDEOCALLS_BIN_DIR` to change
-the destination. Configuration and state live outside the executable.
+Set `VIDEOCALLS_BIN_DIR` to change the destination. Configuration and state
+live outside the executable.
 
 </details>
 
