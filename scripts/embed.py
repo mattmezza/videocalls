@@ -9,6 +9,13 @@ names = [
     ("/sdk/v1/call.css", "text/css; charset=utf-8"),
     ("/sdk/v1/videocalls.mjs", "text/javascript; charset=utf-8"),
     ("/sdk/v1/videocalls.d.ts", "text/plain; charset=utf-8"),
+    ("/sdk/v1/background-effects.mjs", "text/javascript; charset=utf-8"),
+    ("/sdk/v1/background-effects.d.ts", "text/plain; charset=utf-8"),
+    ("/background-controls.mjs", "text/javascript; charset=utf-8"),
+    ("/sdk/v1/effects/LICENSE.txt", "text/plain; charset=utf-8"),
+    ("/sdk/v1/effects/tf.mjs", "text/javascript; charset=utf-8"),
+    ("/sdk/v1/effects/model.json", "application/json"),
+    ("/sdk/v1/effects/group1-shard1of1.bin", "application/octet-stream"),
 ]
 assets = [(path, mime, file.read_bytes()) for (path, mime), file in zip(names, files, strict=True)]
 source = files[3].read_bytes().replace(b"export function ", b"function ").replace(b"export async function ", b"async function ")
@@ -25,4 +32,6 @@ with output.open("w") as out:
     out.write("const struct vc_asset vc_assets[] = {\n")
     for i, (path, mime, _) in enumerate(assets):
         out.write(f'  {{"{path}", "{mime}", asset_{i}, sizeof(asset_{i})}},\n')
+        if path.endswith(".d.ts"):
+            out.write(f'  {{"{path[:-3]}.mts", "{mime}", asset_{i}, sizeof(asset_{i})}},\n')
     out.write("  {0}\n};\n")

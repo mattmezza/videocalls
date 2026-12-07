@@ -99,6 +99,9 @@ class Room extends EventTarget {
     this.visibility = { tiles: [], hidden: false };
     this.timers = new Set();
     this.cameraDemand = 7;
+    this.cameraProcessor = options.cameraProcessor || null;
+    this.cameraChanges = Promise.resolve();
+    this.cameraRevision = 0;
     this.started = performance.now();
     this.captureEvents = new AbortController();
     navigator.mediaDevices?.addEventListener?.("devicechange", () => this.dispatchEvent(new Event("devices")),
@@ -143,7 +146,10 @@ class Room extends EventTarget {
       microphone: this.options.microphone ?? true,
       camera: this.options.camera ?? true
     });
-    for (const track of input.getTracks()) this.addLocalTrack(track);
+    for (const track of input.getAudioTracks()) this.addLocalTrack(track);
+    const [camera, ...extra] = input.getVideoTracks();
+    extra.forEach(track => track.stop());
+    if (camera) await this.replaceCamera(camera, this.cameraProcessor);
     await this.connect();
     return this;
   }
@@ -237,15 +243,13 @@ class Room extends EventTarget {
   }
 
   async makeOffer(pc) {
-    for (const track of this.localStream.getTracks()) {
-      const permission = track.kind === "audio" ? 1 : 2;
-      if (!(this.permissions & permission)) {
+    if (!(this.permissions & 1)) {
+      for (const track of this.localStream.getAudioTracks()) {
         this.localStream.removeTrack(track);
         track.stop();
       }
     }
     const audio = this.localStream.getAudioTracks()[0];
-    const camera = this.localStream.getVideoTracks()[0];
     this.microphone = pc.addTransceiver(audio || "audio", { direction: "sendonly" });
     codecs(this.microphone, "audio");
     const encodings = [
@@ -253,11 +257,13 @@ class Room extends EventTarget {
       { rid: "m", scaleResolutionDownBy: 2, maxBitrate: 350000, maxFramerate: 24 },
       { rid: "h", scaleResolutionDownBy: 1, maxBitrate: 650000, maxFramerate: 30 }
     ];
+    if (!(this.permissions & 2)) this.releaseCamera();
+    const camera = this.cameraCapture?.track || "video";
     try {
-      this.camera = pc.addTransceiver(camera || "video", { direction: "sendonly", sendEncodings: encodings });
+      this.camera = pc.addTransceiver(camera, { direction: "sendonly", sendEncodings: encodings });
     } catch (error) {
       if (!(error instanceof TypeError) && error.name !== "NotSupportedError") throw error;
-      this.camera = pc.addTransceiver(camera || "video", {
+      this.camera = pc.addTransceiver(camera, {
         direction: "sendonly", sendEncodings: [{ maxBitrate: 400000, maxFramerate: 24 }]
       });
     }
@@ -371,30 +377,16 @@ class Room extends EventTarget {
   }
 
   async setMicrophone(enabled, deviceId) {
-    return this.setDevice("audio", enabled, deviceId);
-  }
-
-  async setCamera(enabled, deviceId) {
-    return this.setDevice("video", enabled, deviceId);
-  }
-
-  async setDevice(kind, enabled, deviceId) {
     if (this.status === "left") throw new CallError("call_closed");
-    const audio = kind === "audio";
-    if (enabled && !(this.permissions & (audio ? 1 : 2))) throw new CallError("publish_not_permitted");
-    const sender = (audio ? this.microphone : this.camera)?.sender;
-    const previous = this.localStream.getTracks().find(track => track.kind === kind);
+    if (enabled && !(this.permissions & 1)) throw new CallError("publish_not_permitted");
+    const sender = this.microphone?.sender;
+    const previous = this.localStream.getAudioTracks()[0];
     if (previous && !deviceId) {
       previous.enabled = enabled;
-      if (!audio && !enabled) {
-        await sender?.replaceTrack(null);
-        this.localStream.removeTrack(previous);
-        previous.stop();
-      }
     } else if (enabled) {
       const constraints = deviceId ? { deviceId: { exact: deviceId } } : true;
-      const stream = await preview({ microphone: audio && constraints, camera: !audio && constraints });
-      const next = stream.getTracks()[0];
+      const stream = await preview({ microphone: constraints, camera: false });
+      const [next] = stream.getAudioTracks();
       try {
         if (this.status === "left") throw new CallError("call_closed");
         await sender?.replaceTrack(next);
@@ -410,6 +402,131 @@ class Room extends EventTarget {
     }
     this.publish();
     this.dispatchEvent(new Event("local-track"));
+  }
+
+  async setCamera(enabled, deviceId) {
+    if (!enabled && this.status !== "left") {
+      this.cameraRevision++;
+      this.preparingCamera?.abort();
+      if (this.cameraCapture) {
+        this.releaseCamera();
+        this.publish();
+        this.dispatchEvent(new Event("local-track"));
+      }
+    }
+    const revision = this.cameraRevision;
+    return this.changeCamera(async () => {
+      if (!enabled) return this.replaceCamera(null, this.cameraProcessor);
+      if (revision !== this.cameraRevision) return;
+      if (!(this.permissions & 2)) throw new CallError("publish_not_permitted");
+      if (this.cameraCapture && !deviceId) {
+        this.cameraCapture.input.enabled = this.cameraCapture.track.enabled = true;
+        this.publish();
+        this.dispatchEvent(new Event("local-track"));
+        return;
+      }
+      const camera = deviceId ? { deviceId: { exact: deviceId } } : true;
+      const stream = await preview({ microphone: false, camera });
+      const [input] = stream.getVideoTracks();
+      if (revision !== this.cameraRevision) return input.stop();
+      return this.replaceCamera(input, this.cameraProcessor);
+    });
+  }
+
+  async setCameraProcessor(processor) {
+    if (processor !== null && typeof processor !== "function") throw new TypeError("Expected a camera processor or null");
+    return this.changeCamera(async () => {
+      if (processor === this.cameraProcessor) return;
+      if (this.cameraCapture) await this.replaceCamera(this.cameraCapture.input, processor);
+      this.cameraProcessor = processor;
+    });
+  }
+
+  changeCamera(action) {
+    const result = this.cameraChanges.then(() => {
+      if (this.status === "left") throw new CallError("call_closed");
+      return action();
+    });
+    this.cameraChanges = result.catch(() => {});
+    return result;
+  }
+
+  releaseCamera(nextInput) {
+    const previous = this.cameraCapture;
+    if (!previous) return;
+    this.cameraCapture = null;
+    this.localStream.removeTrack(previous.track);
+    if (previous.input !== nextInput) previous.input.stop();
+    previous.cancel.abort();
+    if (previous.track !== previous.input) previous.track.stop();
+  }
+
+  async replaceCamera(input, processor) {
+    const previous = this.cameraCapture;
+    const cancel = new AbortController();
+    this.preparingCamera = cancel;
+    const next = input ? { input, track: input, cancel } : null;
+    const ownsInput = input && input !== previous?.input;
+    const stopPendingInput = () => input.stop();
+    const ended = error => {
+      if (cancel.signal.aborted) return;
+      cancel.abort(error);
+      if (this.cameraCapture !== next) return;
+      this.releaseCamera();
+      this.publish();
+      this.dispatchEvent(new Event("local-track"));
+      if (error) this.dispatchEvent(detailEvent("error", error));
+    };
+    let sender;
+    try {
+      this.abort.signal.throwIfAborted();
+      this.abort.signal.addEventListener("abort", () => cancel.abort(), { once: true, signal: cancel.signal });
+      if (ownsInput) cancel.signal.addEventListener("abort", stopPendingInput, { once: true });
+      if (input) {
+        input.addEventListener("ended", () => ended(), { once: true, signal: cancel.signal });
+        if (processor) {
+          const output = await processor(input, { signal: cancel.signal, onError: ended });
+          if (output?.kind !== "video" || output === input) {
+            throw new TypeError("The camera processor must return a new video track");
+          }
+          next.track = output;
+          output.enabled = input.enabled;
+          output.addEventListener("ended", () => ended(), { once: true, signal: cancel.signal });
+        }
+        cancel.signal.throwIfAborted();
+        if (input.readyState !== "live" || next.track.readyState !== "live") {
+          throw new CallError("camera_track_ended", "The camera stopped before it could be published.");
+        }
+      }
+      do {
+        cancel.signal.throwIfAborted();
+        if (next && this.generation && !(this.permissions & 2)) throw new CallError("publish_not_permitted");
+        sender = this.camera?.sender;
+        try {
+          await sender?.replaceTrack(next?.track || null);
+        } catch (error) {
+          if (sender === this.camera?.sender) throw error;
+        }
+      } while (sender !== this.camera?.sender);
+      cancel.signal.throwIfAborted();
+      if (ownsInput) cancel.signal.removeEventListener("abort", stopPendingInput);
+      this.releaseCamera(input);
+      this.cameraCapture = next;
+      if (next) this.localStream.addTrack(next.track);
+      else cancel.abort();
+      this.publish();
+      if (previous || next) this.dispatchEvent(new Event("local-track"));
+    } catch (error) {
+      cancel.abort();
+      if (ownsInput) input.stop();
+      if (next?.track !== input) next?.track.stop();
+      if (sender && sender === this.camera?.sender && sender.track === next?.track) {
+        await sender.replaceTrack(this.cameraCapture?.track || null).catch(() => {});
+      }
+      throw error;
+    } finally {
+      this.preparingCamera = null;
+    }
   }
 
   async startScreenShare({ mode = "detail" } = {}) {
@@ -500,6 +617,7 @@ class Room extends EventTarget {
   closeTransport() {
     const ws = this.ws, pc = this.pc;
     this.ws = this.pc = null;
+    this.camera = null;
     ws?.close();
     pc?.close();
     this.subscriptions.clear();
@@ -540,6 +658,7 @@ class Room extends EventTarget {
     for (const timer of this.timers) clearTimeout(timer);
     this.timers.clear();
     this.stopScreenShare();
+    this.releaseCamera();
     for (const track of this.localStream.getTracks()) track.stop();
     this.closeTransport();
     this.participants.clear();
@@ -607,15 +726,15 @@ export function mount(container, { room }) {
   async function devices() {
     const list = await navigator.mediaDevices?.enumerateDevices?.().catch(() => []) || [];
     if (lifetime.signal.aborted) return;
-    for (const [select, kind, label, sender] of [
-      [micDevices, "audioinput", "Microphone", room.microphone],
-      [camDevices, "videoinput", "Camera", room.camera]
+    for (const [select, kind, label, track] of [
+      [micDevices, "audioinput", "Microphone", room.microphone?.sender.track],
+      [camDevices, "videoinput", "Camera", room.cameraCapture?.input]
     ]) {
       const options = [new Option(label, "")];
       for (const device of list.filter(item => item.kind === kind && item.deviceId))
         options.push(new Option(device.label || `${label} ${options.length}`, device.deviceId));
       select.replaceChildren(...options);
-      select.value = sender?.sender.track?.getSettings().deviceId || "";
+      select.value = track?.getSettings().deviceId || "";
       select.hidden = options.length < 2;
     }
   }
@@ -781,6 +900,9 @@ export function createVideocalls(config) {
     mount,
     async join(options) {
       if (typeof options?.callId !== "string" || !options.callId.length) throw new TypeError("callId is required");
+      if (options.cameraProcessor != null && typeof options.cameraProcessor !== "function") {
+        throw new TypeError("Expected a camera processor or null");
+      }
       if (!preflight().webrtc) throw new CallError("webrtc_unavailable", "This browser cannot create a WebRTC connection.");
       const room = new Room(config, options);
       try {

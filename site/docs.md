@@ -19,6 +19,7 @@ Open **http://127.0.0.1:8443** in two browser windows. Enter different names and
 
 ## Integrate with your app
 
+- [Chat integration guide](chat-integration.md) is the starting point for developers and coding agents integrating Videocalls into an existing chat system.
 - [Browser SDK](sdk.md) covers capture, rendering, events, and the embeddable call interface.
 - [Control API](api.md) covers room placement, scoped join credentials, moderation, and webhooks.
 - [Transport and security](transport.md) describes signaling, media forwarding, and trust boundaries.

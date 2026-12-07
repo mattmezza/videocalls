@@ -19,6 +19,58 @@ a short-lived node-scoped token. Keep control API credentials in your backend.
 - `mount(container, { room })` returns a cleanup function for the UI. Separately call `room.leave()` to close the socket, release capture, and stop dispatching room events. The supplied UI uses inline video and offers a playback button if the browser blocks autoplay.
 - On iOS and Android, the API feature-detects capture. Configure iframe `allow="camera; microphone; display-capture"` on any embedding host and make sure its Permissions Policy delegates the required features. Preflight reports supported APIs and policy values when the browser exposes them.
 
+## Camera background effects
+
+The optional `background-effects.mjs` module supports portrait blur and
+background replacement. The browser separates the foreground and sends the
+composited camera track through the existing call. The local call preview
+uses that same track. The chat app can supply a `File` from an image picker,
+a `Blob`, or an image URL that permits fetch from the chat origin.
+
+```js
+import { createBackgroundProcessor, supportsBackgroundEffects } from "/sdk/v1/background-effects.mjs";
+
+const cameraBackground = {
+  available: supportsBackgroundEffects(),
+  blur: () => room.setCameraProcessor(createBackgroundProcessor({ mode: "blur" })),
+  image: file => room.setCameraProcessor(createBackgroundProcessor({ mode: "image", image: file })),
+  off: () => room.setCameraProcessor(null),
+};
+```
+
+Use `join({ callId, cameraProcessor, ... })` to choose an effect before the
+first camera frame is published. Set the processor while the camera is off
+to apply it on the next enable. The selected processor survives camera
+switches, toggles, and transport reconnects. On a failed change the
+previous feed is preserved when it is still available. If a running
+processor fails, the room turns the camera off and emits an `error` event.
+Display these failures in the host UI. Screen and microphone use their own
+tracks.
+
+The native server serves the module and the adjacent `effects/` directory
+under `/sdk/v1/`. When copying SDK assets to the chat frontend, copy
+`background-effects.mjs`, `background-effects.d.mts` for TypeScript, and
+`effects/{tf.mjs,model.json,group1-shard1of1.bin,LICENSE.txt}` as a matched
+set. The same assets are available in `dist/site/assets/` after `npm run site`.
+Use `assetsUrl` on the processor options if you host the runtime files
+elsewhere. The browser must be able to load the runtime module and fetch
+the model and weights, subject to your CSP and any cross-origin headers.
+Load errors can still occur after the feature check. The module loads the
+model and runtime on first use and processes video in the browser at up to
+15 frames per second, bounded to 960×540 for landscape or 540×960 for
+portrait. Test device performance and output quality before enabling effects
+for your users.
+
+### Custom processors
+
+A `CameraProcessor` receives `(input, { signal, onError })` and returns
+a live, distinct video `MediaStreamTrack` or a promise for one. Start
+producing frames before returning. The room owns the input and output
+tracks. Observe the abort signal during setup and release any processor
+resources when it aborts, including frame callbacks, model state, and
+detached video elements. Report runtime failures through `onError(error)`.
+The SDK may prepare a new pipeline while the current one is still running.
+
 ## Events
 
 | Event | Detail |

@@ -2,7 +2,7 @@
   <div class="page-intro">
     <p class="eyebrow"><span class="signal" aria-hidden="true"></span> WebRTC loopback</p>
     <h1>Browser demo</h1>
-    <p class="intro">Send a sample video between two WebRTC peers in this tab. Once connected, try your camera or share your screen and see the received video update.</p>
+    <p class="intro">Send video between two WebRTC peers in this tab. Try your camera with background blur or an image, or share your screen.</p>
   </div>
   <div class="demo-layout">
     <section class="demo-card" aria-labelledby="video-title">
@@ -20,6 +20,15 @@
         <button class="button secondary" id="screen" type="button" disabled aria-pressed="false">Share screen</button>
         <button class="button secondary end" id="end" type="button" disabled>End call</button>
       </div>
+      <fieldset id="background" class="demo-background" disabled hidden>
+        <legend>Camera background</legend>
+        <select aria-label="Camera background">
+          <option value="off">Off</option>
+          <option value="blur">Blur</option>
+          <option value="image">Image</option>
+        </select>
+        <label data-background-image hidden>Background image <input type="file" accept="image/*"></label>
+      </fieldset>
       <p id="demo-feedback" class="demo-feedback" aria-live="polite">Camera and screen access are optional.</p>
       <noscript><p class="demo-feedback">Enable JavaScript to run the WebRTC demo.</p></noscript>
     </section>

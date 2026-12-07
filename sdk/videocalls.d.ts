@@ -14,9 +14,15 @@ export interface CaptureOptions {
   camera?: boolean | MediaTrackConstraints;
 }
 
+export type CameraProcessor = (
+  input: MediaStreamTrack,
+  context: { signal: AbortSignal; onError(error: Error): void }
+) => MediaStreamTrack | Promise<MediaStreamTrack>;
+
 export interface JoinOptions extends CaptureOptions {
   callId: string;
   stream?: MediaStream;
+  cameraProcessor?: CameraProcessor | null;
   iceTransportPolicy?: RTCIceTransportPolicy;
 }
 
@@ -94,6 +100,7 @@ export interface Room extends EventTarget {
   addEventListener(type: string, listener: EventListenerOrEventListenerObject | null, options?: boolean | AddEventListenerOptions): void;
   setMicrophone(enabled: boolean, deviceId?: string): Promise<void>;
   setCamera(enabled: boolean, deviceId?: string): Promise<void>;
+  setCameraProcessor(processor: CameraProcessor | null): Promise<void>;
   startScreenShare(options?: { mode?: "detail" | "motion" }): Promise<void>;
   stopScreenShare(): Promise<void>;
   setVisibleTiles(tiles: Tile[], options?: { hidden?: boolean }): void;

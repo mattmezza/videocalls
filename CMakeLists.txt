@@ -63,10 +63,14 @@ target_compile_definitions(vc_turn PRIVATE _GNU_SOURCE main=vc_coturn_main
 target_compile_options(vc_turn PRIVATE -Wno-deprecated-declarations)
 target_link_libraries(vc_turn PRIVATE event_core event_extra event_openssl event_pthreads OpenSSL::SSL OpenSSL::Crypto Threads::Threads)
 
-set(assets demo/index.html demo/demo.mjs demo/call.css sdk/videocalls.mjs sdk/videocalls.d.ts)
+set(assets demo/index.html demo/demo.mjs demo/call.css sdk/videocalls.mjs sdk/videocalls.d.ts
+    sdk/background-effects.mjs sdk/background-effects.d.ts demo/background-controls.mjs licenses/background-effects.txt)
 list(TRANSFORM assets PREPEND "${CMAKE_CURRENT_SOURCE_DIR}/")
+list(APPEND assets "${VC_DEPS}/tfjs/tf.fesm.min.js"
+    "${VC_DEPS}/selfie-landscape/model.json" "${VC_DEPS}/selfie-landscape/group1-shard1of1.bin")
 add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/assets.c"
-    COMMAND Python3::Interpreter "${CMAKE_CURRENT_SOURCE_DIR}/scripts/embed.py" "${CMAKE_CURRENT_BINARY_DIR}/assets.c" ${assets}
+    COMMAND Python3::Interpreter "${CMAKE_CURRENT_SOURCE_DIR}/scripts/embed.py"
+        "${CMAKE_CURRENT_BINARY_DIR}/assets.c" ${assets}
     DEPENDS scripts/embed.py ${assets}
     VERBATIM)
 

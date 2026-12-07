@@ -9,7 +9,11 @@ on:
       - 'site/**'
       - 'docs/**'
       - 'scripts/site.mjs'
-      - 'sdk/videocalls.mjs'
+      - 'scripts/effects.lock'
+      - 'scripts/fetch-deps.sh'
+      - 'sdk/**'
+      - 'demo/background-controls.mjs'
+      - 'licenses/background-effects.txt'
       - 'package.json'
       - 'package-lock.json'
 

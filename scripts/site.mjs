@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { copyFile, cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,6 +13,7 @@ site.pathname = site.pathname.replace(/\/?$/, "/");
 const guides = new Map([
   ["", "Overview"],
   ["deployment", "Deployment"],
+  ["chat-integration", "Chat integration"],
   ["sdk", "Browser SDK"],
   ["api", "Control API"],
   ["transport", "Transport and security"],
@@ -146,14 +148,23 @@ async function writePage(route, page) {
   await writeFile(path.join(directory, "index.html"), layout({ ...page, route }));
 }
 
+execFileSync("sh", ["scripts/fetch-deps.sh", "build/site-deps", "scripts/effects.lock"], { cwd: repo, stdio: "inherit" });
 await rm(output, { recursive: true, force: true });
-await mkdir(path.join(output, "assets"), { recursive: true });
+await mkdir(path.join(output, "assets/effects"), { recursive: true });
 await Promise.all([
   ...[
     ["site/style.css", "style.css"],
     ["site/site.mjs", "site.mjs"],
     ["site/demo.mjs", "demo.mjs"],
+    ["demo/background-controls.mjs", "background-controls.mjs"],
     ["sdk/videocalls.mjs", "videocalls.mjs"],
+    ["sdk/videocalls.d.ts", "videocalls.d.mts"],
+    ["sdk/background-effects.mjs", "background-effects.mjs"],
+    ["sdk/background-effects.d.ts", "background-effects.d.mts"],
+    ["build/site-deps/tfjs/tf.fesm.min.js", "effects/tf.mjs"],
+    ["build/site-deps/selfie-landscape/model.json", "effects/model.json"],
+    ["build/site-deps/selfie-landscape/group1-shard1of1.bin", "effects/group1-shard1of1.bin"],
+    ["licenses/background-effects.txt", "effects/LICENSE.txt"],
     ["docs/banner.webp", "banner.webp"],
     ["site/assets/sample.webp", "sample.webp"],
     ["site/assets/portraits.webp", "portraits.webp"],
@@ -171,7 +182,7 @@ await writePage("", {
 });
 await writePage("demo/", {
   root: "../", section: "demo", title: "Browser demo — Videocalls",
-  description: "Try a WebRTC video connection, camera capture, and screen sharing in your browser.",
+  description: "Try a WebRTC call with camera background blur, custom images, and screen sharing in your browser.",
   body: await readFile(path.join(repo, "site/demo.html"), "utf8"),
 });
 for (const [slug, label] of guides) {

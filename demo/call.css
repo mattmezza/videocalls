@@ -20,7 +20,7 @@ body { margin: 0; }
 .vc-details h1 { margin: 0 0 18px; font-size: clamp(1.6rem, 4vw, 2.9rem); line-height: 1; letter-spacing: -.064em; }
 .vc-details > label { color: #b4c9ca; font-size: .86rem; }
 .vc-details > input { margin-bottom: 8px; }
-.vc-demo button, .vc-demo input:not([type=checkbox]), .vc-call button, .vc-call select {
+.vc-demo button, .vc-demo input:not([type=checkbox]), .vc-demo select, .vc-call button, .vc-call select {
   border: 1px solid #457073; background: #1f3436; color: inherit; border-radius: 8px; padding: 9px 12px; font: inherit;
 }
 .vc-demo button, .vc-call button { cursor: pointer; }
@@ -49,6 +49,9 @@ body { margin: 0; }
 .vc-controls { display: flex; gap: 7px; flex-wrap: wrap; padding-top: 12px; }
 .vc-controls > :last-child { margin-left: auto; border-color: #aa6a63; }
 #diagnostics { margin-top: 12px; }
+.vc-background { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 12px 0 0; min-width: 0; border: 1px solid #344748; border-radius: 10px; }
+.vc-background label { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.vc-background input { max-width: 100%; }
 @media (max-width: 630px) {
   .vc-join { grid-template-columns: 1fr; }
   .vc-preview { padding: 13px; }

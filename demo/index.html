@@ -30,6 +30,16 @@
       </div>
     </form>
     <div id="call"></div>
+    <fieldset id="background" class="vc-background" hidden>
+      <legend>Camera background</legend>
+      <select aria-label="Camera background">
+        <option value="off">Off</option>
+        <option value="blur">Blur</option>
+        <option value="image">Image</option>
+      </select>
+      <label data-background-image hidden>Background image <input type="file" accept="image/*"></label>
+      <span id="background-feedback" role="status"></span>
+    </fieldset>
     <button id="diagnostics" type="button" hidden>Download diagnostics</button>
   </main>
 </body>

@@ -179,6 +179,10 @@ td { border-top: 1px solid var(--line); }
 .demo-screen video { width: 100%; height: 100%; display: block; object-fit: contain; }
 .demo-actions { margin-top: 15px; }
 .demo-actions .end { margin-left: auto; color: #9c2347; }
+.demo-background { display: flex; flex-wrap: wrap; align-items: center; min-width: 0; gap: 8px 12px; margin: 14px 0 0; padding: 8px 12px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: .8rem; }
+.demo-background select { padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: white; color: inherit; font: inherit; }
+.demo-background label { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.demo-background input { max-width: 100%; font: inherit; }
 .demo-feedback { min-height: 1.5em; margin-top: 10px; font-size: .8rem; color: var(--muted); }
 .demo-notes { padding: 19px; }
 .demo-notes h2 { font-size: 1.13rem; margin-bottom: 7px; letter-spacing: -.038em; }

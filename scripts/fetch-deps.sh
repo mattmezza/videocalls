@@ -1,10 +1,15 @@
 #!/bin/sh
 set -eu
 dir=${1:?dependency directory}
+lock=${2:-scripts/dependencies.lock}
 mkdir -p "$dir"
 while read -r name sha url; do
     case "$name" in ''|'#') continue ;; esac
-    if [ "$name" = sqlite ]; then ext=zip; else ext=tar.gz; fi
+    case "$name" in
+        sqlite) ext=zip ;;
+        tfjs) ext=mjs ;;
+        *) ext=tar.gz ;;
+    esac
     archive=$dir/$name.$ext
     if [ -f "$dir/$name/.source-sha256" ] && [ "$(cat "$dir/$name/.source-sha256")" = "$sha" ]; then
         continue
@@ -15,12 +20,16 @@ while read -r name sha url; do
         mv "$archive.tmp" "$archive"
     fi
     stage=$(mktemp -d "$dir/.extract.XXXXXXXX")
-    if [ "$ext" = zip ]; then
-        unzip -jq "$archive" '*/sqlite3.c' '*/sqlite3.h' -d "$stage"
-    else
-        tar xzf "$archive" -C "$stage" --strip-components=1
-    fi
+    case "$name" in
+        sqlite) unzip -jq "$archive" '*/sqlite3.c' '*/sqlite3.h' -d "$stage" ;;
+        selfie-landscape)
+            tar xzf "$archive" -C "$stage" model.json group1-shard1of1.bin
+            chmod 644 "$stage/model.json" "$stage/group1-shard1of1.bin"
+            ;;
+        tfjs) cp "$archive" "$stage/tf.fesm.min.js" ;;
+        *) tar xzf "$archive" -C "$stage" --strip-components=1 ;;
+    esac
     printf '%s\n' "$sha" > "$stage/.source-sha256"
     rm -rf "$dir/$name"
     mv "$stage" "$dir/$name"
-done < scripts/dependencies.lock
+done < "$lock"

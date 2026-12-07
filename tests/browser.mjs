@@ -16,6 +16,54 @@ const mediaIp = browserName === "firefox" ? Object.values(networkInterfaces()).f
   .find(address => address.family === "IPv4" && !address.internal)?.address : undefined;
 const target = process.env.VC_BASE_URL;
 const variants = process.env.VC_MODE ? [process.env.VC_MODE] : browserName === "chromium" ? ["direct", "udp", "tls"] : ["direct"];
+
+async function checkCameraEffects(publisher, viewer) {
+  await viewer.evaluate(() => {
+    const camera = [...window.room.subscriptions.values()].find(item => item.kind === "camera");
+    const video = document.createElement("video");
+    video.muted = video.playsInline = true;
+    video.srcObject = new MediaStream([window.room.remoteTracks.get(camera.mid)]);
+    window.effectViewer = video;
+    return video.play();
+  });
+  await publisher.evaluate(async () => {
+    const room = window.room;
+    const { createBackgroundProcessor } = await import("/sdk/v1/background-effects.mjs");
+    const image = document.createElement("canvas");
+    image.width = image.height = 40;
+    const context = image.getContext("2d");
+    context.fillStyle = "#ff00ff";
+    context.fillRect(0, 0, 40, 40);
+    const file = await new Promise(resolve => image.toBlob(resolve));
+    const raw = room.localStream.getVideoTracks()[0];
+    const device = raw.clone();
+    window.cleanup.push(() => device.stop());
+    Object.defineProperty(navigator.mediaDevices, "getUserMedia", {
+      configurable: true, value: async () => new MediaStream([device.clone()])
+    });
+    await room.setCameraProcessor(createBackgroundProcessor({ mode: "blur" }));
+    if (room.localStream.getVideoTracks()[0] === raw) throw new Error("Blur did not replace the camera track");
+    await room.setCameraProcessor(createBackgroundProcessor({ mode: "image", image: file }));
+    window.effectTrack = room.localStream.getVideoTracks()[0];
+    const accepted = await room.setCameraProcessor(() => { throw new Error("Effect failed"); })
+      .then(() => true, () => false);
+    if (accepted || room.localStream.getVideoTracks()[0] !== window.effectTrack)
+      throw new Error("Failed effect displaced the active camera");
+    await room.setCamera(true, "another-camera");
+    if (raw.readyState !== "ended" || window.effectTrack.readyState !== "ended")
+      throw new Error("Camera switch left previous tracks running");
+    window.effectTrack = room.localStream.getVideoTracks()[0];
+  });
+  await viewer.waitForFunction(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 1;
+    const context = canvas.getContext("2d");
+    context.drawImage(window.effectViewer, 0, 0, 1, 1);
+    const [red, green, blue] = context.getImageData(0, 0, 1, 1).data;
+    return red > 220 && green < 40 && blue > 220;
+  }, null, { timeout: 20000 });
+}
+
 try {
   for (const mode of variants) {
     const server = target ? { baseUrl: target, logs: () => "" } : await fixture(process.argv[2] || "build/videocalls",
@@ -76,8 +124,29 @@ try {
         }
         await a.evaluate(() => window.room.setMicrophone(false));
         await b.waitForFunction(() => !window.room.participants.get("alex").audio);
+        if (browserName === "chromium" && !target) await checkCameraEffects(a, b);
         await a.evaluate(() => window.room.ws.close());
         await a.waitForFunction(() => window.room.status === "connected" && window.room.reconnects === 1);
+        if (browserName === "chromium" && !target) {
+          assert(await a.evaluate(async () => {
+            const room = window.room;
+            const saved = window.effectTrack;
+            if (room.localStream.getVideoTracks()[0] !== saved) return false;
+            let start;
+            const started = new Promise(resolve => { start = resolve; });
+            const pending = room.setCameraProcessor((input, { signal }) => new Promise((resolve, reject) => {
+              signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+              start();
+            })).then(() => false, error => error.name === "AbortError");
+            await started;
+            await room.setCamera(false);
+            if (!await pending || saved.readyState !== "ended" || room.localStream.getVideoTracks().length) return false;
+            await room.setCamera(true);
+            const processed = room.localStream.getVideoTracks()[0];
+            await room.setCameraProcessor(null);
+            return processed.readyState === "ended" && room.localStream.getVideoTracks()[0].readyState === "live";
+          }));
+        }
         await a.evaluate(() => window.room.setMicrophone(true));
         await b.waitForFunction(() => window.room.participants.size === 1 && window.room.participants.get("alex").audio);
         await a.evaluate(() => window.room.setVisibleTiles([{ participantId: "blair", height: 270 }]));

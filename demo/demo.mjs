@@ -1,9 +1,12 @@
 import { createVideocalls, preview } from "/sdk/v1/videocalls.mjs";
+import { createBackgroundProcessor, supportsBackgroundEffects } from "/sdk/v1/background-effects.mjs";
+import { bindBackgroundControls } from "/background-controls.mjs";
 
 const id = name => document.getElementById(name);
 const form = id("join"), error = id("join-error"), player = id("preview");
 const previewButton = id("preview-toggle"), joinButton = form.querySelector('[type="submit"]');
 const diagnostics = id("diagnostics");
+const background = id("background"), backgroundFeedback = id("background-feedback");
 let previewStream, activeRoom, dispose;
 const calls = createVideocalls({
   async getJoinCredentials({ callId, signal }) {
@@ -67,12 +70,23 @@ form.onsubmit = async event => {
     form.hidden = true;
     diagnostics.hidden = false;
     dispose = calls.mount(id("call"), { room });
+    const controls = new AbortController();
+    background.hidden = !supportsBackgroundEffects() || !(room.permissions & 2);
+    backgroundFeedback.textContent = "";
+    bindBackgroundControls(background, {
+      createProcessor: createBackgroundProcessor,
+      apply: processor => room.setCameraProcessor(processor),
+      feedback: message => { backgroundFeedback.textContent = message; },
+      signal: controls.signal
+    });
     room.addEventListener("status", () => {
       if (room.status !== "left") return;
+      controls.abort();
       dispose();
       activeRoom = undefined;
       form.hidden = false;
       diagnostics.hidden = true;
+      background.hidden = true;
       joinButton.focus();
     });
   } catch (failure) {

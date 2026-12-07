@@ -1,4 +1,6 @@
 import { preflight, preview } from "./videocalls.mjs";
+import { createBackgroundProcessor, supportsBackgroundEffects } from "./background-effects.mjs";
+import { bindBackgroundControls } from "./background-controls.mjs";
 
 const remote = document.getElementById("remote");
 const placeholder = document.getElementById("demo-placeholder");
@@ -10,6 +12,8 @@ const start = document.getElementById("start");
 const end = document.getElementById("end");
 const camera = document.getElementById("camera");
 const screen = document.getElementById("screen");
+const background = document.getElementById("background");
+background.hidden = !supportsBackgroundEffects();
 
 const capabilities = preflight();
 const sourceNames = { sample: "Sample video", camera: "Camera", screen: "Screen share" };
@@ -30,6 +34,7 @@ function syncControls() {
   end.disabled = !call;
   camera.disabled = !active || call.pending || !capabilities.capture;
   screen.disabled = !active || call.pending || !capabilities.screenCapture;
+  background.disabled = !active || call.pending || source !== "camera";
   camera.setAttribute("aria-pressed", source === "camera");
   screen.setAttribute("aria-pressed", source === "screen");
   camera.textContent = source === "camera" ? "Stop camera" : "Use camera";
@@ -113,6 +118,23 @@ function gatherIce(peer, signal) {
 async function startCall() {
   const session = { source: "sample", abort: new AbortController() };
   call = session;
+  bindBackgroundControls(background, {
+    createProcessor: createBackgroundProcessor,
+    apply: async processor => {
+      if (session.pending || session.source !== "camera") throw new Error("Turn on your camera to change its background.");
+      session.pending = true;
+      syncControls();
+      try {
+        await replaceFeed(session, session.capture, "camera", processor);
+        session.processor = processor;
+      } finally {
+        session.pending = false;
+        syncControls();
+      }
+    },
+    feedback: message => { feedback.textContent = message; },
+    signal: session.abort.signal
+  });
   update("connecting", "Connecting two peers in your browser…");
   session.timeout = setTimeout(() => {
     endCall("The WebRTC connection timed out. Try starting the call again.");
@@ -147,6 +169,32 @@ async function startCall() {
   }
 }
 
+async function replaceFeed(session, capture, source, processor) {
+  let effect;
+  try {
+    let output = capture || session.sample;
+    if (source === "camera" && processor) {
+      effect = new AbortController();
+      session.abort.signal.addEventListener("abort", () => effect.abort(), { once: true, signal: effect.signal });
+      output = await processor(capture, {
+        signal: effect.signal,
+        onError(error) {
+          effect.abort(error);
+          if (call === session && session.effect === effect) endCall(error.message || "The camera background stopped.");
+        }
+      });
+    }
+    session.abort.signal.throwIfAborted();
+    await session.videoSender.replaceTrack(output);
+    session.abort.signal.throwIfAborted();
+    session.effect?.abort();
+    session.effect = effect;
+  } catch (error) {
+    effect?.abort();
+    throw error;
+  }
+}
+
 async function changeSource(source) {
   const session = call;
   if (!session || session.pending) return;
@@ -167,7 +215,7 @@ async function changeSource(source) {
       [newTrack] = stream.getVideoTracks();
     }
     if (call !== session) return;
-    await session.videoSender.replaceTrack(newTrack || session.sample);
+    await replaceFeed(session, newTrack, source, session.processor);
     if (call !== session) return;
     session.capture?.stop();
     session.capture = newTrack;

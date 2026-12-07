@@ -1,5 +1,11 @@
 # Release notes
 
+## Unreleased
+
+- Optional browser-side portrait blur and background images, with a camera
+  processor API and controls in both demos.
+- A [chat integration guide](chat-integration.md) for developers and coding agents.
+
 ## 0.1.0
 
 The [GitHub release](https://github.com/mattmezza/videocalls/releases/tag/v0.1.0)

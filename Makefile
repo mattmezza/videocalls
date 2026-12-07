@@ -20,6 +20,7 @@ all: deps $(openssl_target)
 
 deps:
 	sh scripts/fetch-deps.sh "$(BUILD)/_deps"
+	sh scripts/fetch-deps.sh "$(BUILD)/_deps" scripts/effects.lock
 
 $(BUILD)/openssl-install/lib/libssl.a: scripts/dependencies.lock | deps
 	mkdir -p "$(BUILD)/openssl-build"

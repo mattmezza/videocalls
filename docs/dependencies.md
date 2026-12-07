@@ -1,7 +1,8 @@
 # Dependency audit
 
-All source archives are locked by version or commit and SHA-256 in
-[dependencies.lock](../scripts/dependencies.lock). See the
+Native source archives are locked by version or commit and SHA-256 in
+[dependencies.lock](../scripts/dependencies.lock). Optional background effects
+assets are pinned in [effects.lock](../scripts/effects.lock). See the
 [SPDX inventory](sbom.spdx.json) and [redistribution notices](../licenses/).
 
 | Component | Pin | Reviewed license and use |
@@ -15,6 +16,8 @@ All source archives are locked by version or commit and SHA-256 in
 | SQLite | 3.54.0 | Public-domain dedication. Compiled from the amalgamation with extension loading removed. [License](https://sqlite.org/copyright.html) |
 | musl | 1.2.5-r24 in Alpine 3.23 | MIT with notices in the upstream COPYRIGHT. The OCI binary links the C runtime and startup objects. [Source](https://musl.libc.org/releases/) |
 | LLVM compiler-rt | 21.1.2-r0 in Alpine 3.23 | Apache-2.0 with LLVM exception. Static startup objects and compiler builtins. [License](https://github.com/llvm/llvm-project/blob/llvmorg-21.1.2/compiler-rt/LICENSE.TXT) |
+| TensorFlow.js browser ESM | 4.22.0 | Apache-2.0. Graph model inference with WebGL and JavaScript CPU backends. The browser bundle source map lists long (Apache-2.0) and seedrandom (MIT) as its bundled non-TensorFlow dependencies. [Notices](../licenses/background-effects.txt) |
+| MediaPipe Selfie Segmentation landscape graph | 1 | Apache-2.0. TensorFlow.js graph and weights for on-device person masks. [Model card](https://storage.googleapis.com/mediapipe-assets/Model%20Card%20MediaPipe%20Selfie%20Segmentation.pdf) |
 
 The native development build uses the host C runtime and OpenSSL. The
 release build uses musl, compiler-rt, and statically linked application

@@ -62,6 +62,11 @@ outside the executable.
 
 ## Embed a call
 
+Integrating Videocalls into an existing chat app? Give your coding agent
+the [chat integration guide](docs/chat-integration.md). It covers the
+authenticated backend routes, call UI lifecycle, deployment setup, and
+two-user acceptance checks.
+
 The chat server implements the same-origin join endpoint below. After
 checking channel access, it calls the Videocalls
 [join-credentials API](docs/api.md#join-credentials) as a trusted backend.
@@ -102,6 +107,8 @@ and visible tiles in your own UI. The script-tag bundle
 `/sdk/v1/videocalls.js` exposes `window.Videocalls`.
 The server also embeds `/sdk/v1/videocalls.d.ts`. See the
 [SDK guide](docs/sdk.md) for events, capture, devices, and diagnostics.
+Current source builds offer [optional camera background effects](docs/sdk.md#camera-background-effects),
+including portrait blur and a custom image processed in the browser.
 
 ## Deploy and operate
 

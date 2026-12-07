@@ -3,9 +3,9 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "videocalls Linux executable",
-  "documentNamespace": "https://github.com/mattmezza/videocalls/spdx/linux-preview-2026-12-06",
+  "documentNamespace": "https://github.com/mattmezza/videocalls/spdx/linux-2026-12-07",
   "creationInfo": {
-    "created": "2026-12-06T00:00:00Z",
+    "created": "2026-12-07T00:00:00Z",
     "creators": [
       "Organization: videocalls"
     ]
@@ -153,6 +153,60 @@
       "copyrightText": "NOASSERTION"
     },
     {
+      "name": "TensorFlow.js browser ESM",
+      "SPDXID": "SPDXRef-TensorFlowJS",
+      "versionInfo": "4.22.0",
+      "downloadLocation": "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.fesm.min.js",
+      "homepage": "https://github.com/tensorflow/tfjs",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0 AND MIT",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "Copyright 2024 Google LLC",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d04eb25983352ee850046cf8079a864f4fe0284fb0b3aa409a9f9c8ae668cdac"
+        }
+      ]
+    },
+    {
+      "name": "long",
+      "SPDXID": "SPDXRef-Long",
+      "versionInfo": "4.0.0",
+      "downloadLocation": "https://registry.npmjs.org/long/-/long-4.0.0.tgz",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "name": "seedrandom",
+      "SPDXID": "SPDXRef-Seedrandom",
+      "versionInfo": "3.0.5",
+      "downloadLocation": "https://registry.npmjs.org/seedrandom/-/seedrandom-3.0.5.tgz",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "Copyright 2019 David Bau. Copyright 2010 Johannes Baagøe."
+    },
+    {
+      "name": "MediaPipe Selfie Segmentation landscape",
+      "SPDXID": "SPDXRef-SelfieLandscape",
+      "versionInfo": "1",
+      "downloadLocation": "https://www.kaggle.com/api/v1/models/mediapipe/selfie-segmentation/tfJs/landscape/1/download",
+      "homepage": "https://www.kaggle.com/models/mediapipe/selfie-segmentation/tfJs/landscape/1",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "NOASSERTION",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fb9ad5dd14a7c8f79a04d43af462ab5b432ff0b0d5fb0a352faf757a612a4b49"
+        }
+      ]
+    },
+    {
       "name": "LLVM compiler-rt",
       "SPDXID": "SPDXRef-compiler-rt",
       "versionInfo": "21.1.2-r0",
@@ -213,6 +267,26 @@
       "spdxElementId": "SPDXRef-Videocalls",
       "relationshipType": "STATIC_LINK",
       "relatedSpdxElement": "SPDXRef-compiler-rt"
+    },
+    {
+      "spdxElementId": "SPDXRef-Videocalls",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-TensorFlowJS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Videocalls",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-SelfieLandscape"
+    },
+    {
+      "spdxElementId": "SPDXRef-TensorFlowJS",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Long"
+    },
+    {
+      "spdxElementId": "SPDXRef-TensorFlowJS",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Seedrandom"
     }
   ],
   "hasExtractedLicensingInfos": [
