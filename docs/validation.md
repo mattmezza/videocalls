@@ -171,7 +171,8 @@ requires a smaller layout or lower rates for that scenario.
 
 ## Release gates
 
-The installer and GitHub release workflow are ready for a tagged release.
+The [v0.1.0 preview](https://github.com/mattmezza/videocalls/releases/tag/v0.1.0)
+is available as a GitHub prerelease.
 Actual desktop Safari and iOS/Android validation, separate-machine capacity
 loads, 100 publishing participants with churn, and a representative 200 Mbps
 Contabo-class deployment are pending. An external restrictive-network run,
