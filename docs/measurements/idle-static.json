@@ -1,0 +1,49 @@
+{
+  "scenario": "idle loopback, colocated TURN",
+  "clockTicksPerSecond": 100,
+  "samples": [
+    {
+      "timeMs": 3,
+      "rssKiB": 13720,
+      "cpuTicks": 0,
+      "processes": 2
+    },
+    {
+      "timeMs": 4006,
+      "rssKiB": 13720,
+      "cpuTicks": 0,
+      "processes": 2
+    },
+    {
+      "timeMs": 8009,
+      "rssKiB": 13720,
+      "cpuTicks": 0,
+      "processes": 2
+    },
+    {
+      "timeMs": 12017,
+      "rssKiB": 13720,
+      "cpuTicks": 0,
+      "processes": 2
+    },
+    {
+      "timeMs": 16020,
+      "rssKiB": 13720,
+      "cpuTicks": 0,
+      "processes": 2
+    },
+    {
+      "timeMs": 20027,
+      "rssKiB": 13720,
+      "cpuTicks": 0,
+      "processes": 2
+    }
+  ],
+  "artifact": {
+    "codeRevision": "02bcdf3",
+    "build": "Linux amd64 static Clang/musl",
+    "bytes": 10138416,
+    "sha256": "5411e28a104556271f9a2e3a29e7eb30c62f40f322348ef4359bd25f679f4a46"
+  },
+  "cpuAffinity": "2"
+}

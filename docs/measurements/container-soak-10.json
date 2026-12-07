@@ -1,0 +1,4015 @@
+{
+  "summary": {
+    "host": {
+      "os": "#1 SMP PREEMPT_DYNAMIC Fri, 16 Oct 2026 00:28:58 +0000",
+      "kernel": "7.2.11-arch1-1",
+      "arch": "x64",
+      "cpu": "Intel(R) Core(TM) Ultra 5 235U",
+      "logicalCpus": 14,
+      "affinity": null,
+      "serverPlacement": "separate containers on the same physical host"
+    },
+    "buildBytes": null,
+    "browser": "141.0.7390.37",
+    "publishers": 10,
+    "cameraSlots": 9,
+    "screenShares": 1,
+    "durationSeconds": 90,
+    "startupMs": null,
+    "joinMs": {
+      "p50": 163.90000009536743,
+      "p95": 257.5
+    },
+    "elapsedFromLayoutToFirstMediaMs": {
+      "p50": 172.535938,
+      "p95": 182.270845
+    },
+    "implementation": "videocalls",
+    "relayFraction": 0,
+    "peakProcessTreeRssKiB": null,
+    "maxCameraSubscriptions": 9,
+    "viewersWithFullLayout": 10,
+    "viewersWithChangedLayout": 0,
+    "participantsRejoined": 0,
+    "viewersDecodingFullLayoutWithScreen": 9
+  },
+  "samples": [
+    {
+      "timeMs": 365,
+      "videocalls_peers": 0,
+      "videocalls_signaling_sockets": 0,
+      "videocalls_media_ingress_bytes_total": 0,
+      "videocalls_media_egress_bytes_total": 0,
+      "videocalls_media_ingress_packets_total": 0,
+      "videocalls_media_egress_packets_total": 0,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 0,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 0,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 1369,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 38577,
+      "videocalls_media_egress_bytes_total": 164784,
+      "videocalls_media_ingress_packets_total": 253,
+      "videocalls_media_egress_packets_total": 1270,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 8,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 2369,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 188082,
+      "videocalls_media_egress_bytes_total": 1436940,
+      "videocalls_media_ingress_packets_total": 1092,
+      "videocalls_media_egress_packets_total": 7546,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 3369,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 332380,
+      "videocalls_media_egress_bytes_total": 2681644,
+      "videocalls_media_ingress_packets_total": 1910,
+      "videocalls_media_egress_packets_total": 13572,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 4370,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 490929,
+      "videocalls_media_egress_bytes_total": 4040102,
+      "videocalls_media_ingress_packets_total": 2787,
+      "videocalls_media_egress_packets_total": 19788,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 5371,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 638154,
+      "videocalls_media_egress_bytes_total": 5325837,
+      "videocalls_media_ingress_packets_total": 3583,
+      "videocalls_media_egress_packets_total": 25922,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 6371,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 771798,
+      "videocalls_media_egress_bytes_total": 6490174,
+      "videocalls_media_ingress_packets_total": 4378,
+      "videocalls_media_egress_packets_total": 32030,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 7371,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 913907,
+      "videocalls_media_egress_bytes_total": 7689419,
+      "videocalls_media_ingress_packets_total": 5213,
+      "videocalls_media_egress_packets_total": 38092,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 8371,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 1068176,
+      "videocalls_media_egress_bytes_total": 8992068,
+      "videocalls_media_ingress_packets_total": 6068,
+      "videocalls_media_egress_packets_total": 44317,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 9372,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 1218072,
+      "videocalls_media_egress_bytes_total": 10249795,
+      "videocalls_media_ingress_packets_total": 6921,
+      "videocalls_media_egress_packets_total": 50460,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 10373,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 1376022,
+      "videocalls_media_egress_bytes_total": 11583539,
+      "videocalls_media_ingress_packets_total": 7785,
+      "videocalls_media_egress_packets_total": 56721,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 11374,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 1535991,
+      "videocalls_media_egress_bytes_total": 12933525,
+      "videocalls_media_ingress_packets_total": 8652,
+      "videocalls_media_egress_packets_total": 62945,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 12374,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 1695954,
+      "videocalls_media_egress_bytes_total": 14287132,
+      "videocalls_media_ingress_packets_total": 9518,
+      "videocalls_media_egress_packets_total": 69260,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 13375,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 1861875,
+      "videocalls_media_egress_bytes_total": 15694727,
+      "videocalls_media_ingress_packets_total": 10370,
+      "videocalls_media_egress_packets_total": 75502,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 14380,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 2031285,
+      "videocalls_media_egress_bytes_total": 17064154,
+      "videocalls_media_ingress_packets_total": 11237,
+      "videocalls_media_egress_packets_total": 81718,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 15375,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 2239457,
+      "videocalls_media_egress_bytes_total": 18201651,
+      "videocalls_media_ingress_packets_total": 12104,
+      "videocalls_media_egress_packets_total": 87109,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 16389,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 2445710,
+      "videocalls_media_egress_bytes_total": 19174722,
+      "videocalls_media_ingress_packets_total": 12947,
+      "videocalls_media_egress_packets_total": 92126,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 17385,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 2662058,
+      "videocalls_media_egress_bytes_total": 20080236,
+      "videocalls_media_ingress_packets_total": 13748,
+      "videocalls_media_egress_packets_total": 96646,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 18376,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 2872910,
+      "videocalls_media_egress_bytes_total": 20968860,
+      "videocalls_media_ingress_packets_total": 14478,
+      "videocalls_media_egress_packets_total": 100830,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 19379,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 3108050,
+      "videocalls_media_egress_bytes_total": 21978317,
+      "videocalls_media_ingress_packets_total": 15389,
+      "videocalls_media_egress_packets_total": 106147,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 20375,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 3342101,
+      "videocalls_media_egress_bytes_total": 22972008,
+      "videocalls_media_ingress_packets_total": 16285,
+      "videocalls_media_egress_packets_total": 111575,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 21382,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 3617548,
+      "videocalls_media_egress_bytes_total": 24315967,
+      "videocalls_media_ingress_packets_total": 17211,
+      "videocalls_media_egress_packets_total": 117117,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 22383,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 3875247,
+      "videocalls_media_egress_bytes_total": 25552849,
+      "videocalls_media_ingress_packets_total": 18093,
+      "videocalls_media_egress_packets_total": 122578,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 23384,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 4133582,
+      "videocalls_media_egress_bytes_total": 26626846,
+      "videocalls_media_ingress_packets_total": 19022,
+      "videocalls_media_egress_packets_total": 127955,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 24390,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 4444406,
+      "videocalls_media_egress_bytes_total": 27908346,
+      "videocalls_media_ingress_packets_total": 19959,
+      "videocalls_media_egress_packets_total": 133431,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 25389,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 4761125,
+      "videocalls_media_egress_bytes_total": 29226740,
+      "videocalls_media_ingress_packets_total": 20897,
+      "videocalls_media_egress_packets_total": 138773,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 26387,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 5137141,
+      "videocalls_media_egress_bytes_total": 30690680,
+      "videocalls_media_ingress_packets_total": 21913,
+      "videocalls_media_egress_packets_total": 144582,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 27405,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 5580398,
+      "videocalls_media_egress_bytes_total": 32350849,
+      "videocalls_media_ingress_packets_total": 23008,
+      "videocalls_media_egress_packets_total": 150530,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 28397,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 5970844,
+      "videocalls_media_egress_bytes_total": 33919895,
+      "videocalls_media_ingress_packets_total": 24055,
+      "videocalls_media_egress_packets_total": 156562,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 29397,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 6303907,
+      "videocalls_media_egress_bytes_total": 35100609,
+      "videocalls_media_ingress_packets_total": 25023,
+      "videocalls_media_egress_packets_total": 161916,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 30399,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 6639923,
+      "videocalls_media_egress_bytes_total": 36302624,
+      "videocalls_media_ingress_packets_total": 25987,
+      "videocalls_media_egress_packets_total": 167328,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 31403,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 6903799,
+      "videocalls_media_egress_bytes_total": 37247779,
+      "videocalls_media_ingress_packets_total": 26778,
+      "videocalls_media_egress_packets_total": 171583,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 32425,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 7227357,
+      "videocalls_media_egress_bytes_total": 38362446,
+      "videocalls_media_ingress_packets_total": 27629,
+      "videocalls_media_egress_packets_total": 176094,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 33406,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 7536046,
+      "videocalls_media_egress_bytes_total": 39442393,
+      "videocalls_media_ingress_packets_total": 28520,
+      "videocalls_media_egress_packets_total": 180849,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 34409,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 7814753,
+      "videocalls_media_egress_bytes_total": 40571925,
+      "videocalls_media_ingress_packets_total": 29430,
+      "videocalls_media_egress_packets_total": 186108,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 35414,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 8034152,
+      "videocalls_media_egress_bytes_total": 41500924,
+      "videocalls_media_ingress_packets_total": 30284,
+      "videocalls_media_egress_packets_total": 191162,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 36415,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 8259370,
+      "videocalls_media_egress_bytes_total": 42509635,
+      "videocalls_media_ingress_packets_total": 31187,
+      "videocalls_media_egress_packets_total": 196566,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 37417,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 8493059,
+      "videocalls_media_egress_bytes_total": 43562101,
+      "videocalls_media_ingress_packets_total": 32081,
+      "videocalls_media_egress_packets_total": 201935,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 38414,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 8776470,
+      "videocalls_media_egress_bytes_total": 44779847,
+      "videocalls_media_ingress_packets_total": 33063,
+      "videocalls_media_egress_packets_total": 207681,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 39415,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 9041424,
+      "videocalls_media_egress_bytes_total": 45835176,
+      "videocalls_media_ingress_packets_total": 33978,
+      "videocalls_media_egress_packets_total": 212979,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 40422,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 9263802,
+      "videocalls_media_egress_bytes_total": 46713555,
+      "videocalls_media_ingress_packets_total": 34789,
+      "videocalls_media_egress_packets_total": 217641,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 41423,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 9532154,
+      "videocalls_media_egress_bytes_total": 47764823,
+      "videocalls_media_ingress_packets_total": 35653,
+      "videocalls_media_egress_packets_total": 222529,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 42424,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 10004863,
+      "videocalls_media_egress_bytes_total": 49147305,
+      "videocalls_media_ingress_packets_total": 36854,
+      "videocalls_media_egress_packets_total": 228787,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 43425,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 10438884,
+      "videocalls_media_egress_bytes_total": 50357642,
+      "videocalls_media_ingress_packets_total": 37968,
+      "videocalls_media_egress_packets_total": 234513,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 44425,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 11017246,
+      "videocalls_media_egress_bytes_total": 51864607,
+      "videocalls_media_ingress_packets_total": 39262,
+      "videocalls_media_egress_packets_total": 240856,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 45424,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 11536969,
+      "videocalls_media_egress_bytes_total": 53186959,
+      "videocalls_media_ingress_packets_total": 40485,
+      "videocalls_media_egress_packets_total": 246934,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 46424,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 11894695,
+      "videocalls_media_egress_bytes_total": 54297816,
+      "videocalls_media_ingress_packets_total": 41515,
+      "videocalls_media_egress_packets_total": 252529,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 47432,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 12375815,
+      "videocalls_media_egress_bytes_total": 55614424,
+      "videocalls_media_ingress_packets_total": 42695,
+      "videocalls_media_egress_packets_total": 258477,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 48429,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 12767492,
+      "videocalls_media_egress_bytes_total": 56760828,
+      "videocalls_media_ingress_packets_total": 43764,
+      "videocalls_media_egress_packets_total": 264127,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 49429,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 13365570,
+      "videocalls_media_egress_bytes_total": 58245267,
+      "videocalls_media_ingress_packets_total": 45088,
+      "videocalls_media_egress_packets_total": 270514,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 50427,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 13662836,
+      "videocalls_media_egress_bytes_total": 59286829,
+      "videocalls_media_ingress_packets_total": 46023,
+      "videocalls_media_egress_packets_total": 275862,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 51426,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 14145752,
+      "videocalls_media_egress_bytes_total": 60620399,
+      "videocalls_media_ingress_packets_total": 47181,
+      "videocalls_media_egress_packets_total": 281634,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 52427,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 14682264,
+      "videocalls_media_egress_bytes_total": 62028747,
+      "videocalls_media_ingress_packets_total": 48426,
+      "videocalls_media_egress_packets_total": 287914,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 53428,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 15124012,
+      "videocalls_media_egress_bytes_total": 63240316,
+      "videocalls_media_ingress_packets_total": 49560,
+      "videocalls_media_egress_packets_total": 293792,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 54428,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 15619484,
+      "videocalls_media_egress_bytes_total": 64578948,
+      "videocalls_media_ingress_packets_total": 50746,
+      "videocalls_media_egress_packets_total": 299870,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 55428,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 16180621,
+      "videocalls_media_egress_bytes_total": 66037627,
+      "videocalls_media_ingress_packets_total": 52025,
+      "videocalls_media_egress_packets_total": 306174,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 56430,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 16709458,
+      "videocalls_media_egress_bytes_total": 67452766,
+      "videocalls_media_ingress_packets_total": 53257,
+      "videocalls_media_egress_packets_total": 312365,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 57430,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 17143988,
+      "videocalls_media_egress_bytes_total": 68711667,
+      "videocalls_media_ingress_packets_total": 54393,
+      "videocalls_media_egress_packets_total": 318292,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 58432,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 17700537,
+      "videocalls_media_egress_bytes_total": 70181027,
+      "videocalls_media_ingress_packets_total": 55658,
+      "videocalls_media_egress_packets_total": 324622,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 59431,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 18187825,
+      "videocalls_media_egress_bytes_total": 71519625,
+      "videocalls_media_ingress_packets_total": 56845,
+      "videocalls_media_egress_packets_total": 330693,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 60430,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 18595802,
+      "videocalls_media_egress_bytes_total": 72722566,
+      "videocalls_media_ingress_packets_total": 57936,
+      "videocalls_media_egress_packets_total": 336503,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 61432,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 18999457,
+      "videocalls_media_egress_bytes_total": 73945271,
+      "videocalls_media_ingress_packets_total": 59029,
+      "videocalls_media_egress_packets_total": 342359,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 62431,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 19376610,
+      "videocalls_media_egress_bytes_total": 75125079,
+      "videocalls_media_ingress_packets_total": 60062,
+      "videocalls_media_egress_packets_total": 347933,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 63435,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 19679750,
+      "videocalls_media_egress_bytes_total": 76156402,
+      "videocalls_media_ingress_packets_total": 61024,
+      "videocalls_media_egress_packets_total": 353346,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 64435,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 20201909,
+      "videocalls_media_egress_bytes_total": 77576768,
+      "videocalls_media_ingress_packets_total": 62253,
+      "videocalls_media_egress_packets_total": 359569,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 65435,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 20645863,
+      "videocalls_media_egress_bytes_total": 78861827,
+      "videocalls_media_ingress_packets_total": 63379,
+      "videocalls_media_egress_packets_total": 365463,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 66452,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 21036004,
+      "videocalls_media_egress_bytes_total": 79993987,
+      "videocalls_media_ingress_packets_total": 64448,
+      "videocalls_media_egress_packets_total": 371194,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 67442,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 21330594,
+      "videocalls_media_egress_bytes_total": 80979214,
+      "videocalls_media_ingress_packets_total": 65356,
+      "videocalls_media_egress_packets_total": 376162,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 68450,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 21626571,
+      "videocalls_media_egress_bytes_total": 81966750,
+      "videocalls_media_ingress_packets_total": 66294,
+      "videocalls_media_egress_packets_total": 381296,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 69445,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 22225222,
+      "videocalls_media_egress_bytes_total": 83454008,
+      "videocalls_media_ingress_packets_total": 67610,
+      "videocalls_media_egress_packets_total": 387715,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 70446,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 22575266,
+      "videocalls_media_egress_bytes_total": 84602010,
+      "videocalls_media_ingress_packets_total": 68646,
+      "videocalls_media_egress_packets_total": 393477,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 71443,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 22934809,
+      "videocalls_media_egress_bytes_total": 85734020,
+      "videocalls_media_ingress_packets_total": 69660,
+      "videocalls_media_egress_packets_total": 399088,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 72450,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 23337309,
+      "videocalls_media_egress_bytes_total": 86931791,
+      "videocalls_media_ingress_packets_total": 70747,
+      "videocalls_media_egress_packets_total": 404890,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 73450,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 23793803,
+      "videocalls_media_egress_bytes_total": 88265645,
+      "videocalls_media_ingress_packets_total": 71908,
+      "videocalls_media_egress_packets_total": 410909,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 74453,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 24213641,
+      "videocalls_media_egress_bytes_total": 89503382,
+      "videocalls_media_ingress_packets_total": 73001,
+      "videocalls_media_egress_packets_total": 416754,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 75452,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 24578053,
+      "videocalls_media_egress_bytes_total": 90630156,
+      "videocalls_media_ingress_packets_total": 74020,
+      "videocalls_media_egress_packets_total": 422275,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 76460,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 24930411,
+      "videocalls_media_egress_bytes_total": 91723077,
+      "videocalls_media_ingress_packets_total": 75021,
+      "videocalls_media_egress_packets_total": 427640,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 77452,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 25452282,
+      "videocalls_media_egress_bytes_total": 93118679,
+      "videocalls_media_ingress_packets_total": 76247,
+      "videocalls_media_egress_packets_total": 433841,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 78460,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 25850208,
+      "videocalls_media_egress_bytes_total": 94338148,
+      "videocalls_media_ingress_packets_total": 77312,
+      "videocalls_media_egress_packets_total": 439506,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 79455,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 26265743,
+      "videocalls_media_egress_bytes_total": 95557037,
+      "videocalls_media_ingress_packets_total": 78421,
+      "videocalls_media_egress_packets_total": 445372,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 80460,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 26724587,
+      "videocalls_media_egress_bytes_total": 96861650,
+      "videocalls_media_ingress_packets_total": 79571,
+      "videocalls_media_egress_packets_total": 451421,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 81461,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 27209131,
+      "videocalls_media_egress_bytes_total": 98219979,
+      "videocalls_media_ingress_packets_total": 80784,
+      "videocalls_media_egress_packets_total": 457707,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 82466,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 27656041,
+      "videocalls_media_egress_bytes_total": 99567899,
+      "videocalls_media_ingress_packets_total": 81940,
+      "videocalls_media_egress_packets_total": 463859,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 11,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 83468,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 28072831,
+      "videocalls_media_egress_bytes_total": 100806747,
+      "videocalls_media_ingress_packets_total": 83050,
+      "videocalls_media_egress_packets_total": 469792,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 12,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 84468,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 28517501,
+      "videocalls_media_egress_bytes_total": 102155208,
+      "videocalls_media_ingress_packets_total": 84176,
+      "videocalls_media_egress_packets_total": 475822,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 14,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 85470,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 28944318,
+      "videocalls_media_egress_bytes_total": 103335799,
+      "videocalls_media_ingress_packets_total": 85288,
+      "videocalls_media_egress_packets_total": 481655,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 16,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 86484,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 29236411,
+      "videocalls_media_egress_bytes_total": 104369079,
+      "videocalls_media_ingress_packets_total": 86226,
+      "videocalls_media_egress_packets_total": 486925,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 18,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 87479,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 29586854,
+      "videocalls_media_egress_bytes_total": 105486107,
+      "videocalls_media_ingress_packets_total": 87220,
+      "videocalls_media_egress_packets_total": 492334,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 20,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 88490,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 29908865,
+      "videocalls_media_egress_bytes_total": 106576142,
+      "videocalls_media_ingress_packets_total": 88153,
+      "videocalls_media_egress_packets_total": 497407,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 22,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 89490,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 30231998,
+      "videocalls_media_egress_bytes_total": 107574975,
+      "videocalls_media_ingress_packets_total": 89071,
+      "videocalls_media_egress_packets_total": 502129,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 24,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 90478,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 30661719,
+      "videocalls_media_egress_bytes_total": 108832805,
+      "videocalls_media_ingress_packets_total": 90153,
+      "videocalls_media_egress_packets_total": 507756,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 26,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 91484,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 31065375,
+      "videocalls_media_egress_bytes_total": 110036808,
+      "videocalls_media_ingress_packets_total": 91221,
+      "videocalls_media_egress_packets_total": 513399,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 28,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 92483,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 31532007,
+      "videocalls_media_egress_bytes_total": 111340794,
+      "videocalls_media_ingress_packets_total": 92306,
+      "videocalls_media_egress_packets_total": 519029,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 49,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    },
+    {
+      "timeMs": 93482,
+      "videocalls_peers": 10,
+      "videocalls_signaling_sockets": 10,
+      "videocalls_media_ingress_bytes_total": 32001487,
+      "videocalls_media_egress_bytes_total": 112711065,
+      "videocalls_media_ingress_packets_total": 93459,
+      "videocalls_media_egress_packets_total": 525037,
+      "videocalls_media_overload_drops_total": 0,
+      "videocalls_joins_total": 10,
+      "videocalls_join_auth_failures_total": 0,
+      "videocalls_keyframe_requests_total": 51,
+      "videocalls_retransmits_total": 0,
+      "videocalls_draining": 0
+    }
+  ],
+  "reports": [
+    {
+      "state": "connected",
+      "ice": "connected",
+      "reconnects": 0,
+      "firstConnectMs": 257.5,
+      "media": [
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 357761,
+          "packetsLost": 0,
+          "packetsReceived": 4418,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 359889,
+          "packetsLost": 0,
+          "packetsReceived": 4445,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 361517,
+          "packetsLost": 0,
+          "packetsReceived": 4465,
+          "jitter": 0.004
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 360502,
+          "packetsLost": 0,
+          "packetsReceived": 4452,
+          "jitter": 0.004
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 361807,
+          "packetsLost": 0,
+          "packetsReceived": 4467,
+          "jitter": 0.004
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 357139,
+          "packetsLost": 0,
+          "packetsReceived": 4411,
+          "jitter": 0.006
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 361879,
+          "packetsLost": 0,
+          "packetsReceived": 4469,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 359614,
+          "packetsLost": 0,
+          "packetsReceived": 4440,
+          "jitter": 0.004
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 356964,
+          "packetsLost": 0,
+          "packetsReceived": 4408,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 2081148,
+          "packetsLost": 0,
+          "packetsReceived": 2286,
+          "framesDecoded": 1072,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.028
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 305077,
+          "packetsLost": 0,
+          "packetsReceived": 963,
+          "framesDecoded": 961,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.019
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 375640,
+          "packetsLost": 0,
+          "packetsReceived": 1024,
+          "framesDecoded": 974,
+          "frameWidth": 960,
+          "frameHeight": 540,
+          "jitter": 0.041
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 314481,
+          "packetsLost": 0,
+          "packetsReceived": 997,
+          "framesDecoded": 996,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.02
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 304480,
+          "packetsLost": 0,
+          "packetsReceived": 955,
+          "framesDecoded": 954,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.014
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 309807,
+          "packetsLost": 0,
+          "packetsReceived": 979,
+          "framesDecoded": 977,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.017
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 299461,
+          "packetsLost": 0,
+          "packetsReceived": 955,
+          "framesDecoded": 955,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.021
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 310859,
+          "packetsLost": 0,
+          "packetsReceived": 973,
+          "framesDecoded": 972,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.018
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 303385,
+          "packetsLost": 0,
+          "packetsReceived": 1016,
+          "framesDecoded": 1015,
+          "frameWidth": 128,
+          "frameHeight": 72,
+          "jitter": 0.01
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "audio",
+          "bytesSent": 358675,
+          "packetsSent": 4430
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 2089407,
+          "packetsSent": 1890,
+          "frameWidth": 1920,
+          "frameHeight": 1080
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 355745,
+          "packetsSent": 980,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "rid": "l"
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 0,
+          "packetsSent": 0,
+          "rid": "m"
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 1799120,
+          "packetsSent": 1836,
+          "frameWidth": 960,
+          "frameHeight": 540,
+          "rid": "h"
+        },
+        {
+          "type": "remote-inbound-rtp",
+          "kind": "audio",
+          "packetsLost": 0,
+          "jitter": 0.003666,
+          "roundTripTime": 0.002289
+        },
+        {
+          "type": "remote-inbound-rtp",
+          "kind": "video",
+          "packetsLost": 0,
+          "jitter": 0.013099999999999999,
+          "roundTripTime": 0.003098
+        },
+        {
+          "type": "remote-inbound-rtp",
+          "kind": "video",
+          "packetsLost": 0,
+          "jitter": 0.026754999999999998,
+          "roundTripTime": 0.003006
+        },
+        {
+          "type": "remote-inbound-rtp",
+          "kind": "video",
+          "packetsLost": 0,
+          "jitter": 0.010922,
+          "roundTripTime": 0.0034639999999999996
+        }
+      ],
+      "candidatePair": {
+        "local": "host",
+        "remote": "host",
+        "protocol": "udp",
+        "rtt": 0.001
+      },
+      "subscribedCameras": 9
+    },
+    {
+      "state": "connected",
+      "ice": "connected",
+      "reconnects": 0,
+      "firstConnectMs": 231.59999990463257,
+      "media": [
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 357058,
+          "packetsLost": 0,
+          "packetsReceived": 4410,
+          "jitter": 0.006
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 359872,
+          "packetsLost": 0,
+          "packetsReceived": 4445,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 359669,
+          "packetsLost": 0,
+          "packetsReceived": 4441,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 361931,
+          "packetsLost": 0,
+          "packetsReceived": 4470,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 357832,
+          "packetsLost": 0,
+          "packetsReceived": 4419,
+          "jitter": 0.007
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 357042,
+          "packetsLost": 0,
+          "packetsReceived": 4409,
+          "jitter": 0.006
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 361859,
+          "packetsLost": 0,
+          "packetsReceived": 4468,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 358430,
+          "packetsLost": 0,
+          "packetsReceived": 4427,
+          "jitter": 0.006
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 360421,
+          "packetsLost": 0,
+          "packetsReceived": 4451,
+          "jitter": 0.004
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 310548,
+          "packetsLost": 0,
+          "packetsReceived": 972,
+          "framesDecoded": 972,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.017
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 2083737,
+          "packetsLost": 0,
+          "packetsReceived": 1890,
+          "framesDecoded": 287,
+          "frameWidth": 1920,
+          "frameHeight": 1080,
+          "jitter": 0.117
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 314151,
+          "packetsLost": 0,
+          "packetsReceived": 996,
+          "framesDecoded": 996,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.02
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 307793,
+          "packetsLost": 0,
+          "packetsReceived": 972,
+          "framesDecoded": 972,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.019
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 349122,
+          "packetsLost": 0,
+          "packetsReceived": 975,
+          "framesDecoded": 974,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.027
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 309537,
+          "packetsLost": 0,
+          "packetsReceived": 978,
+          "framesDecoded": 977,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.019
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 304480,
+          "packetsLost": 0,
+          "packetsReceived": 955,
+          "framesDecoded": 954,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.016
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 303385,
+          "packetsLost": 0,
+          "packetsReceived": 1016,
+          "framesDecoded": 1015,
+          "frameWidth": 128,
+          "frameHeight": 72,
+          "jitter": 0.008
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 305077,
+          "packetsLost": 0,
+          "packetsReceived": 963,
+          "framesDecoded": 961,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.019
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 2022631,
+          "packetsLost": 0,
+          "packetsReceived": 2206,
+          "framesDecoded": 1039,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.032
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "audio",
+          "bytesSent": 361797,
+          "packetsSent": 4469
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 0,
+          "packetsSent": 0,
+          "rid": "m"
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 0,
+          "packetsSent": 0
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 315079,
+          "packetsSent": 992,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "rid": "l"
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 2080693,
+          "packetsSent": 2135,
+          "frameWidth": 960,
+          "frameHeight": 540,
+          "rid": "h"
+        },
+        {
+          "type": "remote-inbound-rtp",
+          "kind": "audio",
+          "packetsLost": 0,
+          "jitter": 0.0035619999999999996,
+          "roundTripTime": 0.001999
+        },
+        {
+          "type": "remote-inbound-rtp",
+          "kind": "video",
+          "packetsLost": 0,
+          "jitter": 0.017610999999999998,
+          "roundTripTime": 0.0068969999999999995
+        },
+        {
+          "type": "remote-inbound-rtp",
+          "kind": "video",
+          "packetsLost": 0,
+          "jitter": 0.010333,
+          "roundTripTime": 0.0023799999999999997
+        }
+      ],
+      "candidatePair": {
+        "local": "host",
+        "remote": "host",
+        "protocol": "udp",
+        "rtt": 0.001
+      },
+      "subscribedCameras": 9
+    },
+    {
+      "state": "connected",
+      "ice": "connected",
+      "reconnects": 0,
+      "firstConnectMs": 102.89999985694885,
+      "media": [
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 359953,
+          "packetsLost": 0,
+          "packetsReceived": 4446,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 358511,
+          "packetsLost": 0,
+          "packetsReceived": 4428,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 357058,
+          "packetsLost": 0,
+          "packetsReceived": 4410,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 357976,
+          "packetsLost": 0,
+          "packetsReceived": 4421,
+          "jitter": 0.006
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 360023,
+          "packetsLost": 0,
+          "packetsReceived": 4447,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 362258,
+          "packetsLost": 0,
+          "packetsReceived": 4475,
+          "jitter": 0.004
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 361640,
+          "packetsLost": 0,
+          "packetsReceived": 4467,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 357110,
+          "packetsLost": 0,
+          "packetsReceived": 4410,
+          "jitter": 0.006
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 360421,
+          "packetsLost": 0,
+          "packetsReceived": 4451,
+          "jitter": 0.004
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 309537,
+          "packetsLost": 0,
+          "packetsReceived": 978,
+          "framesDecoded": 977,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.018
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 349122,
+          "packetsLost": 0,
+          "packetsReceived": 975,
+          "framesDecoded": 974,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.026
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 304480,
+          "packetsLost": 0,
+          "packetsReceived": 955,
+          "framesDecoded": 954,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.015
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 308333,
+          "packetsLost": 0,
+          "packetsReceived": 986,
+          "framesDecoded": 985,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.019
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 2129445,
+          "packetsLost": 0,
+          "packetsReceived": 2297,
+          "framesDecoded": 1064,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.025
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 303385,
+          "packetsLost": 0,
+          "packetsReceived": 1016,
+          "framesDecoded": 1015,
+          "frameWidth": 128,
+          "frameHeight": 72,
+          "jitter": 0.009
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 314481,
+          "packetsLost": 0,
+          "packetsReceived": 997,
+          "framesDecoded": 996,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.02
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 2083737,
+          "packetsLost": 0,
+          "packetsReceived": 1890,
+          "framesDecoded": 287,
+          "frameWidth": 1920,
+          "frameHeight": 1080,
+          "jitter": 0.118
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 374291,
+          "packetsLost": 0,
+          "packetsReceived": 1016,
+          "framesDecoded": 962,
+          "frameWidth": 960,
+          "frameHeight": 540,
+          "jitter": 0.047
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 308008,
+          "packetsLost": 0,
+          "packetsReceived": 973,
+          "framesDecoded": 972,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.019
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "audio",
+          "bytesSent": 362489,
+          "packetsSent": 4477
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 0,
+          "packetsSent": 0
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 306246,
+          "packetsSent": 963,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "rid": "l"
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 2029025,
+          "packetsSent": 2061,
+          "frameWidth": 960,
+          "frameHeight": 540,
+          "rid": "h"
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 0,
+          "packetsSent": 0,
+          "rid": "m"
+        },
+        {
+          "type": "remote-inbound-rtp",
+          "kind": "audio",
+          "packetsLost": 0,
+          "jitter": 0.002833,
+          "roundTripTime": 0.008667
+        },
+        {
+          "type": "remote-inbound-rtp",
+          "kind": "video",
+          "packetsLost": 0,
+          "jitter": 0.021522,
+          "roundTripTime": 0.0013729999999999999
+        },
+        {
+          "type": "remote-inbound-rtp",
+          "kind": "video",
+          "packetsLost": 0,
+          "jitter": 0.0147,
+          "roundTripTime": 0.003555
+        }
+      ],
+      "candidatePair": {
+        "local": "host",
+        "remote": "host",
+        "protocol": "udp",
+        "rtt": 0.01
+      },
+      "subscribedCameras": 9
+    },
+    {
+      "state": "connected",
+      "ice": "connected",
+      "reconnects": 0,
+      "firstConnectMs": 107.90000009536743,
+      "media": [
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 360421,
+          "packetsLost": 0,
+          "packetsReceived": 4451,
+          "jitter": 0.004
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 358511,
+          "packetsLost": 0,
+          "packetsReceived": 4428,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 361640,
+          "packetsLost": 0,
+          "packetsReceived": 4467,
+          "jitter": 0.004
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 357110,
+          "packetsLost": 0,
+          "packetsReceived": 4410,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 359953,
+          "packetsLost": 0,
+          "packetsReceived": 4446,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 357976,
+          "packetsLost": 0,
+          "packetsReceived": 4421,
+          "jitter": 0.006
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 362258,
+          "packetsLost": 0,
+          "packetsReceived": 4475,
+          "jitter": 0.004
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 362325,
+          "packetsLost": 0,
+          "packetsReceived": 4475,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 357058,
+          "packetsLost": 0,
+          "packetsReceived": 4410,
+          "jitter": 0.006
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 305077,
+          "packetsLost": 0,
+          "packetsReceived": 963,
+          "framesDecoded": 961,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.018
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 2083737,
+          "packetsLost": 0,
+          "packetsReceived": 1890,
+          "framesDecoded": 287,
+          "frameWidth": 1920,
+          "frameHeight": 1080,
+          "jitter": 0.118
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 389172,
+          "packetsLost": 0,
+          "packetsReceived": 1054,
+          "framesDecoded": 998,
+          "frameWidth": 960,
+          "frameHeight": 540,
+          "jitter": 0.035
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 304480,
+          "packetsLost": 0,
+          "packetsReceived": 955,
+          "framesDecoded": 954,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.016
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 349122,
+          "packetsLost": 0,
+          "packetsReceived": 975,
+          "framesDecoded": 974,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.026
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 2091979,
+          "packetsLost": 0,
+          "packetsReceived": 2258,
+          "framesDecoded": 1056,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.026
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 303385,
+          "packetsLost": 0,
+          "packetsReceived": 1016,
+          "framesDecoded": 1015,
+          "frameWidth": 128,
+          "frameHeight": 72,
+          "jitter": 0.009
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 299461,
+          "packetsLost": 0,
+          "packetsReceived": 955,
+          "framesDecoded": 955,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.02
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 309537,
+          "packetsLost": 0,
+          "packetsReceived": 978,
+          "framesDecoded": 977,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.019
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 308333,
+          "packetsLost": 0,
+          "packetsReceived": 986,
+          "framesDecoded": 985,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.019
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "audio",
+          "bytesSent": 360186,
+          "packetsSent": 4449
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 0,
+          "packetsSent": 0
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 2139175,
+          "packetsSent": 2152,
+          "frameWidth": 960,
+          "frameHeight": 540,
+          "rid": "h"
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 0,
+          "packetsSent": 0,
+          "rid": "m"
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 317383,
+          "packetsSent": 980,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "rid": "l"
+        },
+        {
+          "type": "remote-inbound-rtp",
+          "kind": "audio",
+          "packetsLost": 0,
+          "jitter": 0.0035619999999999996,
+          "roundTripTime": 0.001678
+        },
+        {
+          "type": "remote-inbound-rtp",
+          "kind": "video",
+          "packetsLost": 0,
+          "jitter": 0.012176999999999999,
+          "roundTripTime": 0.005431999999999999
+        },
+        {
+          "type": "remote-inbound-rtp",
+          "kind": "video",
+          "packetsLost": 0,
+          "jitter": 0.015387999999999999,
+          "roundTripTime": 0.002045
+        }
+      ],
+      "candidatePair": {
+        "local": "host",
+        "remote": "host",
+        "protocol": "udp",
+        "rtt": 0.008
+      },
+      "subscribedCameras": 9
+    },
+    {
+      "state": "connected",
+      "ice": "connected",
+      "reconnects": 0,
+      "firstConnectMs": 163.90000009536743,
+      "media": [
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 358511,
+          "packetsLost": 0,
+          "packetsReceived": 4428,
+          "jitter": 0.006
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 357110,
+          "packetsLost": 0,
+          "packetsReceived": 4410,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 357976,
+          "packetsLost": 0,
+          "packetsReceived": 4421,
+          "jitter": 0.006
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 359917,
+          "packetsLost": 0,
+          "packetsReceived": 4445,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 360421,
+          "packetsLost": 0,
+          "packetsReceived": 4451,
+          "jitter": 0.004
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 359953,
+          "packetsLost": 0,
+          "packetsReceived": 4446,
+          "jitter": 0.004
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 362112,
+          "packetsLost": 0,
+          "packetsReceived": 4472,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 357058,
+          "packetsLost": 0,
+          "packetsReceived": 4410,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 361640,
+          "packetsLost": 0,
+          "packetsReceived": 4467,
+          "jitter": 0.004
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 305077,
+          "packetsLost": 0,
+          "packetsReceived": 963,
+          "framesDecoded": 961,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.019
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 310548,
+          "packetsLost": 0,
+          "packetsReceived": 972,
+          "framesDecoded": 972,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.017
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 382886,
+          "packetsLost": 0,
+          "packetsReceived": 1014,
+          "framesDecoded": 957,
+          "frameWidth": 960,
+          "frameHeight": 540,
+          "jitter": 0.031
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 314481,
+          "packetsLost": 0,
+          "packetsReceived": 997,
+          "framesDecoded": 995,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.02
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 308333,
+          "packetsLost": 0,
+          "packetsReceived": 986,
+          "framesDecoded": 985,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.018
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 349122,
+          "packetsLost": 0,
+          "packetsReceived": 975,
+          "framesDecoded": 974,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.026
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 299461,
+          "packetsLost": 0,
+          "packetsReceived": 955,
+          "framesDecoded": 955,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.02
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 309537,
+          "packetsLost": 0,
+          "packetsReceived": 978,
+          "framesDecoded": 977,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.017
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 1754093,
+          "packetsLost": 0,
+          "packetsReceived": 2036,
+          "framesDecoded": 1030,
+          "frameWidth": 128,
+          "frameHeight": 72,
+          "jitter": 0.009
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 2083737,
+          "packetsLost": 0,
+          "packetsReceived": 1890,
+          "framesDecoded": 287,
+          "frameWidth": 1920,
+          "frameHeight": 1080,
+          "jitter": 0.117
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "audio",
+          "bytesSent": 362346,
+          "packetsSent": 4476
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 2097723,
+          "packetsSent": 2113,
+          "frameWidth": 960,
+          "frameHeight": 540,
+          "rid": "h"
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 314724,
+          "packetsSent": 980,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "rid": "l"
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 0,
+          "packetsSent": 0
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 0,
+          "packetsSent": 0,
+          "rid": "m"
+        },
+        {
+          "type": "remote-inbound-rtp",
+          "kind": "audio",
+          "packetsLost": 0,
+          "jitter": 0.002979,
+          "roundTripTime": 0.001
+        },
+        {
+          "type": "remote-inbound-rtp",
+          "kind": "video",
+          "packetsLost": 0,
+          "jitter": 0.012610999999999999,
+          "roundTripTime": 0.001465
+        },
+        {
+          "type": "remote-inbound-rtp",
+          "kind": "video",
+          "packetsLost": 0,
+          "jitter": 0.019533,
+          "roundTripTime": 0.0025629999999999997
+        }
+      ],
+      "candidatePair": {
+        "local": "host",
+        "remote": "host",
+        "protocol": "udp",
+        "rtt": 0.006
+      },
+      "subscribedCameras": 9
+    },
+    {
+      "state": "connected",
+      "ice": "connected",
+      "reconnects": 0,
+      "firstConnectMs": 202,
+      "media": [
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 357058,
+          "packetsLost": 0,
+          "packetsReceived": 4410,
+          "jitter": 0.006
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 362056,
+          "packetsLost": 0,
+          "packetsReceived": 4472,
+          "jitter": 0.004
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 358511,
+          "packetsLost": 0,
+          "packetsReceived": 4428,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 361640,
+          "packetsLost": 0,
+          "packetsReceived": 4467,
+          "jitter": 0.004
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 359953,
+          "packetsLost": 0,
+          "packetsReceived": 4446,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 360421,
+          "packetsLost": 0,
+          "packetsReceived": 4451,
+          "jitter": 0.004
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 359727,
+          "packetsLost": 0,
+          "packetsReceived": 4442,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 361970,
+          "packetsLost": 0,
+          "packetsReceived": 4470,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 357110,
+          "packetsLost": 0,
+          "packetsReceived": 4410,
+          "jitter": 0.006
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 314481,
+          "packetsLost": 0,
+          "packetsReceived": 997,
+          "framesDecoded": 996,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.02
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 299461,
+          "packetsLost": 0,
+          "packetsReceived": 955,
+          "framesDecoded": 955,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.021
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 349122,
+          "packetsLost": 0,
+          "packetsReceived": 975,
+          "framesDecoded": 974,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.027
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 2056256,
+          "packetsLost": 0,
+          "packetsReceived": 2237,
+          "framesDecoded": 1039,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.024
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 310548,
+          "packetsLost": 0,
+          "packetsReceived": 972,
+          "framesDecoded": 972,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.017
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 308333,
+          "packetsLost": 0,
+          "packetsReceived": 986,
+          "framesDecoded": 985,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.018
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 304480,
+          "packetsLost": 0,
+          "packetsReceived": 955,
+          "framesDecoded": 954,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.015
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 307793,
+          "packetsLost": 0,
+          "packetsReceived": 972,
+          "framesDecoded": 972,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.019
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 2083737,
+          "packetsLost": 0,
+          "packetsReceived": 1890,
+          "framesDecoded": 287,
+          "frameWidth": 1920,
+          "frameHeight": 1080,
+          "jitter": 0.118
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 388552,
+          "packetsLost": 0,
+          "packetsReceived": 1037,
+          "framesDecoded": 978,
+          "frameWidth": 960,
+          "frameHeight": 540,
+          "jitter": 0.03
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "audio",
+          "bytesSent": 358152,
+          "packetsSent": 4423
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 310322,
+          "packetsSent": 1022,
+          "frameWidth": 128,
+          "frameHeight": 72,
+          "rid": "l"
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 0,
+          "packetsSent": 0
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 1653941,
+          "packetsSent": 1677,
+          "rid": "h"
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 0,
+          "packetsSent": 0,
+          "rid": "m"
+        },
+        {
+          "type": "remote-inbound-rtp",
+          "kind": "audio",
+          "packetsLost": 0,
+          "jitter": 0.0031249999999999997,
+          "roundTripTime": 0.021515
+        },
+        {
+          "type": "remote-inbound-rtp",
+          "kind": "video",
+          "packetsLost": 0,
+          "jitter": 0.010043999999999999,
+          "roundTripTime": 0.00502
+        },
+        {
+          "type": "remote-inbound-rtp",
+          "kind": "video",
+          "packetsLost": 0,
+          "jitter": 0.016044,
+          "roundTripTime": 0.009108999999999999
+        }
+      ],
+      "candidatePair": {
+        "local": "host",
+        "remote": "host",
+        "protocol": "udp",
+        "rtt": 0.004
+      },
+      "subscribedCameras": 9
+    },
+    {
+      "state": "connected",
+      "ice": "connected",
+      "reconnects": 0,
+      "firstConnectMs": 221,
+      "media": [
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 357058,
+          "packetsLost": 0,
+          "packetsReceived": 4410,
+          "jitter": 0.006
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 361559,
+          "packetsLost": 0,
+          "packetsReceived": 4466,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 360421,
+          "packetsLost": 0,
+          "packetsReceived": 4451,
+          "jitter": 0.004
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 359727,
+          "packetsLost": 0,
+          "packetsReceived": 4442,
+          "jitter": 0.004
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 358430,
+          "packetsLost": 0,
+          "packetsReceived": 4427,
+          "jitter": 0.006
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 361982,
+          "packetsLost": 0,
+          "packetsReceived": 4471,
+          "jitter": 0.004
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 361908,
+          "packetsLost": 0,
+          "packetsReceived": 4469,
+          "jitter": 0.004
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 359872,
+          "packetsLost": 0,
+          "packetsReceived": 4445,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 357902,
+          "packetsLost": 0,
+          "packetsReceived": 4420,
+          "jitter": 0.006
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 413014,
+          "packetsLost": 0,
+          "packetsReceived": 1025,
+          "framesDecoded": 975,
+          "frameWidth": 960,
+          "frameHeight": 540,
+          "jitter": 0.042
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 2124021,
+          "packetsLost": 0,
+          "packetsReceived": 2302,
+          "framesDecoded": 1071,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.029
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 299461,
+          "packetsLost": 0,
+          "packetsReceived": 955,
+          "framesDecoded": 954,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.02
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 303385,
+          "packetsLost": 0,
+          "packetsReceived": 1016,
+          "framesDecoded": 1015,
+          "frameWidth": 128,
+          "frameHeight": 72,
+          "jitter": 0.009
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 307793,
+          "packetsLost": 0,
+          "packetsReceived": 972,
+          "framesDecoded": 972,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.019
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 310548,
+          "packetsLost": 0,
+          "packetsReceived": 972,
+          "framesDecoded": 972,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.017
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 309537,
+          "packetsLost": 0,
+          "packetsReceived": 978,
+          "framesDecoded": 977,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.017
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 308333,
+          "packetsLost": 0,
+          "packetsReceived": 986,
+          "framesDecoded": 985,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.019
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 2083737,
+          "packetsLost": 0,
+          "packetsReceived": 1890,
+          "framesDecoded": 287,
+          "frameWidth": 1920,
+          "frameHeight": 1080,
+          "jitter": 0.119
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 304480,
+          "packetsLost": 0,
+          "packetsReceived": 955,
+          "framesDecoded": 954,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.014
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "audio",
+          "bytesSent": 357271,
+          "packetsSent": 4412
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 2063581,
+          "packetsSent": 2094,
+          "frameWidth": 960,
+          "frameHeight": 540,
+          "rid": "h"
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 0,
+          "packetsSent": 0,
+          "rid": "m"
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 311553,
+          "packetsSent": 968,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "rid": "l"
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 0,
+          "packetsSent": 0
+        },
+        {
+          "type": "remote-inbound-rtp",
+          "kind": "audio",
+          "packetsLost": 0,
+          "jitter": 0.0029579999999999997,
+          "roundTripTime": 0.001
+        },
+        {
+          "type": "remote-inbound-rtp",
+          "kind": "video",
+          "packetsLost": 0,
+          "jitter": 0.0106,
+          "roundTripTime": 0.001434
+        },
+        {
+          "type": "remote-inbound-rtp",
+          "kind": "video",
+          "packetsLost": 0,
+          "jitter": 0.0186,
+          "roundTripTime": 0.001266
+        }
+      ],
+      "candidatePair": {
+        "local": "host",
+        "remote": "host",
+        "protocol": "udp",
+        "rtt": 0.001
+      },
+      "subscribedCameras": 9
+    },
+    {
+      "state": "connected",
+      "ice": "connected",
+      "reconnects": 0,
+      "firstConnectMs": 236.39999985694885,
+      "media": [
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 357832,
+          "packetsLost": 0,
+          "packetsReceived": 4419,
+          "jitter": 0.006
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 360421,
+          "packetsLost": 0,
+          "packetsReceived": 4451,
+          "jitter": 0.004
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 361640,
+          "packetsLost": 0,
+          "packetsReceived": 4467,
+          "jitter": 0.004
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 357058,
+          "packetsLost": 0,
+          "packetsReceived": 4410,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 357042,
+          "packetsLost": 0,
+          "packetsReceived": 4409,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 361908,
+          "packetsLost": 0,
+          "packetsReceived": 4469,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 359669,
+          "packetsLost": 0,
+          "packetsReceived": 4441,
+          "jitter": 0.006
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 361982,
+          "packetsLost": 0,
+          "packetsReceived": 4471,
+          "jitter": 0.004
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 358511,
+          "packetsLost": 0,
+          "packetsReceived": 4428,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 310548,
+          "packetsLost": 0,
+          "packetsReceived": 972,
+          "framesDecoded": 972,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.018
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 305077,
+          "packetsLost": 0,
+          "packetsReceived": 963,
+          "framesDecoded": 961,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.019
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 309537,
+          "packetsLost": 0,
+          "packetsReceived": 978,
+          "framesDecoded": 977,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.018
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 2066174,
+          "packetsLost": 0,
+          "packetsReceived": 2241,
+          "framesDecoded": 1045,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.021
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 349122,
+          "packetsLost": 0,
+          "packetsReceived": 975,
+          "framesDecoded": 974,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.026
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 299461,
+          "packetsLost": 0,
+          "packetsReceived": 955,
+          "framesDecoded": 955,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.021
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 368890,
+          "packetsLost": 0,
+          "packetsReceived": 1031,
+          "framesDecoded": 987,
+          "frameWidth": 960,
+          "frameHeight": 540,
+          "jitter": 0.039
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 303385,
+          "packetsLost": 0,
+          "packetsReceived": 1016,
+          "framesDecoded": 1015,
+          "frameWidth": 128,
+          "frameHeight": 72,
+          "jitter": 0.008
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 2083737,
+          "packetsLost": 0,
+          "packetsReceived": 1890,
+          "framesDecoded": 287,
+          "frameWidth": 1920,
+          "frameHeight": 1080,
+          "jitter": 0.117
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 308008,
+          "packetsLost": 0,
+          "packetsReceived": 973,
+          "framesDecoded": 972,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.019
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "audio",
+          "bytesSent": 360126,
+          "packetsSent": 4448
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 0,
+          "packetsSent": 0,
+          "rid": "m"
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 0,
+          "packetsSent": 0
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 321209,
+          "packetsSent": 1003,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "rid": "l"
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 2136567,
+          "packetsSent": 2164,
+          "frameWidth": 960,
+          "frameHeight": 540,
+          "rid": "h"
+        },
+        {
+          "type": "remote-inbound-rtp",
+          "kind": "audio",
+          "packetsLost": 0,
+          "jitter": 0.003437,
+          "roundTripTime": 0.008026
+        },
+        {
+          "type": "remote-inbound-rtp",
+          "kind": "video",
+          "packetsLost": 0,
+          "jitter": 0.017922,
+          "roundTripTime": 0.001648
+        },
+        {
+          "type": "remote-inbound-rtp",
+          "kind": "video",
+          "packetsLost": 0,
+          "jitter": 0.011987999999999999,
+          "roundTripTime": 0.003036
+        }
+      ],
+      "candidatePair": {
+        "local": "host",
+        "remote": "host",
+        "protocol": "udp",
+        "rtt": 0.001
+      },
+      "subscribedCameras": 9
+    },
+    {
+      "state": "connected",
+      "ice": "connected",
+      "reconnects": 0,
+      "firstConnectMs": 153.79999995231628,
+      "media": [
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 360530,
+          "packetsLost": 0,
+          "packetsReceived": 4450,
+          "jitter": 0.004
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 360647,
+          "packetsLost": 0,
+          "packetsReceived": 4452,
+          "jitter": 0.004
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 356708,
+          "packetsLost": 0,
+          "packetsReceived": 4403,
+          "jitter": 0.006
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 360833,
+          "packetsLost": 0,
+          "packetsReceived": 4454,
+          "jitter": 0.004
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 357514,
+          "packetsLost": 0,
+          "packetsReceived": 4413,
+          "jitter": 0.006
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 358920,
+          "packetsLost": 0,
+          "packetsReceived": 4430,
+          "jitter": 0.004
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 358378,
+          "packetsLost": 0,
+          "packetsReceived": 4424,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 355906,
+          "packetsLost": 0,
+          "packetsReceived": 4393,
+          "jitter": 0.006
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 357072,
+          "packetsLost": 0,
+          "packetsReceived": 4410,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 308333,
+          "packetsLost": 0,
+          "packetsReceived": 986,
+          "framesDecoded": 985,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.019
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 349122,
+          "packetsLost": 0,
+          "packetsReceived": 975,
+          "framesDecoded": 974,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.026
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 314481,
+          "packetsLost": 0,
+          "packetsReceived": 997,
+          "framesDecoded": 996,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.02
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 303385,
+          "packetsLost": 0,
+          "packetsReceived": 1016,
+          "framesDecoded": 1015,
+          "frameWidth": 128,
+          "frameHeight": 72,
+          "jitter": 0.009
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 310548,
+          "packetsLost": 0,
+          "packetsReceived": 972,
+          "framesDecoded": 972,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.017
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 308008,
+          "packetsLost": 0,
+          "packetsReceived": 973,
+          "framesDecoded": 971,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.02
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 2087000,
+          "packetsLost": 0,
+          "packetsReceived": 2255,
+          "framesDecoded": 1055,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.024
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 2083737,
+          "packetsLost": 0,
+          "packetsReceived": 1890,
+          "framesDecoded": 287,
+          "frameWidth": 1920,
+          "frameHeight": 1080,
+          "jitter": 0.118
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 367251,
+          "packetsLost": 0,
+          "packetsReceived": 1006,
+          "framesDecoded": 958,
+          "frameWidth": 960,
+          "frameHeight": 540,
+          "jitter": 0.046
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 302510,
+          "packetsLost": 0,
+          "packetsReceived": 950,
+          "framesDecoded": 948,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.018
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "audio",
+          "bytesSent": 360668,
+          "packetsSent": 4454
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 310833,
+          "packetsSent": 960,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "rid": "l"
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 0,
+          "packetsSent": 0,
+          "rid": "m"
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 0,
+          "packetsSent": 0
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 2083906,
+          "packetsSent": 2103,
+          "frameWidth": 960,
+          "frameHeight": 540,
+          "rid": "h"
+        },
+        {
+          "type": "remote-inbound-rtp",
+          "kind": "audio",
+          "packetsLost": 0,
+          "jitter": 0.005124999999999999,
+          "roundTripTime": 0.007522999999999999
+        },
+        {
+          "type": "remote-inbound-rtp",
+          "kind": "video",
+          "packetsLost": 0,
+          "jitter": 0.020877,
+          "roundTripTime": 0.0036769999999999997
+        },
+        {
+          "type": "remote-inbound-rtp",
+          "kind": "video",
+          "packetsLost": 0,
+          "jitter": 0.014643999999999999,
+          "roundTripTime": 0.005585
+        }
+      ],
+      "candidatePair": {
+        "local": "host",
+        "remote": "host",
+        "protocol": "udp",
+        "rtt": 0.006
+      },
+      "subscribedCameras": 9
+    },
+    {
+      "state": "connected",
+      "ice": "connected",
+      "reconnects": 0,
+      "firstConnectMs": 112,
+      "media": [
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 356797,
+          "packetsLost": 0,
+          "packetsReceived": 4404,
+          "jitter": 0.006
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 355994,
+          "packetsLost": 0,
+          "packetsReceived": 4394,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 357565,
+          "packetsLost": 0,
+          "packetsReceived": 4414,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 360421,
+          "packetsLost": 0,
+          "packetsReceived": 4451,
+          "jitter": 0.004
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 358552,
+          "packetsLost": 0,
+          "packetsReceived": 4426,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 358969,
+          "packetsLost": 0,
+          "packetsReceived": 4431,
+          "jitter": 0.004
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 360667,
+          "packetsLost": 0,
+          "packetsReceived": 4452,
+          "jitter": 0.004
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 361009,
+          "packetsLost": 0,
+          "packetsReceived": 4456,
+          "jitter": 0.004
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "audio",
+          "bytesReceived": 360821,
+          "packetsLost": 0,
+          "packetsReceived": 4454,
+          "jitter": 0.005
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 304480,
+          "packetsLost": 0,
+          "packetsReceived": 955,
+          "framesDecoded": 954,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.015
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 299461,
+          "packetsLost": 0,
+          "packetsReceived": 955,
+          "framesDecoded": 955,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.02
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 2083737,
+          "packetsLost": 0,
+          "packetsReceived": 1890,
+          "framesDecoded": 287,
+          "frameWidth": 1920,
+          "frameHeight": 1080,
+          "jitter": 0.118
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 380802,
+          "packetsLost": 0,
+          "packetsReceived": 1023,
+          "framesDecoded": 974,
+          "frameWidth": 960,
+          "frameHeight": 540,
+          "jitter": 0.047
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 1863240,
+          "packetsLost": 0,
+          "packetsReceived": 2166,
+          "framesDecoded": 1025,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.038
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 308333,
+          "packetsLost": 0,
+          "packetsReceived": 986,
+          "framesDecoded": 985,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.019
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 308008,
+          "packetsLost": 0,
+          "packetsReceived": 973,
+          "framesDecoded": 971,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.019
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 314481,
+          "packetsLost": 0,
+          "packetsReceived": 997,
+          "framesDecoded": 996,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.02
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 302510,
+          "packetsLost": 0,
+          "packetsReceived": 950,
+          "framesDecoded": 948,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "jitter": 0.019
+        },
+        {
+          "type": "inbound-rtp",
+          "kind": "video",
+          "bytesReceived": 303385,
+          "packetsLost": 0,
+          "packetsReceived": 1016,
+          "framesDecoded": 1015,
+          "frameWidth": 128,
+          "frameHeight": 72,
+          "jitter": 0.009
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "audio",
+          "bytesSent": 357386,
+          "packetsSent": 4414
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 0,
+          "packetsSent": 0,
+          "rid": "m"
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 2100876,
+          "packetsSent": 2117,
+          "frameWidth": 960,
+          "frameHeight": 540,
+          "rid": "h"
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 0,
+          "packetsSent": 0
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 316328,
+          "packetsSent": 985,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "rid": "l"
+        },
+        {
+          "type": "remote-inbound-rtp",
+          "kind": "audio",
+          "packetsLost": 0,
+          "jitter": 0.004791,
+          "roundTripTime": 0.00856
+        },
+        {
+          "type": "remote-inbound-rtp",
+          "kind": "video",
+          "packetsLost": 0,
+          "jitter": 0.012376999999999999,
+          "roundTripTime": 0.008575
+        },
+        {
+          "type": "remote-inbound-rtp",
+          "kind": "video",
+          "packetsLost": 0,
+          "jitter": 0.025554999999999998,
+          "roundTripTime": 0.008102
+        }
+      ],
+      "candidatePair": {
+        "local": "host",
+        "remote": "host",
+        "protocol": "udp",
+        "rtt": 0.007
+      },
+      "subscribedCameras": 9
+    }
+  ],
+  "artifact": {
+    "codeRevision": "02bcdf3",
+    "build": "Linux amd64 static Clang/musl",
+    "bytes": 10138416,
+    "sha256": "5411e28a104556271f9a2e3a29e7eb30c62f40f322348ef4359bd25f679f4a46"
+  },
+  "container": {
+    "maxCpuCores": 1,
+    "maxMemoryBytes": 262144000,
+    "peakMemoryBytes": 17096704,
+    "endingMemoryBytes": 5529600,
+    "sampledPeakProcessRssKiB": 22916,
+    "cpuUsec": 7993259,
+    "cpuPeriods": 948,
+    "cpuThrottledPeriods": 0,
+    "cpuThrottledUsec": 0,
+    "wireReceived": "36.9MB",
+    "wireSent": "137MB"
+  }
+}

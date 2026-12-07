@@ -13,6 +13,7 @@ and network path.
 | Playwright WebKit 26.0 on Linux x86-64 | Direct Opus/VP8, synthetic screen, presenter lease, visibility, mute, and reconnect in the Playwright Noble container. |
 | macOS Safari, iOS and Android | Actual device checks are pending. The browser harness uses synthetic tracks in place of the platform capture picker. |
 | HTTPS, placement and lifecycle | Verified HTTPS, scoped credentials, authenticated webhooks with retry, provisioning and heartbeats, 24 concurrent idempotent creation requests, draining, selection of the large profile, and explicit recovery between two media processes with the same public call ID and an invalidated old generation. |
+| Control outage | In a split deployment, both Chromium peers stayed connected and each received over 120 more audio packets in 2.5 seconds after the control process exited. |
 | Relay-only process | The same executable, running with `--role turn`, answered a STUN Binding request and shut down on SIGTERM. |
 | Compact embed | Chromium rendered remote video and toggled the camera pin in a 400 CSS pixel viewport. |
 | Static Linux amd64 and arm64 | Native CI runners exercise both builds and check the ELF interpreter and runtime dependency tables. The release workflow also runs Chromium relay tests on Linux amd64. |
@@ -123,6 +124,16 @@ The figures characterize these runs. A throughput comparison requires
 equal realized media bitrates, layers, and network paths.
 [Videocalls samples](measurements/container-meeting-10.json)
 and [LiveKit samples](measurements/container-livekit-10.json).
+
+The static executable with the TURN worker held 13,720 KiB combined RSS
+at six idle samples over 20 seconds. The CPU counters showed no ticks at
+10 ms resolution. In a 90-second repeat of the one-vCPU meeting, all
+nine viewers decoded nine remote cameras and the 1080p share at the final
+checkpoint. The service peaked at 16.3 MiB of cgroup memory, used 7.993
+CPU seconds, and recorded zero overload drops. After clients closed,
+container memory returned to 5.3 MiB. Docker reported 36.9 MB ingress
+and 137 MB egress. These tests cover short idle and active intervals.
+[Idle samples](measurements/idle-static.json) and [90-second samples](measurements/container-soak-10.json).
 
 ### Churn and constrained links
 
