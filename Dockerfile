@@ -5,7 +5,7 @@ RUN apk add --no-cache build-base ca-certificates cmake curl linux-headers perl 
 ENV CC=clang CXX=clang++
 WORKDIR /src
 COPY Makefile ./
-COPY scripts/fetch-deps.sh scripts/dependencies.lock scripts/effects.lock scripts/
+COPY scripts/fetch-deps.sh scripts/dependencies.lock scripts/
 RUN make build/openssl-install/lib/libssl.a JOBS=4
 COPY . .
 RUN make all STATIC=1 VERSION="$VERSION" JOBS=4 \

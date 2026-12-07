@@ -4,7 +4,7 @@ VERSION ?= 0.1.0-dev
 CMAKE_ARGS ?=
 STATIC ?= 0
 
-.PHONY: all deps test browser benchmark static image release
+.PHONY: all deps native-deps test browser benchmark static image release
 ifeq ($(STATIC),1)
 openssl_env = PKG_CONFIG_PATH="$(abspath $(BUILD)/openssl-install/lib/pkgconfig)"
 openssl_options = -DOPENSSL_ROOT_DIR=$(abspath $(BUILD)/openssl-install) -DOPENSSL_USE_STATIC_LIBS=ON -DVC_FULL_STATIC=ON -DCMAKE_DISABLE_FIND_PACKAGE_PkgConfig=ON
@@ -18,11 +18,13 @@ all: deps $(openssl_target)
 	trap 'rm -f "$$stage"' EXIT; \
 	install -m 755 "$(BUILD)/native/videocalls" "$$stage" && mv -f "$$stage" "$(BUILD)/videocalls"
 
-deps:
-	sh scripts/fetch-deps.sh "$(BUILD)/_deps"
+deps: native-deps
 	sh scripts/fetch-deps.sh "$(BUILD)/_deps" scripts/effects.lock
 
-$(BUILD)/openssl-install/lib/libssl.a: scripts/dependencies.lock | deps
+native-deps:
+	sh scripts/fetch-deps.sh "$(BUILD)/_deps"
+
+$(BUILD)/openssl-install/lib/libssl.a: scripts/dependencies.lock | native-deps
 	mkdir -p "$(BUILD)/openssl-build"
 	cd "$(BUILD)/openssl-build" && ../_deps/openssl/Configure --prefix="$(abspath $(BUILD)/openssl-install)" --libdir=lib no-shared no-module no-dso no-tests no-apps no-docs
 	env -u MAKEFLAGS -u MFLAGS -u VERSION $(MAKE) -C "$(BUILD)/openssl-build" -j "$(JOBS)" build_libs

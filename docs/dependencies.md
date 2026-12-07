@@ -4,6 +4,8 @@ Native source archives are locked by version or commit and SHA-256 in
 [dependencies.lock](../scripts/dependencies.lock). Optional background effects
 assets are pinned in [effects.lock](../scripts/effects.lock). See the
 [SPDX inventory](sbom.spdx.json) and [redistribution notices](../licenses/).
+The [upstream landscape model archive](../sdk/effects/selfie-segmentation-landscape-v1.tar.gz)
+is stored in the repository and checked against its SHA-256 during the build.
 
 | Component | Pin | Reviewed license and use |
 | --- | --- | --- |

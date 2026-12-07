@@ -1,3 +1,3 @@
-# name sha256 URL
+# name sha256 source
 tfjs d04eb25983352ee850046cf8079a864f4fe0284fb0b3aa409a9f9c8ae668cdac https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.fesm.min.js
-selfie-landscape fb9ad5dd14a7c8f79a04d43af462ab5b432ff0b0d5fb0a352faf757a612a4b49 https://www.kaggle.com/api/v1/models/mediapipe/selfie-segmentation/tfJs/landscape/1/download
+selfie-landscape fb9ad5dd14a7c8f79a04d43af462ab5b432ff0b0d5fb0a352faf757a612a4b49 sdk/effects/selfie-segmentation-landscape-v1.tar.gz

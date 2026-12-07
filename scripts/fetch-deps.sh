@@ -3,7 +3,7 @@ set -eu
 dir=${1:?dependency directory}
 lock=${2:-scripts/dependencies.lock}
 mkdir -p "$dir"
-while read -r name sha url; do
+while read -r name sha source; do
     case "$name" in ''|'#') continue ;; esac
     case "$name" in
         sqlite) ext=zip ;;
@@ -15,7 +15,10 @@ while read -r name sha url; do
         continue
     fi
     if ! printf '%s  %s\n' "$sha" "$archive" | sha256sum -cs 2>/dev/null; then
-        curl --proto '=https' --tlsv1.2 --retry 3 -fsSL "$url" -o "$archive.tmp"
+        case "$source" in
+            https://*) curl --proto '=https' --tlsv1.2 --retry 3 -fsSL "$source" -o "$archive.tmp" ;;
+            *) cp "$source" "$archive.tmp" ;;
+        esac
         printf '%s  %s\n' "$sha" "$archive.tmp" | sha256sum -c
         mv "$archive.tmp" "$archive"
     fi
