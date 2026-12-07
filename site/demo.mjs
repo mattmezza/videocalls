@@ -66,7 +66,7 @@ function sampleVideo(session) {
   const height = canvas.height = 540;
   const context = canvas.getContext("2d");
   const artwork = new Image();
-  artwork.src = new URL("./banner.webp", import.meta.url);
+  artwork.src = new URL("./sample.webp", import.meta.url);
   const firstFrame = performance.now();
 
   function draw(now) {

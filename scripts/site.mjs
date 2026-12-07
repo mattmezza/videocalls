@@ -106,6 +106,10 @@ function layout({ root, route, section, title, description, body }) {
   <meta property="og:description" content="${escape(description)}">
   <meta property="og:url" content="${canonical}">
   <meta property="og:image" content="${escape(new URL("assets/banner.webp", site).href)}">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Videocalls · Self-hosted video calls">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="${canonical}">
   <link rel="icon" href="${root}assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="${root}assets/style.css">
@@ -151,6 +155,7 @@ await Promise.all([
     ["site/demo.mjs", "demo.mjs"],
     ["sdk/videocalls.mjs", "videocalls.mjs"],
     ["docs/banner.webp", "banner.webp"],
+    ["site/assets/sample.webp", "sample.webp"],
     ["site/assets/portraits.webp", "portraits.webp"],
     ["site/assets/favicon.png", "favicon.png"],
     ["node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2", "geist.woff2"],
