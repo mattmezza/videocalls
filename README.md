@@ -9,10 +9,13 @@ authenticates users, checks channel membership, and decides who may publish.
 Videocalls assigns the call to a media node and forwards the tracks each
 browser is watching.
 
-**Preview status.** The Linux implementation is available from source.
-Chromium and Firefox have passed direct call tests. Chromium has also passed
-forced TURN/UDP and TURN/TLS with both endpoints using the embedded relay.
-See the [validation report](docs/validation.md) before planning a deployment.
+**Preview status.** Build from source or download an amd64 or arm64 artifact
+from [GitHub Actions](https://github.com/mattmezza/videocalls/actions/workflows/build.yml).
+Extract the archive and make the downloaded binary executable with `chmod +x`.
+Chromium, Firefox and Playwright WebKit on Linux passed direct call tests.
+Chromium also passed TURN/UDP, TURN/TLS and UDP-blocked fallback through
+the embedded relay. The [validation report](docs/validation.md) records
+the workloads, measurements and remaining release gates.
 
 - C17 server with HTTPS/WSS, a packet-forwarding SFU, and an optional TURN worker launched by the same executable.
 - Plain JavaScript SDK with a headless API, a compact mountable interface, and TypeScript declarations.
@@ -106,6 +109,7 @@ The server also embeds `/sdk/v1/videocalls.d.ts`. See the
 | Integrate a custom call surface or inspect browser reports | [SDK](docs/sdk.md) |
 | Understand signaling, packet forwarding, and the encryption boundary | [Transport and security](docs/transport.md) |
 | Check browser support, reported capacity, and release gates | [Validation report](docs/validation.md) |
+| See what ships in the preview | [Release notes](docs/release-notes.md) |
 | Inspect bundled dependencies and notices | [Dependency audit](docs/dependencies.md), [SPDX inventory](docs/sbom.spdx.json), [license texts](licenses/) |
 
 The SFU terminates DTLS-SRTP on each leg. It processes decrypted RTP in

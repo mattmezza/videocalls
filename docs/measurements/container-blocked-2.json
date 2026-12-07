@@ -1,0 +1,101 @@
+{
+  "browser": "chromium",
+  "version": "141.0.7390.37",
+  "mode": "tls",
+  "reports": [
+    {
+      "state": "connected",
+      "ice": "connected",
+      "reconnects": 0,
+      "firstConnectMs": 223.10000014305115,
+      "media": [
+        {
+          "type": "outbound-rtp",
+          "kind": "audio",
+          "bytesSent": 163,
+          "packetsSent": 2
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 0,
+          "packetsSent": 0
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 459,
+          "packetsSent": 2,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "rid": "l"
+        }
+      ],
+      "candidatePair": {
+        "local": "relay",
+        "remote": "host",
+        "protocol": "tls",
+        "rtt": 0.001
+      }
+    },
+    {
+      "state": "connected",
+      "ice": "connected",
+      "reconnects": 0,
+      "firstConnectMs": 159.10000014305115,
+      "media": [
+        {
+          "type": "outbound-rtp",
+          "kind": "audio",
+          "bytesSent": 396,
+          "packetsSent": 5
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 0,
+          "packetsSent": 0
+        },
+        {
+          "type": "outbound-rtp",
+          "kind": "video",
+          "bytesSent": 580,
+          "packetsSent": 3,
+          "frameWidth": 192,
+          "frameHeight": 108,
+          "rid": "l"
+        }
+      ],
+      "candidatePair": {
+        "local": "relay",
+        "remote": "host",
+        "protocol": "tls",
+        "rtt": 0.001
+      }
+    }
+  ],
+  "scenario": {
+    "publishers": 2,
+    "relayFraction": 1,
+    "clientUdpBlocked": true,
+    "decodedTwoWayAudioAndVideo": true
+  },
+  "artifact": {
+    "codeRevision": "02bcdf3",
+    "build": "Linux amd64 static Clang/musl",
+    "bytes": 10138416,
+    "sha256": "5411e28a104556271f9a2e3a29e7eb30c62f40f322348ef4359bd25f679f4a46"
+  },
+  "container": {
+    "maxCpuCores": 1,
+    "maxMemoryBytes": 262144000,
+    "peakMemoryBytes": 8318976,
+    "sampledPeakProcessRssKiB": 14140,
+    "cpuUsec": 173880,
+    "cpuPeriods": 13,
+    "cpuThrottledPeriods": 0,
+    "cpuThrottledUsec": 0,
+    "wireReceived": "107kB",
+    "wireSent": "134kB"
+  }
+}
