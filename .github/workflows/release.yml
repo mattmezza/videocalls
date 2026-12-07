@@ -1,4 +1,4 @@
-name: Release Linux binaries
+name: Release Linux binaries and OCI image
 
 on:
   release:
@@ -44,6 +44,13 @@ jobs:
           name: videocalls-${{ matrix.arch }}
           path: dist/videocalls-linux-${{ matrix.arch }}
           if-no-files-found: error
+      - name: Save the tested OCI image
+        run: docker image save -o "dist/videocalls-image-${{ matrix.arch }}.tar" "videocalls-build:${{ matrix.arch }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: image-${{ matrix.arch }}
+          path: dist/videocalls-image-${{ matrix.arch }}.tar
+          if-no-files-found: error
 
   attach:
     runs-on: ubuntu-24.04
@@ -68,3 +75,26 @@ jobs:
           cd dist
           sha256sum videocalls-linux-amd64 videocalls-linux-arm64 videocalls-licenses.tar.gz > checksums.txt
           gh release upload "$TAG" videocalls-linux-amd64 videocalls-linux-arm64 videocalls-licenses.tar.gz checksums.txt
+
+  publish-image:
+    runs-on: ubuntu-24.04
+    needs: build
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.release.tag_name }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: image-*
+          merge-multiple: true
+          path: dist
+      - name: Push tested images and their multi-platform manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          sh scripts/publish-image.sh "ghcr.io/${GITHUB_REPOSITORY,,}" "$TAG" dist

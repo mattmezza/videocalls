@@ -93,6 +93,16 @@ export worker network counters or track Linux resource use directly.
 
 ## OCI
 
+Each published release ships an image for Linux amd64 and arm64. Pull the
+release tag to select the image for your host architecture automatically.
+
+```sh
+docker pull "ghcr.io/mattmezza/videocalls:${VIDEOCALLS_TAG:?Set VIDEOCALLS_TAG to a published release tag}"
+```
+
+GHCR defaults new packages to private visibility. Anonymous pulls are
+available once the package owner sets it to public.
+
 The image runs as UID/GID 65532. Mount configuration and keys read-only at
 `/etc/videocalls` and a writable volume at `/var/lib/videocalls`. A Linux
 host-network deployment keeps configured media ports and advertisements

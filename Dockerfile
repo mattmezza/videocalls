@@ -17,6 +17,12 @@ RUN make all STATIC=1 VERSION="$VERSION" JOBS=4 \
     mkdir -p /video-data && chown 65532:65532 /video-data
 
 FROM scratch
+ARG VERSION=0.1.0-dev
+LABEL org.opencontainers.image.source="https://github.com/mattmezza/videocalls" \
+      org.opencontainers.image.title="videocalls" \
+      org.opencontainers.image.description="Self-hosted WebRTC calls and screen sharing" \
+      org.opencontainers.image.licenses="MIT" \
+      org.opencontainers.image.version="$VERSION"
 COPY --from=builder /src/build/videocalls /usr/local/bin/videocalls
 COPY --from=builder /src/LICENSE /usr/share/licenses/videocalls/LICENSE
 COPY --from=builder /src/licenses /usr/share/licenses/videocalls/
