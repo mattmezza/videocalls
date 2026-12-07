@@ -13,10 +13,13 @@ All source archives are locked by version or commit and SHA-256 in
 | libevent | 2.1.13-stable | BSD-3-Clause with upstream component notices, including BSD-2-Clause, MIT and ISC. The relay links event core, extra, threads, and OpenSSL. [Source](https://github.com/libevent/libevent/tree/release-2.1.13-stable) |
 | cJSON | 1.7.19 | MIT, compiled with a bounded nesting depth. [Source](https://github.com/DaveGamble/cJSON/tree/v1.7.19) |
 | SQLite | 3.54.0 | Public-domain dedication. Compiled from the amalgamation with extension loading removed. [License](https://sqlite.org/copyright.html) |
-| musl | 1.2.5 in Alpine 3.23 | MIT and notices in the upstream COPYRIGHT. C runtime for the shipped OCI-built executable. [Source](https://musl.libc.org/releases/) |
+| musl | 1.2.5-r24 in Alpine 3.23 | MIT with notices in the upstream COPYRIGHT. The OCI binary links the C runtime and startup objects. [Source](https://musl.libc.org/releases/) |
+| LLVM compiler-rt | 21.1.2-r0 in Alpine 3.23 | Apache-2.0 with LLVM exception. Static startup objects and compiler builtins. [License](https://github.com/llvm/llvm-project/blob/llvmorg-21.1.2/compiler-rt/LICENSE.TXT) |
 
 The native development build uses the host C runtime and OpenSSL. The
-release build uses musl and statically linked application dependencies.
+release build uses musl, compiler-rt, and statically linked application
+dependencies. The OCI build checks the link map for GNU runtime libraries
+and startup objects.
 Operators provide the CA bundle for outbound certificate verification in
 OCI deployments that use split roles or webhooks. Playwright, Python,
 CMake, npm and other

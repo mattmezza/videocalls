@@ -144,12 +144,22 @@
     {
       "name": "musl",
       "SPDXID": "SPDXRef-musl",
-      "versionInfo": "1.2.5",
+      "versionInfo": "1.2.5-r24",
       "downloadLocation": "NOASSERTION",
       "homepage": "https://musl.libc.org/",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT AND BSD-2-Clause",
       "licenseDeclared": "MIT AND BSD-2-Clause",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "name": "LLVM compiler-rt",
+      "SPDXID": "SPDXRef-compiler-rt",
+      "versionInfo": "21.1.2-r0",
+      "downloadLocation": "https://github.com/llvm/llvm-project/tree/llvmorg-21.1.2/compiler-rt",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0 WITH LLVM-exception",
+      "licenseDeclared": "Apache-2.0 WITH LLVM-exception",
       "copyrightText": "NOASSERTION"
     }
   ],
@@ -198,6 +208,11 @@
       "spdxElementId": "SPDXRef-Videocalls",
       "relationshipType": "STATIC_LINK",
       "relatedSpdxElement": "SPDXRef-musl"
+    },
+    {
+      "spdxElementId": "SPDXRef-Videocalls",
+      "relationshipType": "STATIC_LINK",
+      "relatedSpdxElement": "SPDXRef-compiler-rt"
     }
   ],
   "hasExtractedLicensingInfos": [

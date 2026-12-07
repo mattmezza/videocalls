@@ -25,6 +25,7 @@ struct vc_transport {
     struct sa selected, checked;
     uint64_t checked_at;
     srtp_t input, output;
+    uint32_t rtp_trailer, rtcp_trailer;
     struct vc_slot slots[VC_SLOTS];
     uint8_t fingerprint[32];
     char local_user[17], password[33], remote_user[257];
@@ -298,7 +299,9 @@ static void connected(void *arg)
         !CRYPTO_memcmp(actual, t->fingerprint, sizeof(actual)) &&
         !tls_srtp_keyinfo(t->conn, &suite, client, sizeof(client), server, sizeof(server)) &&
         suite == SRTP_AES_CM_128_HMAC_SHA1_80 &&
-        srtp_session(&t->input, client, true) && srtp_session(&t->output, server, false);
+        srtp_session(&t->input, client, true) && srtp_session(&t->output, server, false) &&
+        srtp_get_protect_trailer_length(t->output, 0, 0, &t->rtp_trailer) == srtp_err_status_ok &&
+        srtp_get_protect_rtcp_trailer_length(t->output, 0, 0, &t->rtcp_trailer) == srtp_err_status_ok;
     OPENSSL_cleanse(client, sizeof(client));
     OPENSSL_cleanse(server, sizeof(server));
     if (!ok) {
@@ -463,8 +466,11 @@ bool vc_transport_ready(const struct vc_transport *t)
 
 int vc_transport_send(struct vc_transport *t, uint8_t *packet, size_t size, size_t capacity, bool rtcp)
 {
-    if (!vc_transport_ready(t) || size > VC_DATAGRAM || capacity < size + SRTP_MAX_TRAILER_LEN + 4)
+    if (!vc_transport_ready(t) || size > VC_DATAGRAM)
         return EAGAIN;
+    size_t trailer = rtcp ? t->rtcp_trailer : t->rtp_trailer;
+    if (capacity < size + trailer)
+        return ENOSPC;
     int length = (int)size;
     srtp_err_status_t status = rtcp ? srtp_protect_rtcp(t->output, packet, &length)
                                    : srtp_protect(t->output, packet, &length);

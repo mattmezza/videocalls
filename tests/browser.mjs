@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { networkInterfaces } from "node:os";
+import { setTimeout as sleep } from "node:timers/promises";
 import { chromium, firefox, webkit } from "playwright";
 import { closePage, connect, createExternalRoom, decoded, endExternalRoom, fixture, waitNoPeers } from "./fixtures.mjs";
 
@@ -64,6 +65,15 @@ try {
         await b.waitForFunction(() => ![...window.room.subscriptions.values()].some(item => item.kind === "screen"));
         await b.evaluate(() => window.room.setVisibleTiles([], { hidden: true }));
         await b.waitForFunction(() => ![...window.room.subscriptions.values()].some(item => item.kind === "camera"));
+        if (browserName === "chromium") {
+          await sleep(500);
+          await b.evaluate(() => window.room.setVisibleTiles([{ participantId: "alex", height: 180 }]));
+          await b.waitForFunction(() => [...window.room.subscriptions.values()].some(item => item.kind === "camera"));
+          const headers = target ? { Authorization: `Bearer ${process.env.VC_API_KEY}` } : {};
+          const response = await fetch(new URL("/metrics", server.baseUrl), { headers });
+          assert(response.ok);
+          assert.match(await response.text(), /^videocalls_keyframe_requests_total [1-9]\d*$/m);
+        }
         await a.evaluate(() => window.room.setMicrophone(false));
         await b.waitForFunction(() => !window.room.participants.get("alex").audio);
         await a.evaluate(() => window.room.ws.close());
@@ -78,10 +88,12 @@ try {
           if (form) form.hidden = true;
           window.dispose = calls.mount(document.querySelector("#call"), { room: window.room });
         });
-        await mkdir("build/screenshots", { recursive: true });
-        await a.screenshot({ path: `build/screenshots/${browserName}-call.png` });
-        await a.setViewportSize({ width: 400, height: 820 });
-        await a.screenshot({ path: `build/screenshots/${browserName}-mobile-layout.png` });
+        if (process.env.VC_SCREENSHOTS) {
+          await mkdir("build/screenshots", { recursive: true });
+          await a.screenshot({ path: `build/screenshots/${browserName}-call.png` });
+          await a.setViewportSize({ width: 400, height: 820 });
+          await a.screenshot({ path: `build/screenshots/${browserName}-mobile-layout.png` });
+        }
       }
       console.log(JSON.stringify({ browser: browserName, version: browser.version(), mode, reports: selection }));
     } catch (error) {

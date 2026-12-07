@@ -1,13 +1,17 @@
 import concurrent.futures
 import contextlib
+import hmac
+import http.server
 import json
 import pathlib
+import queue
 import signal
 import socket
 import ssl
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unittest
 import urllib.error
@@ -87,7 +91,7 @@ def service(path, role, base, context=None):
 
 class Integration(unittest.TestCase):
     def test_secure_api_and_reload(self):
-        with tempfile.TemporaryDirectory() as temp:
+        with tempfile.TemporaryDirectory() as temp, contextlib.ExitStack() as stack:
             directory = pathlib.Path(temp)
             port = free_port()
             base = url(port, "https")
@@ -99,9 +103,38 @@ class Integration(unittest.TestCase):
             pem = directory / "combined.pem"
             pem.write_bytes((directory / "cert.pem").read_bytes() + (directory / "key.pem").read_bytes())
             context = ssl.create_default_context(cafile=directory / "cert.pem")
+            webhook_key = "local-integration-webhook-key-with-length"
+            delivered = queue.Queue()
+
+            class Webhook(http.server.BaseHTTPRequestHandler):
+                def do_POST(self):
+                    body = self.rfile.read(int(self.headers["Content-Length"]))
+                    event_id = self.headers["X-Videocalls-Event"]
+                    signature = self.headers["X-Videocalls-Signature"]
+                    code = 503 if not self.server.first_received else 204
+                    self.server.first_received = True
+                    self.send_response(code)
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                    delivered.put((event_id, signature, body))
+
+                def log_message(self, _format, *_args):
+                    pass
+
+            webhook = stack.enter_context(http.server.HTTPServer(("127.0.0.1", 0), Webhook))
+            webhook.first_received = False
+            receiver_context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+            receiver_context.load_cert_chain(directory / "cert.pem", directory / "key.pem")
+            webhook.socket = receiver_context.wrap_socket(webhook.socket, server_side=True)
+            worker = threading.Thread(target=webhook.serve_forever, daemon=True)
+            worker.start()
+            stack.callback(worker.join)
+            stack.callback(webhook.shutdown)
             config = json.loads(json.dumps(DEV))
             config.update(listen=f"127.0.0.1:{port}", origin=base, insecureLoopback=False,
-                          demo=False, database=str(directory / "rooms.db"), tlsPem=str(pem), apiKey=KEY)
+                          demo=False, database=str(directory / "rooms.db"), tlsPem=str(pem), apiKey=KEY,
+                          webhookUrl=url(webhook.server_port, "https") + "/events", webhookSecret=webhook_key,
+                          caFile=str(directory / "cert.pem"))
             config["nodes"][0]["signalingUrl"] = f"wss://127.0.0.1:{port}/v1/signal"
             path = directory / "all.json"
             path.write_text(json.dumps(dict(config, tlsPem=str(directory / "cert.pem"))))
@@ -119,6 +152,12 @@ class Integration(unittest.TestCase):
                 self.assertEqual(call("POST", "/v1/rooms", {"id": "test"}, key=None)[0], 401)
                 self.assertEqual(call("POST", "/v1/rooms", {"id": "test", "expectedParticipants": 1})[0], 400)
                 self.assertEqual(call("POST", "/v1/rooms", {"id": "test"})[0], 201)
+                event = delivered.get(timeout=5)
+                self.assertEqual(delivered.get(timeout=5), event)
+                event_id, signature, body = event
+                self.assertEqual(json.loads(body)["type"], "room.created")
+                expected_signature = hmac.digest(webhook_key.encode(), event_id.encode() + b"." + body, "sha256").hex()
+                self.assertEqual(signature, "sha256=" + expected_signature)
                 self.assertEqual(call("PATCH", "/v1/rooms/test", {"expectedParticipants": 12})[1]["generation"], 2)
                 code, creds = call("POST", "/v1/rooms/test/join-credentials", {"participantId": "alex", "permissions": 7})
                 self.assertEqual(code, 200)
