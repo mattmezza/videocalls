@@ -1,0 +1,72 @@
+<section class="hero wrap">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Open-source WebRTC</p>
+    <h1>Real-time calls.<br><span>Your servers.</span></h1>
+    <p class="intro">Add voice, video, and screen sharing to your chat app. Run the media server on your own infrastructure and keep using your existing authentication.</p>
+    <div class="actions">
+      <a class="button primary" href="./demo/">Try the browser demo <span aria-hidden="true">↗</span></a>
+      <a class="button secondary" href="./docs/">Read the docs <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <figure class="hero-visual" aria-label="Preview of a video call with two participants">
+    <div class="call-window" aria-hidden="true">
+      <div class="call-head">
+        <span class="call-title"><span class="mark small"></span> Design sync</span>
+        <span class="call-connection"><span class="signal"></span> In call</span>
+      </div>
+      <div class="call-grid">
+        <div class="portrait portrait-left"><span>Maya</span></div>
+        <div class="portrait portrait-right"><span>Jordan</span></div>
+      </div>
+      <div class="call-controls">
+        <span class="control"><i class="mic-icon"></i></span>
+        <span class="control"><i class="cam-icon"></i></span>
+        <span class="control"><i class="screen-icon"></i></span>
+        <span class="control leave"><i>×</i></span>
+      </div>
+    </div>
+  </figure>
+</section>
+
+<section class="guides wrap" aria-labelledby="guides-title">
+  <div class="section-heading">
+    <h2 id="guides-title">Build it into your app</h2>
+    <p>From a local call to a deployment you control.</p>
+  </div>
+  <div class="guide-grid">
+    <a class="guide-card" href="./docs/deployment/">
+      <span class="card-icon" aria-hidden="true"><i class="server-icon"></i></span>
+      <h3>Deploy a server</h3>
+      <p>Run the SFU, signaling, and TURN on one Linux host, or split them across nodes.</p>
+      <span class="card-link">Deployment guide <span aria-hidden="true">↗</span></span>
+    </a>
+    <a class="guide-card" href="./docs/sdk/">
+      <span class="card-icon code-icon" aria-hidden="true">&lt;/&gt;</span>
+      <h3>Embed a call</h3>
+      <p>Mount a ready-made call interface or use the plain JavaScript SDK to build your own.</p>
+      <span class="card-link">Browser SDK <span aria-hidden="true">↗</span></span>
+    </a>
+    <a class="guide-card" href="./docs/api/">
+      <span class="card-icon" aria-hidden="true"><i class="link-icon"></i></span>
+      <h3>Connect your backend</h3>
+      <p>Issue scoped join credentials and let your app control who can enter and publish.</p>
+      <span class="card-link">Control API <span aria-hidden="true">↗</span></span>
+    </a>
+  </div>
+</section>
+
+<section class="quickstart wrap" aria-labelledby="quickstart-title">
+  <div>
+    <h2 id="quickstart-title">Run a call locally</h2>
+    <p>Build from source, then open the demo in two browser windows to join the same room.</p>
+    <a class="text-link" href="./docs/#local-quickstart">Local quickstart <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="code-block terminal">
+    <div class="terminal-head">Terminal <button class="copy" type="button">Copy</button></div>
+    <pre><code>git clone https://github.com/mattmezza/videocalls.git
+cd videocalls
+make
+mkdir -p state
+./build/videocalls serve --config deploy/dev.json</code></pre>
+  </div>
+</section>

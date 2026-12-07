@@ -1,5 +1,5 @@
 <picture>
-  <img src="docs/banner.webp" alt="Mint glass panels connected against a dark background" width="1280" height="640">
+  <img src="docs/banner.webp" alt="A person at a sunlit desk talks with a colleague on a video call" width="1280" height="640">
 </picture>
 
 # videocalls
@@ -8,6 +8,9 @@ Self-hosted voice, video, and screen sharing for chat apps. Your chat backend
 authenticates users, checks channel membership, and decides who may publish.
 Videocalls assigns the call to a media node and forwards the tracks each
 browser is watching.
+
+[Documentation](https://matteo.merola.co/videocalls/docs/) ·
+[Browser demo](https://matteo.merola.co/videocalls/demo/)
 
 **Preview status.** Build from source or download an amd64 or arm64 artifact
 from [GitHub Actions](https://github.com/mattmezza/videocalls/actions/workflows/build.yml).
