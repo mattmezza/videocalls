@@ -1,5 +1,5 @@
 <picture>
-  <img src="docs/banner.webp" alt="Videocalls · Self-hosted video calls" width="1280" height="640">
+  <img src="docs/banner.webp" alt="Videocalls · Self-hosted video calls">
 </picture>
 
 # videocalls
