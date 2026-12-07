@@ -28,7 +28,7 @@ Open **http://127.0.0.1:8443** in two browser windows. Enter different names and
 - [Deployment](deployment.md) covers single-host, split-role, and container deployments.
 - [Validation and capacity](validation.md) records measured workloads, browser coverage, and release gates.
 - [Dependency audit](dependencies.md) lists bundled libraries and license notices.
-- [Release notes](release-notes.md) describe what ships in the preview.
+- [Release notes](release-notes.md) describe what ships in the release.
 
 ## Preview the docs site locally
 

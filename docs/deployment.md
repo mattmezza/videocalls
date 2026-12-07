@@ -93,7 +93,7 @@ export worker network counters or track Linux resource use directly.
 
 ## OCI
 
-The [v0.1.0 preview](https://github.com/mattmezza/videocalls/releases/tag/v0.1.0)
+The [v0.1.0 release](https://github.com/mattmezza/videocalls/releases/tag/v0.1.0)
 ships a public image for Linux amd64 and arm64. Docker selects the image for
 your host architecture automatically.
 

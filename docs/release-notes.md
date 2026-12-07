@@ -1,8 +1,8 @@
 # Release notes
 
-## 0.1.0 preview
+## 0.1.0
 
-The [published preview](https://github.com/mattmezza/videocalls/releases/tag/v0.1.0)
+The [GitHub release](https://github.com/mattmezza/videocalls/releases/tag/v0.1.0)
 includes static Linux amd64 and arm64 binaries, SHA-256 checksums, and
 dependency notices. See the [container installation guide](deployment.md#oci)
 for the multi-platform image.
@@ -18,4 +18,4 @@ for the multi-platform image.
   dependency inventory, and deployment examples.
 
 See the [validation report](validation.md) for measured workloads,
-interop results and outstanding release gates.
+interop results and outstanding validation.

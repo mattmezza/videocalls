@@ -12,8 +12,8 @@ browser is watching.
 [Documentation](https://matteo.merola.co/videocalls/docs/) ·
 [Browser demo](https://matteo.merola.co/videocalls/demo/)
 
-**Preview status.** Build from source or install the
-[v0.1.0 preview](https://github.com/mattmezza/videocalls/releases/tag/v0.1.0)
+Build from source or install the
+[v0.1.0 release](https://github.com/mattmezza/videocalls/releases/tag/v0.1.0)
 on Linux amd64 or arm64.
 Chromium, Firefox and Playwright WebKit on Linux passed direct call tests.
 Chromium also passed TURN/UDP, TURN/TLS and UDP-blocked fallback through
@@ -47,15 +47,16 @@ media address, TURN, and database using the
 <details>
 <summary>Install a published binary</summary>
 
-Install the preview to `~/.local/bin/videocalls`. The installer validates the
-checksum and version before replacing an existing executable.
+Install the latest release to `~/.local/bin/videocalls`. The installer checks
+the downloaded executable before replacing an existing installation.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/mattmezza/videocalls/v0.1.0/install.sh | sh -s -- v0.1.0
+curl -fsSL https://raw.githubusercontent.com/mattmezza/videocalls/main/install.sh | sh
 ```
 
-Set `VIDEOCALLS_BIN_DIR` to change the destination. Configuration and state
-live outside the executable.
+Pass `-s -- v0.1.0` to `sh` to install a specific version, or set
+`VIDEOCALLS_BIN_DIR` to change the destination. Configuration and state live
+outside the executable.
 
 </details>
 
@@ -111,7 +112,7 @@ The server also embeds `/sdk/v1/videocalls.d.ts`. See the
 | Integrate a custom call surface or inspect browser reports | [SDK](docs/sdk.md) |
 | Understand signaling, packet forwarding, and the encryption boundary | [Transport and security](docs/transport.md) |
 | Check browser support, reported capacity, and release gates | [Validation report](docs/validation.md) |
-| See what ships in the preview | [Release notes](docs/release-notes.md) |
+| See what ships in the release | [Release notes](docs/release-notes.md) |
 | Inspect bundled dependencies and notices | [Dependency audit](docs/dependencies.md), [SPDX inventory](docs/sbom.spdx.json), [license texts](licenses/) |
 
 The SFU terminates DTLS-SRTP on each leg. It processes decrypted RTP in
