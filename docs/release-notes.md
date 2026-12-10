@@ -4,6 +4,8 @@
 
 - Optional browser-side portrait blur and background images, with a camera
   processor API and controls in both demos.
+- Camera effects use a worker with SIMD inference, adaptive person masks,
+  and up to 30 fps output for smoother portrait blur and background images.
 - A [chat integration guide](chat-integration.md) for developers and coding agents.
 
 ## 0.1.0

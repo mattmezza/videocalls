@@ -26,7 +26,9 @@ async function checkCameraEffects(publisher, viewer) {
     window.effectViewer = video;
     return video.play();
   });
-  await publisher.evaluate(async () => {
+  const wasm = publisher.waitForResponse(response => response.ok() &&
+    new URL(response.url()).pathname === "/sdk/v1/effects/tfjs-backend-wasm-simd.wasm");
+  await Promise.all([wasm, publisher.evaluate(async () => {
     const room = window.room;
     const { createBackgroundProcessor } = await import("/sdk/v1/background-effects.mjs");
     const image = document.createElement("canvas");
@@ -53,7 +55,7 @@ async function checkCameraEffects(publisher, viewer) {
     if (raw.readyState !== "ended" || window.effectTrack.readyState !== "ended")
       throw new Error("Camera switch left previous tracks running");
     window.effectTrack = room.localStream.getVideoTracks()[0];
-  });
+  })]);
   await viewer.waitForFunction(() => {
     const canvas = document.createElement("canvas");
     canvas.width = canvas.height = 1;

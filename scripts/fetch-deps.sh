@@ -30,6 +30,10 @@ while read -r name sha source; do
             chmod 644 "$stage/model.json" "$stage/group1-shard1of1.bin"
             ;;
         tfjs) cp "$archive" "$stage/tf.fesm.min.js" ;;
+        tfjs-wasm)
+            tar xzf "$archive" -C "$stage" --strip-components=2 \
+                package/dist/tf-backend-wasm.es2017.min.js package/dist/tfjs-backend-wasm-simd.wasm
+            ;;
         *) tar xzf "$archive" -C "$stage" --strip-components=1 ;;
     esac
     printf '%s\n' "$sha" > "$stage/.source-sha256"

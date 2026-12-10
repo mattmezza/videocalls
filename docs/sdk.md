@@ -47,19 +47,26 @@ processor fails, the room turns the camera off and emits an `error` event.
 Display these failures in the host UI. Screen and microphone use their own
 tracks.
 
-The native server serves the module and the adjacent `effects/` directory
-under `/sdk/v1/`. When copying SDK assets to the chat frontend, copy
-`background-effects.mjs`, `background-effects.d.mts` for TypeScript, and
-`effects/{tf.mjs,model.json,group1-shard1of1.bin,LICENSE.txt}` as a matched
-set. The same assets are available in `dist/site/assets/` after `npm run site`.
-Use `assetsUrl` on the processor options if you host the runtime files
-elsewhere. The browser must be able to load the runtime module and fetch
-the model and weights, subject to your CSP and any cross-origin headers.
-Load errors can still occur after the feature check. The module loads the
-model and runtime on first use and processes video in the browser at up to
-15 frames per second, bounded to 960×540 for landscape or 540×960 for
-portrait. Test device performance and output quality before enabling effects
-for your users.
+The native server serves the effect assets under `/sdk/v1/`. When copying
+them to a chat frontend, copy `background-effects.mjs`,
+`background-segmenter.mjs`, `background-effects.d.mts` for TypeScript, and the
+whole `effects/` directory from `dist/site/assets/` after `npm run site`.
+You can set `assetsUrl` to another directory for the runtime and model files.
+Serve the two modules side by side on the page's origin for worker acceleration.
+If your app sets a CSP, allow `worker-src 'self'` on the page and
+`script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'` on the
+`background-segmenter.mjs` response when serving assets from the same origin.
+For a separate runtime origin, allow it in the worker's `script-src` and
+`connect-src` and serve the runtime assets with CORS enabled.
+
+The worker runs the 256×144 person model with WebAssembly SIMD when available.
+It keeps one mask request in flight and slows mask updates as inference gets
+more expensive. The compositor reuses the latest mask to render fresh camera
+frames at up to 30 fps, bounded to 960×540 for landscape or 540×960 for portrait.
+Blur runs on a reduced-resolution copy of the background. Use
+`strength: "portrait"` for a lighter blur. The processor can fall back to
+WebGL or JavaScript, or run on the page thread if the worker is unavailable.
+The runtime and model load on first use.
 
 ### Custom processors
 

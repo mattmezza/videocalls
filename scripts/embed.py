@@ -13,9 +13,12 @@ names = [
     ("/sdk/v1/background-effects.d.ts", "text/plain; charset=utf-8"),
     ("/background-controls.mjs", "text/javascript; charset=utf-8"),
     ("/sdk/v1/effects/LICENSE.txt", "text/plain; charset=utf-8"),
+    ("/sdk/v1/background-segmenter.mjs", "text/javascript; charset=utf-8"),
     ("/sdk/v1/effects/tf.mjs", "text/javascript; charset=utf-8"),
     ("/sdk/v1/effects/model.json", "application/json"),
     ("/sdk/v1/effects/group1-shard1of1.bin", "application/octet-stream"),
+    ("/sdk/v1/effects/tf-backend-wasm.mjs", "text/javascript; charset=utf-8"),
+    ("/sdk/v1/effects/tfjs-backend-wasm-simd.wasm", "application/wasm"),
 ]
 assets = [(path, mime, file.read_bytes()) for (path, mime), file in zip(names, files, strict=True)]
 source = files[3].read_bytes().replace(b"export function ", b"function ").replace(b"export async function ", b"async function ")

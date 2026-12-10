@@ -97,14 +97,15 @@ static bool asset(struct vc_app *app, const struct http_msg *msg, struct http_co
         if (pl_strcmp(&msg->path, entry->path))
             continue;
         bool sdk = !strncmp(entry->path, "/sdk/", 5);
+        bool segmenter = !strcmp(entry->path, "/sdk/v1/background-segmenter.mjs");
         if (!sdk && !app->config.demo) return false;
         http_reply(conn, 200, "OK", "Content-Type: %s\r\nContent-Length: %zu\r\n"
             "%sX-Content-Type-Options: nosniff\r\nReferrer-Policy: no-referrer\r\n"
-            "Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; "
-            "connect-src 'self' ws: wss:; media-src 'self' blob:; base-uri 'none'; frame-ancestors 'none'\r\n"
+            "Content-Security-Policy: default-src 'none'; script-src 'self'%s; style-src 'self'; "
+            "connect-src 'self' ws: wss:; worker-src 'self'; media-src 'self' blob:; base-uri 'none'; frame-ancestors 'none'\r\n"
             "\r\n%b", entry->mime, entry->size,
             sdk ? "Access-Control-Allow-Origin: *\r\nCache-Control: public, max-age=300\r\n" :
-            "Cache-Control: no-store\r\n", entry->data, entry->size);
+            "Cache-Control: no-store\r\n", segmenter ? " 'wasm-unsafe-eval'" : "", entry->data, entry->size);
         return true;
     }
     return false;

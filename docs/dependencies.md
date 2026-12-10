@@ -19,6 +19,7 @@ is stored in the repository and checked against its SHA-256 during the build.
 | musl | 1.2.5-r24 in Alpine 3.23 | MIT with notices in the upstream COPYRIGHT. The OCI binary links the C runtime and startup objects. [Source](https://musl.libc.org/releases/) |
 | LLVM compiler-rt | 21.1.2-r0 in Alpine 3.23 | Apache-2.0 with LLVM exception. Static startup objects and compiler builtins. [License](https://github.com/llvm/llvm-project/blob/llvmorg-21.1.2/compiler-rt/LICENSE.TXT) |
 | TensorFlow.js browser ESM | 4.22.0 | Apache-2.0. Graph model inference with WebGL and JavaScript CPU backends. The browser bundle source map lists long (Apache-2.0) and seedrandom (MIT) as its bundled non-TensorFlow dependencies. [Notices](../licenses/background-effects.txt) |
+| TensorFlow.js WebAssembly backend | 4.22.0 | Apache-2.0. Single-threaded SIMD inference using XNNPACK, linked with permissively licensed runtime libraries. The [upstream build pins](https://github.com/tensorflow/tfjs/blob/5f8c90682cb59baff9b948028371dbbc85119243/WORKSPACE) and [notices](../licenses/background-effects.txt) cover the bundled components. |
 | MediaPipe Selfie Segmentation landscape graph | 1 | Apache-2.0. TensorFlow.js graph and weights for on-device person masks. [Model card](https://storage.googleapis.com/mediapipe-assets/Model%20Card%20MediaPipe%20Selfie%20Segmentation.pdf) |
 
 The native development build uses the host C runtime and OpenSSL. The

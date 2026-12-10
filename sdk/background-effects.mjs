@@ -1,6 +1,7 @@
-const frameRate = 15;
-const maskWidth = 256;
-const maskHeight = 144;
+import { loadSegmenter, maskHeight, maskWidth } from "./background-segmenter.mjs";
+
+const frameRate = 30;
+const workerUrl = new URL("./background-segmenter.mjs", import.meta.url);
 
 export function supportsBackgroundEffects() {
   return typeof globalThis.HTMLCanvasElement?.prototype.captureStream === "function" &&
@@ -20,7 +21,74 @@ async function loadImage(source, signal) {
   return createImageBitmap(await response.blob());
 }
 
-export function createBackgroundProcessor({ mode, image, assetsUrl } = {}) {
+async function workerSegmenter(assets, signal) {
+  const input = document.createElement("canvas");
+  input.width = maskWidth;
+  input.height = maskHeight;
+  const context = input.getContext("2d");
+  const worker = new Worker(workerUrl, { type: "module" });
+  let pending, failure;
+
+  function close(error) {
+    failure ||= error;
+    worker.terminate();
+    pending?.reject(failure);
+    pending = null;
+    signal.removeEventListener("abort", abort);
+  }
+
+  const abort = () => close(signal.reason);
+  signal.addEventListener("abort", abort, { once: true });
+  worker.onmessage = ({ data }) => {
+    const request = pending;
+    pending = null;
+    if (data.error) request?.reject(new Error(data.error));
+    else request?.resolve(data.mask);
+  };
+  worker.onerror = () => close(new Error("The camera segmentation worker failed."));
+  worker.onmessageerror = worker.onerror;
+
+  function request(message, transfer) {
+    if (failure) throw failure;
+    return new Promise((resolve, reject) => {
+      worker.postMessage(message, transfer);
+      pending = { resolve, reject };
+    });
+  }
+
+  try {
+    await request({ assets: assets.href }, []);
+    return {
+      async mask(source) {
+        context.drawImage(source, 0, 0, maskWidth, maskHeight);
+        const frame = await createImageBitmap(input);
+        try {
+          signal.throwIfAborted();
+          return await request({ frame }, [frame]);
+        } finally {
+          frame.close();
+        }
+      },
+      close: () => close(new Error("The camera segmentation worker was stopped.")),
+    };
+  } catch (error) {
+    close(error);
+    throw error;
+  }
+}
+
+async function startSegmenter(assets, signal) {
+  if (workerUrl.origin === location.origin && typeof Worker === "function" && typeof OffscreenCanvas === "function") {
+    try {
+      return await workerSegmenter(assets, signal);
+    } catch {
+      signal.throwIfAborted();
+    }
+  }
+  return loadSegmenter(assets, document.createElement("canvas"), signal);
+}
+
+export function createBackgroundProcessor({ mode, image, strength = "standard", assetsUrl } = {}) {
   if (mode !== "blur" && mode !== "image") throw new TypeError("Expected a blur or image background");
   if (mode === "image" && !image) throw new TypeError("A background image is required");
   const assets = new URL(assetsUrl || "./effects/", import.meta.url);
@@ -30,23 +98,23 @@ export function createBackgroundProcessor({ mode, image, assetsUrl } = {}) {
     signal.throwIfAborted();
     if (!supportsBackgroundEffects()) throw new Error("Camera background effects are unavailable in this browser.");
     const source = document.createElement("video");
-    source.muted = true;
-    source.playsInline = true;
+    source.muted = source.playsInline = true;
     const canvas = document.createElement("canvas");
     const context = canvas.getContext("2d");
-    const frame = document.createElement("canvas");
-    const frameContext = frame.getContext("2d");
     const mask = document.createElement("canvas");
     mask.width = maskWidth;
     mask.height = maskHeight;
-    const maskContext = mask.getContext("2d", { willReadFrequently: true });
-    const maskPixels = maskContext.createImageData(maskWidth, maskHeight);
+    const maskContext = mask.getContext("2d");
     const blur = document.createElement("canvas");
     const blurContext = blur.getContext("2d");
-    let tf, model, picture, output, callback, timer;
-    let lastFrame = -Infinity;
+    const portrait = strength === "portrait";
+    let segmenter, picture, output, callback, timer;
+    let nextFrame = 0, lastMediaTime = -1, nextMask = 0, blurPadding = 0;
+    let segmenting = false, stopped = false;
 
     function dispose() {
+      if (stopped) return;
+      stopped = true;
       signal.removeEventListener("abort", dispose);
       if (callback !== undefined) source.cancelVideoFrameCallback(callback);
       clearTimeout(timer);
@@ -54,75 +122,75 @@ export function createBackgroundProcessor({ mode, image, assetsUrl } = {}) {
       source.pause();
       source.srcObject = null;
       picture?.close();
-      picture = null;
-      model?.dispose();
-      model = null;
+      segmenter?.close();
     }
 
-    function composite(values) {
-      for (let i = 0; i < values.length; i++) {
-        maskPixels.data[i * 4 + 3] = (values[i] - 0.35) * (255 / 0.5);
-      }
-      maskContext.putImageData(maskPixels, 0, 0);
-
-      const { width, height } = canvas;
-      context.globalCompositeOperation = "copy";
-      context.drawImage(mask, 0, 0, width, height);
-      context.globalCompositeOperation = "source-in";
-      context.drawImage(frame, 0, 0, width, height);
-      context.globalCompositeOperation = "destination-over";
-      if (picture) {
-        drawCover(context, picture, width, height);
-      } else if ("filter" in context) {
-        const radius = Math.max(8, Math.round(Math.min(width, height) / 28));
-        const pad = radius * 2;
-        context.filter = `blur(${radius}px)`;
-        context.drawImage(frame, -pad, -pad, width + pad * 2, height + pad * 2);
-        context.filter = "none";
-      } else {
-        blurContext.drawImage(frame, 0, 0, blur.width, blur.height);
-        context.drawImage(blur, 0, 0, width, height);
-      }
-      context.globalCompositeOperation = "source-over";
+    async function updateMask() {
+      segmenting = true;
+      const started = performance.now();
+      const pixels = await segmenter.mask(source);
+      if (stopped) return;
+      maskContext.putImageData(new ImageData(pixels, maskWidth, maskHeight), 0, 0);
+      // Limit segmentation to 20 Hz and yield more time to capture/encode on slow devices.
+      nextMask = started + Math.max(50, (performance.now() - started) * 2);
+      segmenting = false;
     }
 
-    async function draw(now) {
+    function draw() {
       const { videoWidth, videoHeight } = source;
       if (!videoWidth || !videoHeight) throw new Error("The camera has no video frames.");
       const scale = Math.min(1, 960 / Math.max(videoWidth, videoHeight), 540 / Math.min(videoWidth, videoHeight));
       const width = Math.max(2, Math.round(videoWidth * scale / 2) * 2);
       const height = Math.max(2, Math.round(videoHeight * scale / 2) * 2);
-      if (frame.width !== width || frame.height !== height) {
-        frame.width = canvas.width = width;
-        frame.height = canvas.height = height;
-        blur.width = Math.max(2, Math.round(width / 28));
-        blur.height = Math.max(2, Math.round(height / 28));
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
+        const reduction = "filter" in blurContext ? 6 : portrait ? 12 : 28;
+        blur.width = Math.max(2, Math.round(width / reduction));
+        blur.height = Math.max(2, Math.round(height / reduction));
+        if ("filter" in blurContext) {
+          const radius = Math.max(0.6, Math.min(blur.width, blur.height) / (portrait ? 65 : 28));
+          blurPadding = Math.ceil(radius * 2);
+          blurContext.filter = `blur(${radius}px)`;
+        }
+        blurContext.globalCompositeOperation = "copy";
       }
-      frameContext.drawImage(source, 0, 0, width, height);
-      maskContext.drawImage(frame, 0, 0, maskWidth, maskHeight);
-      const person = tf.tidy(() => {
-        const pixels = tf.browser.fromPixels(mask).toFloat().div(255).expandDims(0);
-        // The model returns background confidence in channel 0 and person confidence in channel 1.
-        return model.predict(pixels).slice([0, 0, 0, 1], [1, maskHeight, maskWidth, 1]);
-      });
-      try {
-        const values = await person.data();
-        signal.throwIfAborted();
-        composite(values);
-      } finally {
-        person.dispose();
+
+      context.globalCompositeOperation = "copy";
+      context.drawImage(mask, 0, 0, width, height);
+      context.globalCompositeOperation = "source-in";
+      context.drawImage(source, 0, 0, width, height);
+      context.globalCompositeOperation = "destination-over";
+      if (picture) {
+        drawCover(context, picture, width, height);
+      } else {
+        const pad = blurPadding;
+        blurContext.drawImage(source, -pad, -pad, blur.width + pad * 2, blur.height + pad * 2);
+        context.drawImage(blur, 0, 0, width, height);
       }
-      lastFrame = now;
+      context.globalCompositeOperation = "source-over";
     }
 
-    async function render(now) {
-      if (signal.aborted) return;
+    function fail(error) {
+      if (stopped) return;
+      dispose();
+      onError(error);
+    }
+
+    function render(now, metadata) {
+      if (stopped) return;
       try {
-        if (now - lastFrame >= 1000 / frameRate - 3) await draw(now);
+        const mediaTime = metadata?.mediaTime ?? source.currentTime;
+        if (mediaTime !== lastMediaTime && now >= nextFrame - 3) {
+          draw();
+          output.requestFrame?.();
+          nextFrame = Math.max(now, nextFrame + 1000 / frameRate);
+          lastMediaTime = mediaTime;
+          if (!segmenting && now >= nextMask) updateMask().catch(fail);
+        }
         schedule();
       } catch (error) {
-        dispose();
-        if (!signal.aborted) onError(error);
+        fail(error);
       }
     }
 
@@ -133,20 +201,24 @@ export function createBackgroundProcessor({ mode, image, assetsUrl } = {}) {
 
     signal.addEventListener("abort", dispose, { once: true });
     try {
-      if (mode === "image") picture = await loadImage(image, signal);
-      signal.throwIfAborted();
-      tf = await import(new URL("tf.mjs", assets).href);
-      signal.throwIfAborted();
-      await tf.ready();
-      signal.throwIfAborted();
-      model = await tf.loadGraphModel(new URL("model.json", assets).href, { requestInit: { signal } });
-      signal.throwIfAborted();
       source.srcObject = new MediaStream([track]);
       await source.play();
       signal.throwIfAborted();
-      await draw(performance.now());
-      [output] = canvas.captureStream(frameRate).getVideoTracks();
+      if (mode === "image") {
+        picture = await loadImage(image, signal);
+        if (signal.aborted) picture.close();
+        signal.throwIfAborted();
+      }
+      segmenter = await startSegmenter(assets, signal);
+      if (signal.aborted) segmenter.close();
+      signal.throwIfAborted();
+      await updateMask();
+      signal.throwIfAborted();
+      draw();
+      const manualCapture = typeof globalThis.CanvasCaptureMediaStreamTrack?.prototype.requestFrame === "function";
+      [output] = canvas.captureStream(manualCapture ? 0 : frameRate).getVideoTracks();
       output.contentHint = "motion";
+      output.requestFrame?.();
       schedule();
       return output;
     } catch (error) {

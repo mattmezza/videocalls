@@ -1,3 +1,4 @@
 # name sha256 source
 tfjs d04eb25983352ee850046cf8079a864f4fe0284fb0b3aa409a9f9c8ae668cdac https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.fesm.min.js
+tfjs-wasm 5cd6f5e18657c12fb94f4ec3dcef485c8c1a9ca39f3ef1d261c1cb13c1a231c3 https://registry.npmjs.org/@tensorflow/tfjs-backend-wasm/-/tfjs-backend-wasm-4.22.0.tgz
 selfie-landscape fb9ad5dd14a7c8f79a04d43af462ab5b432ff0b0d5fb0a352faf757a612a4b49 sdk/effects/selfie-segmentation-landscape-v1.tar.gz

@@ -215,6 +215,133 @@
       "licenseConcluded": "Apache-2.0 WITH LLVM-exception",
       "licenseDeclared": "Apache-2.0 WITH LLVM-exception",
       "copyrightText": "NOASSERTION"
+    },
+    {
+      "name": "TensorFlow.js WebAssembly backend",
+      "SPDXID": "SPDXRef-TensorFlowJSWasm",
+      "versionInfo": "4.22.0",
+      "downloadLocation": "https://registry.npmjs.org/@tensorflow/tfjs-backend-wasm/-/tfjs-backend-wasm-4.22.0.tgz",
+      "homepage": "https://github.com/tensorflow/tfjs/tree/5f8c90682cb59baff9b948028371dbbc85119243/tfjs-backend-wasm",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "Copyright 2024 Google LLC.",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5cd6f5e18657c12fb94f4ec3dcef485c8c1a9ca39f3ef1d261c1cb13c1a231c3"
+        }
+      ]
+    },
+    {
+      "name": "XNNPACK",
+      "SPDXID": "SPDXRef-Wasm-xnnpack",
+      "versionInfo": "5e8033a72a8d0f1c2b1f06e29137cc697c6b661d",
+      "homepage": "https://github.com/google/XNNPACK",
+      "downloadLocation": "https://github.com/google/XNNPACK/archive/5e8033a72a8d0f1c2b1f06e29137cc697c6b661d.tar.gz",
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSD-3-Clause",
+      "licenseDeclared": "BSD-3-Clause",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "name": "FP16",
+      "SPDXID": "SPDXRef-Wasm-fp16",
+      "versionInfo": "3c54eacb74f6f5e39077300c5564156c424d77ba",
+      "homepage": "https://github.com/Maratyszcza/FP16",
+      "downloadLocation": "https://github.com/Maratyszcza/FP16/archive/3c54eacb74f6f5e39077300c5564156c424d77ba.tar.gz",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "name": "FXdiv",
+      "SPDXID": "SPDXRef-Wasm-fxdiv",
+      "versionInfo": "b408327ac2a15ec3e43352421954f5b1967701d1",
+      "homepage": "https://github.com/Maratyszcza/FXdiv",
+      "downloadLocation": "https://github.com/Maratyszcza/FXdiv/archive/b408327ac2a15ec3e43352421954f5b1967701d1.tar.gz",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "name": "pthreadpool",
+      "SPDXID": "SPDXRef-Wasm-pthreadpool",
+      "versionInfo": "545ebe9f225aec6dca49109516fac02e973a3de2",
+      "homepage": "https://github.com/Maratyszcza/pthreadpool",
+      "downloadLocation": "https://github.com/Maratyszcza/pthreadpool/archive/545ebe9f225aec6dca49109516fac02e973a3de2.tar.gz",
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSD-2-Clause",
+      "licenseDeclared": "BSD-2-Clause",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "name": "clog",
+      "SPDXID": "SPDXRef-Wasm-clog",
+      "versionInfo": "d5e37adf1406cf899d7d9ec1d317c47506ccb970",
+      "homepage": "https://github.com/pytorch/cpuinfo",
+      "downloadLocation": "https://github.com/pytorch/cpuinfo/archive/d5e37adf1406cf899d7d9ec1d317c47506ccb970.tar.gz",
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSD-2-Clause",
+      "licenseDeclared": "BSD-2-Clause",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "name": "psimd",
+      "SPDXID": "SPDXRef-Wasm-psimd",
+      "versionInfo": "072586a71b55b7f8c584153d223e95687148a900",
+      "homepage": "https://github.com/Maratyszcza/psimd",
+      "downloadLocation": "https://github.com/Maratyszcza/psimd/archive/072586a71b55b7f8c584153d223e95687148a900.tar.gz",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "name": "Emscripten runtime",
+      "SPDXID": "SPDXRef-Wasm-emscripten",
+      "versionInfo": "3.1.28",
+      "homepage": "https://github.com/emscripten-core/emscripten",
+      "downloadLocation": "https://github.com/emscripten-core/emscripten/archive/3.1.28.tar.gz",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT OR NCSA",
+      "licenseDeclared": "MIT OR NCSA",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "name": "Emscripten musl",
+      "SPDXID": "SPDXRef-Wasm-musl",
+      "versionInfo": "3.1.28",
+      "homepage": "https://github.com/emscripten-core/emscripten",
+      "downloadLocation": "https://github.com/emscripten-core/emscripten/archive/3.1.28.tar.gz",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "name": "Emscripten libc++",
+      "SPDXID": "SPDXRef-Wasm-libcxx",
+      "versionInfo": "3.1.28",
+      "homepage": "https://github.com/emscripten-core/emscripten",
+      "downloadLocation": "https://github.com/emscripten-core/emscripten/archive/3.1.28.tar.gz",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0 WITH LLVM-exception",
+      "licenseDeclared": "Apache-2.0 WITH LLVM-exception",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "name": "Emscripten compiler-rt",
+      "SPDXID": "SPDXRef-Wasm-compiler-rt",
+      "versionInfo": "3.1.28",
+      "homepage": "https://github.com/emscripten-core/emscripten",
+      "downloadLocation": "https://github.com/emscripten-core/emscripten/archive/3.1.28.tar.gz",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0 WITH LLVM-exception",
+      "licenseDeclared": "Apache-2.0 WITH LLVM-exception",
+      "copyrightText": "NOASSERTION"
     }
   ],
   "relationships": [
@@ -287,6 +414,61 @@
       "spdxElementId": "SPDXRef-TensorFlowJS",
       "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-Seedrandom"
+    },
+    {
+      "spdxElementId": "SPDXRef-Videocalls",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-TensorFlowJSWasm"
+    },
+    {
+      "spdxElementId": "SPDXRef-TensorFlowJSWasm",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Wasm-xnnpack"
+    },
+    {
+      "spdxElementId": "SPDXRef-TensorFlowJSWasm",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Wasm-fp16"
+    },
+    {
+      "spdxElementId": "SPDXRef-TensorFlowJSWasm",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Wasm-fxdiv"
+    },
+    {
+      "spdxElementId": "SPDXRef-TensorFlowJSWasm",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Wasm-pthreadpool"
+    },
+    {
+      "spdxElementId": "SPDXRef-TensorFlowJSWasm",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Wasm-clog"
+    },
+    {
+      "spdxElementId": "SPDXRef-TensorFlowJSWasm",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Wasm-psimd"
+    },
+    {
+      "spdxElementId": "SPDXRef-TensorFlowJSWasm",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Wasm-emscripten"
+    },
+    {
+      "spdxElementId": "SPDXRef-TensorFlowJSWasm",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Wasm-musl"
+    },
+    {
+      "spdxElementId": "SPDXRef-TensorFlowJSWasm",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Wasm-libcxx"
+    },
+    {
+      "spdxElementId": "SPDXRef-TensorFlowJSWasm",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Wasm-compiler-rt"
     }
   ],
   "hasExtractedLicensingInfos": [
