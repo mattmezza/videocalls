@@ -1,6 +1,10 @@
 # Release notes
 
-## Unreleased
+## 0.2.0
+
+The [GitHub release](https://github.com/mattmezza/videocalls/releases/tag/v0.2.0)
+includes static Linux amd64 and arm64 binaries, SHA-256 checksums, dependency
+notices, and a multi-platform [GHCR image](deployment.md#oci).
 
 - Optional browser-side portrait blur and background images, with a camera
   processor API and controls in both demos.

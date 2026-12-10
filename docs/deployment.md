@@ -93,12 +93,12 @@ export worker network counters or track Linux resource use directly.
 
 ## OCI
 
-The [v0.1.0 release](https://github.com/mattmezza/videocalls/releases/tag/v0.1.0)
+The [v0.2.0 release](https://github.com/mattmezza/videocalls/releases/tag/v0.2.0)
 ships a public image for Linux amd64 and arm64. Docker selects the image for
 your host architecture automatically.
 
 ```sh
-docker pull ghcr.io/mattmezza/videocalls:v0.1.0
+docker pull ghcr.io/mattmezza/videocalls:v0.2.0
 ```
 
 The image runs as UID/GID 65532. Mount configuration and keys read-only at

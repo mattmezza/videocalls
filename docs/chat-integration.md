@@ -20,8 +20,8 @@ Start with this prompt and attach a link to this page.
 - Confirm the target Videocalls version and deployment URLs. Use the
   [control API](api.md), [SDK reference](sdk.md), and
   [deployment guide](deployment.md) for the version you deploy. The core call
-  flow works with v0.1.0. Camera effects require an SDK with
-  `setCameraProcessor()`, which builds from the current source include.
+  flow works with v0.1.0. Use the v0.2.0 SDK for camera effects and
+  `setCameraProcessor()`.
 
 ## Configure the two services
 

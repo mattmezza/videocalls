@@ -13,7 +13,7 @@ browser is watching.
 [Browser demo](https://matteo.merola.co/videocalls/demo/)
 
 Build from source or install the
-[v0.1.0 release](https://github.com/mattmezza/videocalls/releases/tag/v0.1.0)
+[v0.2.0 release](https://github.com/mattmezza/videocalls/releases/tag/v0.2.0)
 on Linux amd64 or arm64.
 Chromium, Firefox and Playwright WebKit on Linux passed direct call tests.
 Chromium also passed TURN/UDP, TURN/TLS and UDP-blocked fallback through
@@ -54,7 +54,7 @@ the downloaded executable before replacing an existing installation.
 curl -fsSL https://raw.githubusercontent.com/mattmezza/videocalls/main/install.sh | sh
 ```
 
-Pass `-s -- v0.1.0` to `sh` to install a specific version, or set
+Pass `-s -- v0.2.0` to `sh` to install a specific version, or set
 `VIDEOCALLS_BIN_DIR` to change the destination. Configuration and state live
 outside the executable.
 
@@ -145,9 +145,10 @@ worker code. Keep the configuration, TLS keys and SQLite state on persistent
 storage.
 
 From a clean, signed commit already on GitHub `main`,
-`make release name=v0.1.0` publishes a signed tag and GitHub Release. The
+`make release name=v0.2.0` publishes a signed tag and GitHub Release. The
 release workflow runs integration and browser relay checks before attaching
-the two binaries, SHA-256 digests, notices, and SPDX inventory. See the
+the two binaries, SHA-256 digests, notices, and SPDX inventory, and publishing
+the multi-platform image to GHCR. See the
 [release gates](docs/validation.md#release-gates) before publishing.
 
 </details>
