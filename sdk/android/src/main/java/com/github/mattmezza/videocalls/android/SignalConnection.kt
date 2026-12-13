@@ -97,6 +97,7 @@ internal class SignalConnection(
     private var screenAcquired: CompletableDeferred<Unit>? = null
     private var offered = false
     private var answered = false
+    private var recording = false
     private var connected = false
     private var closed = false
     private val socket: WebSocket
@@ -277,9 +278,19 @@ internal class SignalConnection(
 
     fun updateMicrophone(track: AudioTrack? = media.microphone) {
         val sender = microphone ?: return
-        if (track == null) peer.setAudioRecording(false)
+        val enable = track != null
+        if (enable && !recording) {
+            // Negotiation can initialize the ADM while muted. Starting it with hardware
+            // disabled lets the native StopRecording clear that initialization before unmute.
+            peer.setAudioRecording(true)
+        }
+        if (!enable || !recording) {
+            peer.setAudioRecording(false)
+            media.allowRecording(enable)
+        }
         check(sender.setTrack(track, false)) { "Could not set the microphone track." }
-        if (track != null) peer.setAudioRecording(true)
+        if (enable && !recording) peer.setAudioRecording(true)
+        recording = enable
     }
     fun updateCamera(track: VideoTrack?) { camera?.setTrack(track, false) }
     fun updateScreen(track: VideoTrack?) { screen?.setTrack(track, false) }
@@ -292,6 +303,7 @@ internal class SignalConnection(
         events.cancel()
         socket.close(1000, null)
         peer.dispose()
+        media.allowRecording(false)
     }
 }
 

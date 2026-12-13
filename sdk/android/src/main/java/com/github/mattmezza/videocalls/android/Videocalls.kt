@@ -1,7 +1,9 @@
 package com.github.mattmezza.videocalls.android
 
+import android.Manifest
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -163,6 +165,10 @@ class VideocallsRoom(
         if (isClosed) return
         if (enabled && permissions?.let { it and 1 == 0 } == true) {
             update { copy(microphoneError = "You do not have permission to speak in this call.") }
+            return
+        }
+        if (enabled && app.checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            update { copy(microphoneError = "Allow microphone access in Android settings to use it in a call.") }
             return
         }
         try {

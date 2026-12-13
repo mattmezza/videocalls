@@ -31,6 +31,7 @@ internal class CallMedia(
     private val egl = EglBase.create()
     val eglContext: EglBase.Context get() = egl.eglBaseContext
     val factory: PeerConnectionFactory
+    private val audio: JavaAudioDeviceModule
     private var audioSource: AudioSource? = null
     private var cameraCapture: Capture? = null
     private var screenCapture: Capture? = null
@@ -48,7 +49,7 @@ internal class CallMedia(
                 initialized = true
             }
         }
-        val audio = JavaAudioDeviceModule.builder(context)
+        audio = JavaAudioDeviceModule.builder(context)
             .setAudioAttributes(AudioAttributes.Builder()
                 .setUsage(AudioAttributes.USAGE_VOICE_COMMUNICATION)
                 .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
@@ -70,16 +71,22 @@ internal class CallMedia(
                 override fun onWebRtcAudioTrackStop() = Unit
             })
             .createAudioDeviceModule()
+        // A send-only SDP slot can initialize WebRTC's recorder before it has a track.
+        audio.setAudioRecordEnabled(false)
         try {
             factory = PeerConnectionFactory.builder()
                 .setAudioDeviceModule(audio)
                 .setVideoEncoderFactory(DefaultVideoEncoderFactory(eglContext, true, false))
                 .setVideoDecoderFactory(DefaultVideoDecoderFactory(eglContext))
                 .createPeerConnectionFactory()
-        } finally {
+        } catch (failure: Exception) {
             audio.release()
+            egl.release()
+            throw failure
         }
     }
+
+    fun allowRecording(enabled: Boolean) = audio.setAudioRecordEnabled(enabled)
 
     fun setMicrophone(enabled: Boolean) {
         if (enabled && microphone == null) {
@@ -184,6 +191,7 @@ internal class CallMedia(
         setCamera(false)
         setMicrophone(false)
         factory.dispose()
+        audio.release()
         egl.release()
     }
 
