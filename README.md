@@ -22,6 +22,7 @@ the workloads, measurements and remaining release gates.
 
 - C17 server with HTTPS/WSS, a packet-forwarding SFU, and an optional TURN worker launched by the same executable.
 - Plain JavaScript SDK with a headless API, a compact mountable interface, and TypeScript declarations.
+- [Native Android SDK](sdk/android/README.md) for voice, video, and screen sharing.
 - One-host operation with SQLite, plus separate control, media, and relay roles.
 - Opus audio, VP8 camera simulcast, selective camera forwarding, and one shared screen per room.
 
