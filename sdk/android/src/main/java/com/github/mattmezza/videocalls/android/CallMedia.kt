@@ -2,6 +2,7 @@ package com.github.mattmezza.videocalls.android
 
 import android.content.Context
 import android.content.Intent
+import android.media.AudioAttributes
 import android.media.projection.MediaProjection
 import org.webrtc.AudioSource
 import org.webrtc.AudioTrack
@@ -19,8 +20,14 @@ import org.webrtc.SurfaceTextureHelper
 import org.webrtc.VideoCapturer
 import org.webrtc.VideoSource
 import org.webrtc.VideoTrack
+import org.webrtc.audio.JavaAudioDeviceModule
 
-internal class CallMedia(private val context: Context) : AutoCloseable {
+internal class CallMedia(
+    private val context: Context,
+    onMicrophoneFailure: () -> Unit,
+    onOutputFailure: () -> Unit,
+    onOutputStarted: () -> Unit,
+) : AutoCloseable {
     private val egl = EglBase.create()
     val eglContext: EglBase.Context get() = egl.eglBaseContext
     val factory: PeerConnectionFactory
@@ -41,10 +48,37 @@ internal class CallMedia(private val context: Context) : AutoCloseable {
                 initialized = true
             }
         }
-        factory = PeerConnectionFactory.builder()
-            .setVideoEncoderFactory(DefaultVideoEncoderFactory(eglContext, true, false))
-            .setVideoDecoderFactory(DefaultVideoDecoderFactory(eglContext))
-            .createPeerConnectionFactory()
+        val audio = JavaAudioDeviceModule.builder(context)
+            .setAudioAttributes(AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_VOICE_COMMUNICATION)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                .build())
+            .setAudioRecordErrorCallback(object : JavaAudioDeviceModule.AudioRecordErrorCallback {
+                override fun onWebRtcAudioRecordInitError(message: String) = onMicrophoneFailure()
+                override fun onWebRtcAudioRecordStartError(code: JavaAudioDeviceModule.AudioRecordStartErrorCode,
+                    message: String) = onMicrophoneFailure()
+                override fun onWebRtcAudioRecordError(message: String) = onMicrophoneFailure()
+            })
+            .setAudioTrackErrorCallback(object : JavaAudioDeviceModule.AudioTrackErrorCallback {
+                override fun onWebRtcAudioTrackInitError(message: String) = onOutputFailure()
+                override fun onWebRtcAudioTrackStartError(code: JavaAudioDeviceModule.AudioTrackStartErrorCode,
+                    message: String) = onOutputFailure()
+                override fun onWebRtcAudioTrackError(message: String) = onOutputFailure()
+            })
+            .setAudioTrackStateCallback(object : JavaAudioDeviceModule.AudioTrackStateCallback {
+                override fun onWebRtcAudioTrackStart() = onOutputStarted()
+                override fun onWebRtcAudioTrackStop() = Unit
+            })
+            .createAudioDeviceModule()
+        try {
+            factory = PeerConnectionFactory.builder()
+                .setAudioDeviceModule(audio)
+                .setVideoEncoderFactory(DefaultVideoEncoderFactory(eglContext, true, false))
+                .setVideoDecoderFactory(DefaultVideoDecoderFactory(eglContext))
+                .createPeerConnectionFactory()
+        } finally {
+            audio.release()
+        }
     }
 
     fun setMicrophone(enabled: Boolean) {

@@ -64,6 +64,8 @@ data class RoomState(
     val speaker: String? = null,
     val error: String? = null,
     val replaced: Boolean = false,
+    val microphoneError: String? = null,
+    val audioOutputError: String? = null,
 )
 
 /** A headless native call. Create, control, and close the room on Android's main thread. */
@@ -77,10 +79,16 @@ class VideocallsRoom(
 ) : AutoCloseable {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val app = context.applicationContext
-    private val media = CallMedia(app)
-    val eglContext: EglBase.Context get() = media.eglContext
     private val mutableState = MutableStateFlow(RoomState())
     val state = mutableState.asStateFlow()
+    private val media = CallMedia(app, ::microphoneFailed, onOutputFailure = {
+        scope.launch(Dispatchers.Main) {
+            update { copy(audioOutputError = "Audio playback is unavailable. Try changing the audio output.") }
+        }
+    }, onOutputStarted = {
+        scope.launch(Dispatchers.Main) { update { copy(audioOutputError = null) } }
+    })
+    val eglContext: EglBase.Context get() = media.eglContext
     private var loop: Job? = null
     private var connection: SignalConnection? = null
     private var tiles: List<CameraTile> = emptyList()
@@ -153,13 +161,33 @@ class VideocallsRoom(
 
     fun setMicrophone(enabled: Boolean) {
         if (isClosed) return
-        if (enabled && permissions?.let { it and 1 == 0 } == true) return
-        localMediaChange {
+        if (enabled && permissions?.let { it and 1 == 0 } == true) {
+            update { copy(microphoneError = "You do not have permission to speak in this call.") }
+            return
+        }
+        try {
             if (!enabled) connection?.updateMicrophone(null)
             media.setMicrophone(enabled)
             if (enabled) connection?.updateMicrophone()
             publish()
+            update { copy(microphoneError = null) }
+        } catch (_: Exception) {
+            disableFailedMicrophone()
         }
+    }
+
+    private fun microphoneFailed() {
+        // AudioRecord may report a failure from a native WebRTC thread while setTrack runs.
+        scope.launch(Dispatchers.Main) {
+            if (!isClosed && media.microphone != null) disableFailedMicrophone()
+        }
+    }
+
+    private fun disableFailedMicrophone() {
+        runCatching { connection?.updateMicrophone(null) }
+        media.setMicrophone(false)
+        publish()
+        update { copy(microphoneError = "The microphone couldn’t start. Check microphone access and try again.") }
     }
 
     fun setCamera(enabled: Boolean) {

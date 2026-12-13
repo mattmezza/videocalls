@@ -275,7 +275,12 @@ internal class SignalConnection(
         }
     }
 
-    fun updateMicrophone(track: AudioTrack? = media.microphone) { microphone?.setTrack(track, false) }
+    fun updateMicrophone(track: AudioTrack? = media.microphone) {
+        val sender = microphone ?: return
+        if (track == null) peer.setAudioRecording(false)
+        check(sender.setTrack(track, false)) { "Could not set the microphone track." }
+        if (track != null) peer.setAudioRecording(true)
+    }
     fun updateCamera(track: VideoTrack?) { camera?.setTrack(track, false) }
     fun updateScreen(track: VideoTrack?) { screen?.setTrack(track, false) }
 
