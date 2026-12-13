@@ -5,7 +5,9 @@ import android.content.Intent
 import android.media.projection.MediaProjection
 import org.webrtc.AudioSource
 import org.webrtc.AudioTrack
+import org.webrtc.Camera1Enumerator
 import org.webrtc.Camera2Enumerator
+import org.webrtc.CameraEnumerator
 import org.webrtc.CameraVideoCapturer
 import org.webrtc.DefaultVideoDecoderFactory
 import org.webrtc.DefaultVideoEncoderFactory
@@ -63,17 +65,28 @@ internal class CallMedia(private val context: Context) : AutoCloseable {
         }
     }
 
-    fun setCamera(enabled: Boolean) {
+    fun setCamera(enabled: Boolean, onFailure: (String) -> Unit = {}) {
         if (!enabled) {
             cameraCapture?.close()
             cameraCapture = null
             return
         }
         if (cameraCapture != null) return
-        val devices = Camera2Enumerator(context)
+        val devices: CameraEnumerator = if (Camera2Enumerator.isSupported(context)) {
+            Camera2Enumerator(context)
+        } else {
+            Camera1Enumerator(true)
+        }
         val name = devices.deviceNames.firstOrNull { devices.isFrontFacing(it) == frontCamera }
             ?: devices.deviceNames.firstOrNull() ?: error("No camera is available.")
-        val capturer = devices.createCapturer(name, null) ?: error("Could not open the camera.")
+        val capturer = devices.createCapturer(name, object : CameraVideoCapturer.CameraEventsHandler {
+            override fun onCameraError(description: String) = onFailure("The camera is unavailable.")
+            override fun onCameraDisconnected() = onFailure("The camera disconnected.")
+            override fun onCameraFreezed(description: String) = onFailure("The camera stopped responding.")
+            override fun onCameraOpening(cameraName: String) = Unit
+            override fun onFirstFrameAvailable() = Unit
+            override fun onCameraClosed() = Unit
+        }) ?: error("Could not open the camera.")
         cameraCapture = capture(capturer, "camera", 960, 540, 30)
         frontCamera = devices.isFrontFacing(name)
     }
@@ -89,16 +102,26 @@ internal class CallMedia(private val context: Context) : AutoCloseable {
 
     fun setFacing(front: Boolean) { frontCamera = front }
 
-    fun startScreen(permission: Intent, onStop: () -> Unit) {
+    fun startScreen(permission: Intent, onProjectionStopped: () -> Unit, onResize: (Int, Int) -> Unit) {
         check(screenCapture == null)
         val capturer = ScreenCapturerAndroid(permission, object : MediaProjection.Callback() {
-            override fun onStop() = onStop()
+            override fun onStop() = onProjectionStopped()
+            override fun onCapturedContentResize(width: Int, height: Int) = onResize(width, height)
         })
         val metrics = context.resources.displayMetrics
-        val largest = maxOf(metrics.widthPixels, metrics.heightPixels).coerceAtLeast(1)
+        val (width, height) = screenSize(metrics.widthPixels, metrics.heightPixels)
+        screenCapture = capture(capturer, "screen", width, height, 15)
+    }
+
+    fun resizeScreen(width: Int, height: Int) {
+        val (scaledWidth, scaledHeight) = screenSize(width, height)
+        screenCapture?.capturer?.changeCaptureFormat(scaledWidth, scaledHeight, 15)
+    }
+
+    private fun screenSize(width: Int, height: Int): Pair<Int, Int> {
+        val largest = maxOf(width, height).coerceAtLeast(1)
         val factor = minOf(1.0, 1600.0 / largest)
-        screenCapture = capture(capturer, "screen", (metrics.widthPixels * factor).toInt().coerceAtLeast(2),
-            (metrics.heightPixels * factor).toInt().coerceAtLeast(2), 15)
+        return (width * factor).toInt().coerceAtLeast(2) to (height * factor).toInt().coerceAtLeast(2)
     }
 
     fun stopScreen() {

@@ -88,7 +88,9 @@ class VideocallsRoom(
     private var screenLease: Job? = null
     private var projection: ProjectionLease? = null
     private var screenRequest: Job? = null
-    private var permissions = 0
+    private var screenRevision = 0
+    private var cameraRevision = 0
+    private var permissions: Int? = null
     private var isClosed = false
 
     init {
@@ -131,13 +133,16 @@ class VideocallsRoom(
                 } finally {
                     stopScreenShare()
                     connection = null
-                    permissions = 0
+                    permissions = null
                     update { copy(remoteVideo = emptyList(), participants = emptyList(), speaker = null) }
                     transport?.close()
                 }
                 failures++
                 if (!hasConnected || failures >= 6) {
-                    update { copy(status = CallStatus.FAILED) }
+                    val error = state.value.error
+                    setMicrophone(false)
+                    setCamera(false)
+                    update { copy(status = CallStatus.FAILED, error = error) }
                     return@launch
                 }
                 update { copy(status = CallStatus.RECONNECTING) }
@@ -148,7 +153,7 @@ class VideocallsRoom(
 
     fun setMicrophone(enabled: Boolean) {
         if (isClosed) return
-        if (enabled && permissions != 0 && permissions and 1 == 0) return
+        if (enabled && permissions?.let { it and 1 == 0 } == true) return
         localMediaChange {
             if (!enabled) connection?.updateMicrophone(null)
             media.setMicrophone(enabled)
@@ -159,10 +164,18 @@ class VideocallsRoom(
 
     fun setCamera(enabled: Boolean) {
         if (isClosed) return
-        if (enabled && permissions != 0 && permissions and 2 == 0) return
+        if (enabled && permissions?.let { it and 2 == 0 } == true) return
         localMediaChange {
             if (!enabled) connection?.updateCamera(null)
-            media.setCamera(enabled)
+            val revision = ++cameraRevision
+            media.setCamera(enabled) { message ->
+                scope.launch {
+                    if (revision == cameraRevision && !isClosed) {
+                        setCamera(false)
+                        update { copy(error = message) }
+                    }
+                }
+            }
             if (enabled) connection?.updateCamera(media.camera)
             publish()
         }
@@ -192,16 +205,21 @@ class VideocallsRoom(
     fun shareScreen(permission: Intent) {
         if (isClosed || screenRequest?.isActive == true || media.screen != null) return
         val transport = connection ?: return
-        if (state.value.status != CallStatus.CONNECTED || permissions and 4 == 0) {
+        if (state.value.status != CallStatus.CONNECTED || permissions?.let { it and 4 != 0 } != true) {
             update { copy(error = "Screen sharing is unavailable in this call.") }
             return
         }
+        val revision = ++screenRevision
         screenRequest = scope.launch {
             try {
                 val service = ProjectionLease.start(app)
                 projection = service
                 transport.acquireScreen()
-                media.startScreen(permission) { scope.launch { stopScreenShare() } }
+                media.startScreen(permission, onProjectionStopped = {
+                    scope.launch { if (revision == screenRevision) stopScreenShare() }
+                }, onResize = { width, height ->
+                    scope.launch { if (revision == screenRevision) media.resizeScreen(width, height) }
+                })
                 transport.updateScreen(media.screen)
                 update { copy(localScreen = media.screen, sharingScreen = true, error = null) }
                 screenLease = scope.launch {
@@ -221,6 +239,7 @@ class VideocallsRoom(
     }
 
     fun stopScreenShare() {
+        screenRevision++
         screenRequest?.cancel()
         screenRequest = null
         releaseScreen()
@@ -267,9 +286,10 @@ class VideocallsRoom(
     private fun onSignal(message: JSONObject) {
         when (message.getString("type")) {
             "joined" -> {
-                permissions = message.getInt("permissions")
-                if (permissions and 1 == 0) setMicrophone(false)
-                if (permissions and 2 == 0) setCamera(false)
+                val granted = message.getInt("permissions")
+                permissions = granted
+                if (granted and 1 == 0) setMicrophone(false)
+                if (granted and 2 == 0) setCamera(false)
                 val entries = message.getJSONArray("participants")
                 update { copy(participants = List(entries.length()) { entries.getJSONObject(it).participant() }) }
             }
