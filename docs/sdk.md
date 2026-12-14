@@ -5,6 +5,11 @@ The ESM module and the script-tag bundle expose `createVideocalls`,
 videocalls executable or copied behind the chat application's own HTTPS
 origin. Importing them grants no access to any call.
 
+To host the SDK in a chat frontend, extract the browser archive into a public
+assets directory and keep the directory structure intact. The archive includes
+the modules, TypeScript declarations, call CSS, and camera effect runtime.
+[Download the v0.3.0 browser SDK](https://github.com/mattmezza/videocalls/releases/download/v0.3.0/videocalls-web-sdk-v0.3.0.zip)
+
 `getJoinCredentials({ callId, signal })` is called for each fresh connection,
 including recovery. Return `{ signalingUrl, token, iceServers, generation }`.
 Give the same chat participant a stable ID across retries. All joins include
@@ -49,24 +54,34 @@ tracks.
 
 The native server serves the effect assets under `/sdk/v1/`. When copying
 them to a chat frontend, copy `background-effects.mjs`,
-`background-segmenter.mjs`, `background-effects.d.mts` for TypeScript, and the
-whole `effects/` directory from `dist/site/assets/` after `npm run site`.
+`background-segmenter.mjs`, `background-gpu.mjs`, `background-effects.d.mts`
+for TypeScript, and the whole `effects/` directory from `dist/site/assets/`
+after `npm run site`.
 You can set `assetsUrl` to another directory for the runtime and model files.
-Serve the two modules side by side on the page's origin for worker acceleration.
+Serve the effect modules side by side on the page's origin for a direct worker URL.
 If your app sets a CSP, allow `worker-src 'self'` on the page and
 `script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'` on the
 `background-segmenter.mjs` response when serving assets from the same origin.
 For a separate runtime origin, allow it in the worker's `script-src` and
 `connect-src` and serve the runtime assets with CORS enabled.
+For a cross-origin SDK import, allow `blob:` in the page's `worker-src` and
+allow the SDK and runtime origins in the page's `script-src` and `connect-src`.
+Serve cross-origin modules and model files with CORS enabled.
 
-The worker runs the 256×144 person model with WebAssembly SIMD when available.
-It keeps one mask request in flight and slows mask updates as inference gets
-more expensive. The compositor reuses the latest mask to render fresh camera
-frames at up to 30 fps, bounded to 960×540 for landscape or 540×960 for portrait.
-Blur runs on a reduced-resolution copy of the background. Use
-`strength: "portrait"` for a lighter blur. The processor can fall back to
-WebGL or JavaScript, or run on the page thread if the worker is unavailable.
-The runtime and model load on first use.
+`acceleration: "auto"` is the default. It tries hardware-accelerated WebGL 2
+in a worker for person segmentation, blur, and compositing. The foreground
+mask stays on the GPU during rendering. If GPU initialization fails, the
+processor uses CPU inference with WebAssembly SIMD where available and renders
+with Canvas 2D. Set `acceleration: "gpu"` to require GPU processing or
+`acceleration: "cpu"` to select the Canvas 2D pipeline with CPU inference.
+`supportsBackgroundEffects()` checks baseline browser APIs. Successful startup
+with `acceleration: "gpu"` confirms that the GPU pipeline is active.
+
+The 256×144 person model and its runtime load on first use. The compositor
+reuses the latest mask to render fresh camera frames at up to 30 fps, bounded
+to 960×540 for landscape or 540×960 for portrait. Blur runs on a reduced-resolution
+copy of the background. Use `strength: "portrait"` for a lighter blur or
+`strength: "standard"` for the default blur.
 
 ### Custom processors
 

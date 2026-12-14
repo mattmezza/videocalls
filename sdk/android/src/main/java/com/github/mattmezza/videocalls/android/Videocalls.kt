@@ -68,6 +68,9 @@ data class RoomState(
     val replaced: Boolean = false,
     val microphoneError: String? = null,
     val audioOutputError: String? = null,
+    val cameraBlur: CameraBlur = CameraBlur.OFF,
+    val cameraBlurStatus: CameraBlurStatus = CameraBlurStatus.OFF,
+    val cameraBlurError: String? = null,
 )
 
 /** A headless native call. Create, control, and close the room on Android's main thread. */
@@ -78,6 +81,7 @@ class VideocallsRoom(
     private val microphoneInitially: Boolean = true,
     private val cameraInitially: Boolean = false,
     private val client: OkHttpClient = OkHttpClient(),
+    cameraBlurInitially: CameraBlur = CameraBlur.OFF,
 ) : AutoCloseable {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val app = context.applicationContext
@@ -100,6 +104,7 @@ class VideocallsRoom(
     private var screenRequest: Job? = null
     private var screenRevision = 0
     private var cameraRevision = 0
+    private var blurRevision = 0
     private var permissions: Int? = null
     private var isClosed = false
 
@@ -107,6 +112,7 @@ class VideocallsRoom(
         require(origin.toHttpUrlOrNull()?.let {
             it.encodedPath == "/" && it.query == null && it.fragment == null && it.username.isEmpty() && it.password.isEmpty()
         } == true) { "Provide the chat application's HTTP origin." }
+        if (cameraBlurInitially != CameraBlur.OFF) setCameraBlur(cameraBlurInitially)
     }
 
     fun start() {
@@ -202,6 +208,7 @@ class VideocallsRoom(
         localMediaChange {
             if (!enabled) connection?.updateCamera(null)
             val revision = ++cameraRevision
+            if (!enabled || media.camera == null) applyCameraBlur(state.value.cameraBlur)
             media.setCamera(enabled) { message ->
                 scope.launch {
                     if (revision == cameraRevision && !isClosed) {
@@ -215,14 +222,35 @@ class VideocallsRoom(
         }
     }
 
+    /** Selects the local camera blur. A selected mode publishes video only after GPU processing succeeds. */
+    fun setCameraBlur(mode: CameraBlur) {
+        if (!isClosed) applyCameraBlur(mode)
+    }
+
+    private fun applyCameraBlur(mode: CameraBlur) {
+        val revision = ++blurRevision
+        media.setCameraBlur(CameraBlurRequest(mode) { status, message ->
+            scope.launch {
+                if (revision == blurRevision && !isClosed && media.camera != null) {
+                    update { copy(cameraBlurStatus = status, cameraBlurError = message) }
+                }
+            }
+        })
+        update { copy(cameraBlur = mode, cameraBlurStatus = if (mode == CameraBlur.OFF) CameraBlurStatus.OFF
+            else CameraBlurStatus.PENDING, cameraBlurError = null) }
+    }
+
     fun switchCamera() {
         if (isClosed || media.camera == null) return
+        val revision = cameraRevision
         media.switchCamera { front, error ->
             scope.launch {
+                if (revision != cameraRevision || isClosed) return@launch
                 if (error != null) update { copy(error = "Could not switch cameras.") }
                 else if (front != null) {
                     media.setFacing(front)
                     update { copy(frontCamera = front) }
+                    if (state.value.cameraBlur != CameraBlur.OFF) applyCameraBlur(state.value.cameraBlur)
                 }
             }
         }
@@ -363,7 +391,8 @@ class VideocallsRoom(
         loop?.cancel()
         scope.coroutineContext[Job]?.cancel()
         update { copy(status = CallStatus.LEFT, remoteVideo = emptyList(), localCamera = null,
-            localScreen = null, microphone = false, sharingScreen = false) }
+            localScreen = null, microphone = false, sharingScreen = false,
+            cameraBlur = CameraBlur.OFF, cameraBlurStatus = CameraBlurStatus.OFF, cameraBlurError = null) }
         media.close()
     }
 }

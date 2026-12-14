@@ -162,6 +162,7 @@ await Promise.all([
     ["sdk/background-effects.mjs", "background-effects.mjs"],
     ["sdk/background-effects.d.ts", "background-effects.d.mts"],
     ["sdk/background-segmenter.mjs", "background-segmenter.mjs"],
+    ["sdk/background-gpu.mjs", "background-gpu.mjs"],
     ["build/site-deps/tfjs/tf.fesm.min.js", "effects/tf.mjs"],
     ["build/site-deps/tfjs-wasm/tf-backend-wasm.es2017.min.js", "effects/tf-backend-wasm.mjs"],
     ["build/site-deps/tfjs-wasm/tfjs-backend-wasm-simd.wasm", "effects/tfjs-backend-wasm-simd.wasm"],

@@ -1,5 +1,20 @@
 # Release notes
 
+## 0.3.0
+
+Download the browser SDK archive or the Android Maven repository archive from
+the [GitHub release](https://github.com/mattmezza/videocalls/releases/tag/v0.3.0).
+
+- The browser SDK uses WebGL 2 for person segmentation, standard and portrait
+  blur, and background images on supported hardware. CPU processing is available
+  automatically if the GPU renderer cannot start.
+- The native Android SDK provides on-device GPU blur for the preview and the
+  outgoing camera track. It also includes voice, camera controls, screen sharing,
+  and media lifecycle fixes.
+- The [chat integration guide](chat-integration.md) covers loading the browser
+  assets, and the [Android SDK guide](../sdk/android/README.md#use-the-release)
+  describes the Gradle dependency.
+
 ## 0.2.0
 
 The [GitHub release](https://github.com/mattmezza/videocalls/releases/tag/v0.2.0)

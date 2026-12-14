@@ -8,9 +8,12 @@ import { closePage, connect, createExternalRoom, decoded, endExternalRoom, fixtu
 const browserName = process.env.VC_BROWSER || "chromium";
 const engine = { chromium, firefox, webkit }[browserName];
 assert(engine, "VC_BROWSER selects chromium, firefox or webkit");
+const testGpuEffects = process.env.VC_BACKGROUND_GPU === "1";
 const chromiumArgs = ["--autoplay-policy=no-user-gesture-required", "--ignore-certificate-errors",
   "--disable-background-timer-throttling", "--disable-renderer-backgrounding"];
-const browser = await engine.launch(browserName === "chromium" ? { args: chromiumArgs } :
+if (testGpuEffects) chromiumArgs.push("--enable-gpu", "--use-gl=angle", "--use-angle=gl");
+const browser = await engine.launch(browserName === "chromium" ? { args: chromiumArgs,
+  ...(testGpuEffects && { channel: "chromium" }) } :
   browserName === "firefox" ? { firefoxUserPrefs: { "media.autoplay.default": 0, "media.peerconnection.ice.loopback": true } } : {});
 const mediaIp = browserName === "firefox" ? Object.values(networkInterfaces()).flat()
   .find(address => address.family === "IPv4" && !address.internal)?.address : undefined;
@@ -18,6 +21,18 @@ const target = process.env.VC_BASE_URL;
 const variants = process.env.VC_MODE ? [process.env.VC_MODE] : browserName === "chromium" ? ["direct", "udp", "tls"] : ["direct"];
 
 async function checkCameraEffects(publisher, viewer) {
+  await publisher.route("**/sdk/v1/background-gpu.mjs", async route => {
+    const response = await route.fetch();
+    const check = testGpuEffects ? `
+      WebGL2RenderingContext.prototype.readPixels = () => { throw new Error("The GPU effect read pixels back to the CPU."); };
+    ` : `
+      const getContext = OffscreenCanvas.prototype.getContext;
+      OffscreenCanvas.prototype.getContext = function (type, options) {
+        return type === "webgl2" ? null : getContext.call(this, type, options);
+      };
+    `;
+    await route.fulfill({ response, body: check + await response.text() });
+  });
   await viewer.evaluate(() => {
     const camera = [...window.room.subscriptions.values()].find(item => item.kind === "camera");
     const video = document.createElement("video");
@@ -26,9 +41,9 @@ async function checkCameraEffects(publisher, viewer) {
     window.effectViewer = video;
     return video.play();
   });
-  const wasm = publisher.waitForResponse(response => response.ok() &&
-    new URL(response.url()).pathname === "/sdk/v1/effects/tfjs-backend-wasm-simd.wasm");
-  await Promise.all([wasm, publisher.evaluate(async () => {
+  const backendPath = testGpuEffects ? "/sdk/v1/background-gpu.mjs" : "/sdk/v1/effects/tfjs-backend-wasm-simd.wasm";
+  const backend = publisher.waitForResponse(response => response.ok() && new URL(response.url()).pathname === backendPath);
+  await Promise.all([backend, publisher.evaluate(async testGpu => {
     const room = window.room;
     const { createBackgroundProcessor } = await import("/sdk/v1/background-effects.mjs");
     const image = document.createElement("canvas");
@@ -43,9 +58,18 @@ async function checkCameraEffects(publisher, viewer) {
     Object.defineProperty(navigator.mediaDevices, "getUserMedia", {
       configurable: true, value: async () => new MediaStream([device.clone()])
     });
-    await room.setCameraProcessor(createBackgroundProcessor({ mode: "blur" }));
+    if (!testGpu) {
+      const result = await room.setCameraProcessor(createBackgroundProcessor({ mode: "blur", acceleration: "gpu" }))
+        .then(() => null, error => error);
+      if (!result?.message.includes("hardware-accelerated WebGL2") || room.localStream.getVideoTracks()[0] !== raw) {
+        throw new Error("An unavailable GPU displaced the active camera or failed to reject GPU-only processing");
+      }
+    }
+    const acceleration = testGpu ? "gpu" : "auto";
+    await room.setCameraProcessor(createBackgroundProcessor({ mode: "blur", acceleration }));
     if (room.localStream.getVideoTracks()[0] === raw) throw new Error("Blur did not replace the camera track");
-    await room.setCameraProcessor(createBackgroundProcessor({ mode: "image", image: file }));
+    await room.setCameraProcessor(createBackgroundProcessor({ mode: "blur", strength: "portrait", acceleration }));
+    await room.setCameraProcessor(createBackgroundProcessor({ mode: "image", image: file, acceleration: testGpu ? "gpu" : "cpu" }));
     window.effectTrack = room.localStream.getVideoTracks()[0];
     const accepted = await room.setCameraProcessor(() => { throw new Error("Effect failed"); })
       .then(() => true, () => false);
@@ -55,7 +79,7 @@ async function checkCameraEffects(publisher, viewer) {
     if (raw.readyState !== "ended" || window.effectTrack.readyState !== "ended")
       throw new Error("Camera switch left previous tracks running");
     window.effectTrack = room.localStream.getVideoTracks()[0];
-  })]);
+  }, testGpuEffects)]);
   await viewer.waitForFunction(() => {
     const canvas = document.createElement("canvas");
     canvas.width = canvas.height = 1;

@@ -35,6 +35,7 @@ internal class CallMedia(
     private var audioSource: AudioSource? = null
     private var cameraCapture: Capture? = null
     private var screenCapture: Capture? = null
+    private var cameraBlur = CameraBlurRequest(CameraBlur.OFF) { _, _ -> }
     val camera: VideoTrack? get() = cameraCapture?.track
     val screen: VideoTrack? get() = screenCapture?.track
     var microphone: AudioTrack? = null
@@ -128,8 +129,13 @@ internal class CallMedia(
             override fun onFirstFrameAvailable() = Unit
             override fun onCameraClosed() = Unit
         }) ?: error("Could not open the camera.")
-        cameraCapture = capture(capturer, "camera", 960, 540, 30)
+        cameraCapture = capture(capturer, "camera", 960, 540, 30, cameraBlur)
         frontCamera = devices.isFrontFacing(name)
+    }
+
+    fun setCameraBlur(request: CameraBlurRequest) {
+        cameraBlur = request
+        cameraCapture?.blur?.request = request
     }
 
     fun switchCamera(result: (Boolean?, String?) -> Unit) {
@@ -170,13 +176,16 @@ internal class CallMedia(
         screenCapture = null
     }
 
-    private fun capture(capturer: VideoCapturer, id: String, width: Int, height: Int, fps: Int): Capture {
+    private fun capture(capturer: VideoCapturer, id: String, width: Int, height: Int, fps: Int,
+        blurRequest: CameraBlurRequest? = null): Capture {
         val helper = SurfaceTextureHelper.create("Videocalls-$id", eglContext)
             ?: error("Could not initialize video capture.")
         val source = factory.createVideoSource(capturer.isScreencast)
         val track = factory.createVideoTrack(id, source)
-        val capture = Capture(capturer, helper, source, track)
+        val blur = blurRequest?.let { CameraBlurProcessor(context, eglContext, helper.handler, it) }
+        val capture = Capture(capturer, helper, source, track, blur)
         try {
+            if (blur != null) source.setVideoProcessor(blur)
             capturer.initialize(helper, context, source.capturerObserver)
             capturer.startCapture(width, height, fps)
             return capture
@@ -200,10 +209,15 @@ internal class CallMedia(
         val helper: SurfaceTextureHelper,
         val source: VideoSource,
         val track: VideoTrack,
+        val blur: CameraBlurProcessor?,
     ) : AutoCloseable {
         override fun close() {
             runCatching { capturer.stopCapture() }
             capturer.dispose()
+            if (blur != null) {
+                source.setVideoProcessor(null)
+                blur.close()
+            }
             track.dispose()
             source.dispose()
             helper.dispose()

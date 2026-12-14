@@ -13,8 +13,8 @@ browser is watching.
 [Browser demo](https://matteo.merola.co/videocalls/demo/)
 
 Build from source or install the
-[v0.2.0 release](https://github.com/mattmezza/videocalls/releases/tag/v0.2.0)
-on Linux amd64 or arm64.
+[v0.3.0 release](https://github.com/mattmezza/videocalls/releases/tag/v0.3.0)
+on Linux amd64 or arm64. The release also includes browser and Android SDK archives.
 Chromium, Firefox and Playwright WebKit on Linux passed direct call tests.
 Chromium also passed TURN/UDP, TURN/TLS and UDP-blocked fallback through
 the embedded relay. The [validation report](docs/validation.md) records
@@ -55,7 +55,7 @@ the downloaded executable before replacing an existing installation.
 curl -fsSL https://raw.githubusercontent.com/mattmezza/videocalls/main/install.sh | sh
 ```
 
-Pass `-s -- v0.2.0` to `sh` to install a specific version, or set
+Pass `-s -- v0.3.0` to `sh` to install a specific version, or set
 `VIDEOCALLS_BIN_DIR` to change the destination. Configuration and state live
 outside the executable.
 
@@ -108,8 +108,10 @@ and visible tiles in your own UI. The script-tag bundle
 `/sdk/v1/videocalls.js` exposes `window.Videocalls`.
 The server also embeds `/sdk/v1/videocalls.d.ts`. See the
 [SDK guide](docs/sdk.md) for events, capture, devices, and diagnostics.
-Current source builds offer [optional camera background effects](docs/sdk.md#camera-background-effects),
-including portrait blur and a custom image processed in the browser.
+The [browser SDK](docs/sdk.md#camera-background-effects) supports GPU-accelerated
+portrait blur, standard blur, and custom background images on supported devices.
+The [Android SDK](sdk/android/README.md) offers GPU-accelerated portrait and
+standard blur.
 
 ## Deploy and operate
 
@@ -146,7 +148,7 @@ worker code. Keep the configuration, TLS keys and SQLite state on persistent
 storage.
 
 From a clean, signed commit already on GitHub `main`,
-`make release name=v0.2.0` publishes a signed tag and GitHub Release. The
+`make release name=v0.3.0` publishes a signed tag and GitHub Release. The
 release workflow runs integration and browser relay checks before attaching
 the two binaries, SHA-256 digests, notices, and SPDX inventory, and publishing
 the multi-platform image to GHCR. See the

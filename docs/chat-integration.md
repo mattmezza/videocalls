@@ -20,8 +20,8 @@ Start with this prompt and attach a link to this page.
 - Confirm the target Videocalls version and deployment URLs. Use the
   [control API](api.md), [SDK reference](sdk.md), and
   [deployment guide](deployment.md) for the version you deploy. The core call
-  flow works with v0.1.0. Use the v0.2.0 SDK for camera effects and
-  `setCameraProcessor()`.
+  flow works with v0.1.0. Use the v0.3.0 SDK for GPU camera effects. Download
+  both SDK archives from the [v0.3.0 release](https://github.com/mattmezza/videocalls/releases/tag/v0.3.0).
 
 ## Configure the two services
 
@@ -37,7 +37,7 @@ and externally reachable media and TURN endpoints.
 | --- | --- |
 | Videocalls control base URL | Chat backend. Use the deployment's authenticated HTTPS API. |
 | Videocalls control API key | Chat backend secret store. Send as a Bearer token on control requests. |
-| SDK assets | Chat frontend. Serve a matched set of files from the installed binary's `/sdk/v1/` or copy them to the chat frontend. |
+| SDK assets | Chat frontend. Use the installed binary's `/sdk/v1/` or extract the browser SDK archive into the chat frontend's public assets. |
 
 The browser needs the exact WSS URL returned by admission. If the chat
 uses a Content Security Policy, allow the SDK assets and signaling host.

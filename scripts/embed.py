@@ -14,6 +14,7 @@ names = [
     ("/background-controls.mjs", "text/javascript; charset=utf-8"),
     ("/sdk/v1/effects/LICENSE.txt", "text/plain; charset=utf-8"),
     ("/sdk/v1/background-segmenter.mjs", "text/javascript; charset=utf-8"),
+    ("/sdk/v1/background-gpu.mjs", "text/javascript; charset=utf-8"),
     ("/sdk/v1/effects/tf.mjs", "text/javascript; charset=utf-8"),
     ("/sdk/v1/effects/model.json", "application/json"),
     ("/sdk/v1/effects/group1-shard1of1.bin", "application/octet-stream"),

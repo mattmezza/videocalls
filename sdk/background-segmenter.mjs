@@ -4,8 +4,9 @@ export const maskHeight = 144;
 export async function loadSegmenter(assets, canvas, signal) {
   const tf = await import(new URL("tf.mjs", assets).href);
   signal?.throwIfAborted();
-  if (typeof WorkerGlobalScope !== "undefined" && self instanceof WorkerGlobalScope) {
-    let wasm = false;
+  const inWorker = typeof WorkerGlobalScope !== "undefined" && self instanceof WorkerGlobalScope;
+  let wasm = false;
+  if (inWorker) {
     try {
       // The pinned UMD backend registers against this worker's TFJS instance.
       self.tf = { ...tf };
@@ -16,15 +17,29 @@ export async function loadSegmenter(assets, canvas, signal) {
         wasm = await tf.setBackend("wasm");
       }
     } catch {
-      // Hosts can use the existing WebGL or JS backend if WASM is unavailable.
+      // The JavaScript backend also works when WASM is unavailable.
     } finally {
       delete self.tf;
     }
-    if (!wasm && tf.findBackendFactory("wasm")) tf.removeBackend("wasm");
   }
-  await tf.ready();
+  function withCpu(run) {
+    const previous = tf.getBackend();
+    // Both the CPU backend and restoration to an initialized backend are synchronous.
+    if (previous !== "cpu") tf.setBackend("cpu");
+    try {
+      return run();
+    } finally {
+      if (previous && previous !== "cpu") tf.setBackend(previous);
+    }
+  }
+  if (!wasm && inWorker) await tf.setBackend("cpu");
   signal?.throwIfAborted();
-  const model = await tf.loadGraphModel(new URL("model.json", assets).href, { requestInit: { signal } });
+  const modelUrl = new URL("model.json", assets).href;
+  const options = { requestInit: { signal } };
+  const loader = tf.io.browserHTTPRequest(modelUrl, options);
+  const artifacts = await loader.load();
+  signal?.throwIfAborted();
+  const model = inWorker ? tf.loadGraphModelSync(artifacts) : withCpu(() => tf.loadGraphModelSync(artifacts));
   if (signal?.aborted) {
     model.dispose();
     signal.throwIfAborted();
@@ -32,7 +47,7 @@ export async function loadSegmenter(assets, canvas, signal) {
 
   canvas.width = maskWidth;
   canvas.height = maskHeight;
-  const context = canvas.getContext("2d", { willReadFrequently: tf.getBackend() !== "webgl" });
+  const context = canvas.getContext("2d", { willReadFrequently: true });
   if (!context) {
     model.dispose();
     throw new Error("The camera mask canvas could not be opened.");
@@ -41,11 +56,12 @@ export async function loadSegmenter(assets, canvas, signal) {
   return {
     async mask(frame) {
       context.drawImage(frame, 0, 0, maskWidth, maskHeight);
-      const person = tf.tidy(() => {
+      const predict = () => tf.tidy(() => {
         const pixels = tf.browser.fromPixels(canvas).toFloat().div(255).expandDims(0);
         // The second channel is foreground confidence.
         return model.predict(pixels).slice([0, 0, 0, 1], [1, maskHeight, maskWidth, 1]);
       });
+      const person = inWorker ? predict() : withCpu(predict);
       try {
         const values = await person.data();
         const rgba = new Uint8ClampedArray(values.length * 4);
@@ -60,11 +76,19 @@ export async function loadSegmenter(assets, canvas, signal) {
 }
 
 if (typeof WorkerGlobalScope !== "undefined" && self instanceof WorkerGlobalScope) {
-  let segmenter;
-  self.onmessage = async ({ data: { assets, frame } }) => {
+  let segmenter, gpu;
+  self.onmessage = async ({ data: { assets, canvas, picture, portrait, frame, width, height } }) => {
     try {
-      if (assets) {
+      if (canvas) {
+        const { startGpuEffects } = await import("./background-gpu.mjs");
+        gpu = await startGpuEffects(new URL(assets), canvas, picture, portrait, error =>
+          self.postMessage({ error: error.message, fatal: true }));
+        self.postMessage({});
+      } else if (assets) {
         segmenter = await loadSegmenter(new URL(assets), new OffscreenCanvas(maskWidth, maskHeight));
+        self.postMessage({});
+      } else if (gpu) {
+        gpu.draw(frame, width, height);
         self.postMessage({});
       } else {
         const mask = await segmenter.mask(frame);
@@ -74,6 +98,7 @@ if (typeof WorkerGlobalScope !== "undefined" && self instanceof WorkerGlobalScop
       self.postMessage({ error: error.message || "Camera segmentation failed." });
     } finally {
       frame?.close();
+      picture?.close();
     }
   };
 }

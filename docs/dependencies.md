@@ -42,3 +42,14 @@ after exec to isolate signal handlers and TURN reactor state. A handful of
 coturn symbols are namespaced at compile time to avoid collisions with
 libre. This integrates the audited upstream TURN implementation without
 an external relay executable.
+
+## Android camera blur
+
+The Android SDK uses the Apache-2.0 LiteRT runtime and GPU accelerator,
+both pinned to 2.3.0. The accelerator runs the MediaPipe Selfie Segmenter
+square model with OpenGL buffers for the model's input and output.
+[LiteRT source and license](https://github.com/google-ai-edge/LiteRT/tree/v2.3.0)
+
+The Android SDK bundles the float16 model at version 1. The included
+[model notice](../sdk/android/src/main/assets/videocalls/NOTICE.txt) records
+its source, SHA-256, and Apache-2.0 attribution.

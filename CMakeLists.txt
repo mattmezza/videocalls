@@ -65,7 +65,7 @@ target_link_libraries(vc_turn PRIVATE event_core event_extra event_openssl event
 
 set(assets demo/index.html demo/demo.mjs demo/call.css sdk/videocalls.mjs sdk/videocalls.d.ts
     sdk/background-effects.mjs sdk/background-effects.d.ts demo/background-controls.mjs licenses/background-effects.txt
-    sdk/background-segmenter.mjs)
+    sdk/background-segmenter.mjs sdk/background-gpu.mjs)
 list(TRANSFORM assets PREPEND "${CMAKE_CURRENT_SOURCE_DIR}/")
 list(APPEND assets "${VC_DEPS}/tfjs/tf.fesm.min.js"
     "${VC_DEPS}/selfie-landscape/model.json" "${VC_DEPS}/selfie-landscape/group1-shard1of1.bin"
